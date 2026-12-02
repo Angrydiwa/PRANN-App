@@ -1,0 +1,44 @@
+# macOS / editors
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# iCloud placeholders and sync conflicts (this folder lives in iCloud Drive)
+*.icloud
+* 2.*
+* (conflict*)*
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+venv/
+
+# secrets and local settings, never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+google-services.json
+GoogleService-Info.plist
+.claude/
+
+# real patient data must never be committed; the prototype uses invented data only
+data/
+exports/
+*.csv
+*.xlsx
+*.sqlite
+*.db
+
+# temporary and generated work files
+*.log
+*.tmp
+tmp/
+scratch/
