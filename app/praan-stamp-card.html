@@ -1,0 +1,1092 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAOO Stamp Card</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Mali:wght@600;700&family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: ซ้าย = โทรศัพท์จำลอง, ขวา = แผงผู้วิจัยและสิ่งที่หมอเห็น, ล่าง = แผนทดสอบ ; จอแคบเรียงคอลัมน์เดียว
+   จุดเด่นของหน้า = ตาราง 28 ช่อง (14 วัน x เช้า/เย็น) · โทนเดียวกับหน้าคู่มือ · ผู้ใช้ขอโทนสว่างเท่านั้น */
+:root{
+  --bg:#EAF4F9; --surface:#FFFFFF; --ink:#12303F; --muted:#4A6774; --line:#D3E4ED;
+  --accent:#0A76A6; --accent-ink:#075A7F; --accent-soft:#DCF0F9;
+  --ok-soft:#DDF5E8; --ok:#0B4A2B; --ok-line:#9AD7B5;
+  --warn-soft:#FFF1BF; --warn:#4D3700; --warn-line:#EACB6A;
+  --red:#B52A2C; --red-soft:#FDE2E2; --red-ink:#6E1618;
+  --fd:"Anuphan","Noto Sans Thai",system-ui,"Thonburi",Tahoma,sans-serif;
+  --fb:"Sarabun","Noto Sans Thai",system-ui,"Thonburi",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.6;
+  padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1060px;margin:0 auto}
+h1,h2,h3{font-family:var(--fd);line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,5vw,36px);font-weight:700}
+h2{font-size:20px}
+h3{font-size:17px}
+p{margin:0}
+.head{margin-bottom:20px;display:flex;flex-direction:column;gap:8px}
+.head p{color:var(--muted);max-width:680px}
+.proto{align-self:flex-start;background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:10px;padding:6px 12px;font-size:14.5px}
+.stage{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+
+/* phone */
+.phone{width:100%;max-width:390px;height:760px;margin:0 auto;background:var(--surface);border:9px solid var(--ink);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.screen{flex:1;min-height:0;overflow-y:auto;padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px;font-size:17px}
+.screen>*{flex-shrink:0}
+.screen h2{font-size:23px}
+.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.tabbar button{font:inherit;font-weight:700;font-size:12.5px;line-height:1.3;min-height:52px;background:var(--surface);border:0;border-top:3px solid transparent;color:var(--muted);padding:12px 4px;cursor:pointer}
+.tabbar button[aria-current="page"]{color:var(--accent-ink);border-top-color:var(--accent);background:var(--accent-soft)}
+.btn{font:inherit;font-family:var(--fd);font-weight:600;font-size:18px;width:100%;min-height:52px;border-radius:14px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;padding:10px 14px}
+.btn.ghost{background:var(--surface);color:var(--accent-ink)}
+.btn.danger{background:var(--surface);color:var(--red);border-color:var(--red)}
+.btn.danger.solid{background:var(--red);color:#fff}
+.btn:disabled{background:#C9D8DF;border-color:#C9D8DF;color:#4A6774;cursor:not-allowed}
+.btn.big{min-height:96px;font-size:24px;border-radius:20px}
+button:focus-visible,input:focus-visible{outline:3px solid #7CC4E4;outline-offset:2px}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.box.soft{background:var(--accent-soft);border-color:#A9D5E8}
+.box.warn{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:#EDB4B5;color:var(--red-ink)}
+.small{font-size:14.5px;color:var(--muted)}
+.box.warn .small,.box.ok .small,.box.red .small{color:inherit}
+.push{margin-top:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15.5px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+label.check{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+label.check input{width:24px;height:24px;margin-top:2px;flex-shrink:0;accent-color:var(--accent)}
+ol.how{margin:0;padding-left:22px} ol.how li{margin-bottom:6px}
+.day{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.blows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.blow{border:2px dashed var(--line);border-radius:14px;text-align:center;padding:10px 4px;min-height:78px}
+.blow.has{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.blow b{display:block;font-family:var(--fd);font-size:24px;font-variant-numeric:tabular-nums}
+.num{font-family:var(--fd);font-weight:700;font-size:54px;line-height:1.1;font-variant-numeric:tabular-nums}
+input.big{font:inherit;font-size:26px;width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);background:var(--surface)}
+
+/* บัตรสะสมแต้ม ทีละ 7 วัน */
+.pcard{border:2.5px solid var(--ink);border-radius:16px;padding:10px 10px 12px;background:#fff}
+.pcard+.pcard{margin-top:12px}
+.pcard h3{font-family:"Mali",var(--fd);font-size:17px;text-align:center}
+.pcard .sub{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:8px}
+.pg{display:grid;gap:6px 4px;align-items:center;justify-items:center;justify-content:center;font-size:12px;color:var(--muted);text-align:center}
+.st{width:100%;max-width:40px;aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px;color:#8AA0B0;background:#fff}
+.st.on{border:0;background:url(img/stamp.png) center/cover}
+.st.miss{border:2px dashed #8FA9B6}
+.st.now{border:4px solid #E8A800;background:#FFF6D5;color:var(--ink)}
+.st.new{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.3) rotate(-30deg)}70%{transform:scale(1.3) rotate(6deg)}100%{transform:scale(1)}}
+.hero-row{display:flex;gap:12px;align-items:center}
+.hero-row>div{flex:1;min-width:0}
+.mascot{height:96px;width:auto;flex-shrink:0}
+.mascot.big{height:150px;align-self:center}
+
+/* หน้าล็อกมือถือ */
+.lock{flex:1;margin:-18px -18px -20px;padding:28px 14px 20px;background:#BFDDEC;display:flex;flex-direction:column;gap:16px}
+.clock{text-align:center;font-family:var(--fd);font-weight:600;font-size:64px;line-height:1.1}
+.clock small{display:block;font-size:15px;font-weight:500}
+.noti{font:inherit;color:var(--ink);text-align:left;background:#fff;border:0;border-radius:22px;padding:0;overflow:hidden;cursor:pointer;width:100%}
+.noti .nh{display:flex;gap:10px;padding:12px 14px;align-items:flex-start}
+.noti .nh img{width:40px;height:40px}
+.noti .nh span{display:block;line-height:1.45}
+.noti .app{font-size:12.5px;color:var(--muted)}
+.noti .pic{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;background:#EAF6FD}
+.noti .pic img{height:130px;width:auto}
+.bubble{flex:1;background:#fff;border:4px solid #DCCDD0;border-radius:26px;padding:10px 12px;text-align:center;font-family:"Mali",var(--fd);font-weight:700;font-size:16px;line-height:1.5;align-self:center}
+.bubble em{display:block;font-style:normal;font-size:13px;color:#A0403F}
+.bubble i{display:inline-block;font-style:normal;background:#FDE9A8;border-radius:8px;padding:0 14px;margin-top:4px}
+.noti .strip{padding:10px 12px 14px;background:#EAF6FD}
+.noti .strip .pg{background:#fff;border:2px solid #3F63A0;border-radius:14px;padding:8px}
+
+/* หน้าทักทาย */
+.splash{position:absolute;inset:0;z-index:5;border:0;margin:0;padding:34px 24px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font:inherit;color:var(--ink);text-align:center;cursor:pointer;animation:gfade .35s ease-out}
+.splash[hidden]{display:none}
+.splash span{display:block}
+.splash.morning,.splash.hello,.splash.hi{background:linear-gradient(180deg,#FFEFB0 0%,#FFF8DF 42%,#D9F0FC 100%)}
+.splash.after,.splash.end{background:linear-gradient(180deg,#CFF1DD 0%,#EDFAF2 48%,#DCF0F9 100%)}
+.splash.evening{background:linear-gradient(180deg,#D9D2F7 0%,#F6E1EE 46%,#FFE6CC 100%)}
+.g-brand{font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:.22em;color:var(--accent-ink);margin-bottom:auto}
+.g-sky{width:74px;height:74px;border-radius:50%;flex-shrink:0;margin-bottom:10px}
+.g-sky.sun{background:#FFC62E;box-shadow:0 0 0 12px rgba(255,198,46,.28),0 0 0 26px rgba(255,198,46,.13)}
+.g-sky.moon{box-shadow:inset -20px 8px 0 0 #6C5BC4;transform:rotate(-12deg)}
+.g-sky.done{background:#2FA66A;position:relative;box-shadow:0 0 0 12px rgba(47,166,106,.2)}
+.g-sky.done::after{content:"";position:absolute;left:26px;top:14px;width:18px;height:34px;border:solid #fff;border-width:0 8px 8px 0;transform:rotate(45deg)}
+.g-title{font-family:"Mali",var(--fd);font-weight:700;font-size:40px;line-height:1.2;margin-top:12px}
+.g-sub{font-family:var(--fd);font-weight:700;font-size:22px}
+.g-pao{height:230px;min-height:140px;flex-shrink:1;width:auto;max-width:100%;object-fit:contain;margin:14px 0 8px}
+.g-line{font-size:17.5px}
+.g-tag{font-family:var(--fd);font-weight:700;font-size:17px;background:#fff;border-radius:999px;padding:6px 20px;margin-top:8px}
+.g-line:last-child{margin-bottom:auto}
+@media (max-height:780px){body.test .g-sky{display:none}}
+.splash.art{padding:0;gap:0}
+.splash.art.morning{background:linear-gradient(#C0E1F2 93%,#ECE4F1 93%)}
+.splash.art.evening{background:linear-gradient(#7DA6BA 8%,#9AAFB4 30%,#C6B29A 52%,#D0947A 74%,#C68879 84%,#B8867F 93%,#ECE4F1 93%)}
+.g-art{display:block;width:100%;height:100%;object-fit:contain}
+.row button:disabled{opacity:.55;cursor:default}
+/* โหมดนอน: มีแค่เวลา */
+.splash.sleep{background:#000;color:#C9CED6;justify-content:flex-start;padding-top:96px;animation-duration:.9s}
+.g-time{font-family:var(--fd);font-weight:500;font-size:96px;line-height:1.05;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+@keyframes gfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.splash{animation:none}}
+
+/* side */
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{font:inherit;font-size:14.5px;font-weight:600;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
+.row button:hover{border-color:var(--accent)}
+.row button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbl{overflow-x:auto;max-height:330px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-family:var(--fd);font-weight:600;position:sticky;top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.stats b{display:block;font-family:var(--fd);font-size:22px;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+.plan{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.plan ol,.plan ul{margin:0;padding-left:20px} .plan li{margin-bottom:6px}
+.jump{align-self:flex-start;color:var(--accent-ink);font-weight:700}
+.gallery{margin-top:28px;scroll-margin-top:16px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-items:start}
+.thumbs.tall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.thumb{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.thumb:hover{border-color:var(--accent)}
+.thumb img{width:100%;height:auto;border-radius:8px;background:#fff;display:block}
+.thumbs.tall .thumb img{height:170px;object-fit:contain}
+.viewer{position:fixed;inset:0;z-index:50;background:#EAF4F9;display:flex;flex-direction:column;gap:10px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--fd);font-weight:600;font-size:18px}
+.viewer button{font:inherit;font-family:var(--fb);font-size:16px;font-weight:700;min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 16px;cursor:pointer}
+.vimg{flex:1;min-height:0;overflow:auto;display:flex}
+.vimg img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:10px}
+.vimg.full img{max-width:none;max-height:none}
+.vnav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.set.one{grid-template-columns:minmax(0,1fr);margin-top:8px}
+.set label{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700}
+.set input,.set textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);background:#fff}
+.set input:disabled{background:#EDF3F6;color:var(--muted)}
+summary{cursor:pointer;font-weight:700;font-size:14.5px}
+.pct{font-family:var(--fd);font-weight:700;font-size:44px;line-height:1.15;font-variant-numeric:tabular-nums}
+.box .btn{margin-top:10px}
+.line{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--accent-soft);display:flex;flex-direction:column;gap:12px}
+.line li{display:flex;flex-direction:column}.line span{font-size:13.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid;margin-right:4px;vertical-align:-1px}
+.graph{display:flex;border:1px solid var(--line);border-radius:12px;padding:4px 0 2px}
+.graph>svg{flex-shrink:0}.gscroll{overflow-x:auto;min-width:0}.gscroll svg{display:block;max-width:none}
+.dtbl{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.dtbl table{min-width:0;font-size:15px;text-align:center}.dtbl th,.dtbl td{text-align:center;padding:5px 6px}
+.dtbl td.zg{background:#E3F5EA}.dtbl td.zy{background:#FFF3C9}.dtbl td.zr{background:#FDE6E6}
+.exit{display:none}
+body.test .head,body.test .side,body.test .plan,body.test .gallery{display:none}
+body.test .stage{grid-template-columns:minmax(0,1fr)}
+body.test .phone{height:min(780px,calc(100vh - 110px));min-height:520px}
+body.test .exit{display:flex;justify-content:center;gap:8px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.cell.new{animation:none}}
+</style>
+
+<div class="wrap">
+<header class="head">
+  <h1>PAOO · บันทึก Peak Flow กับน้องเป่า</h1>
+  <p>ต้นแบบกดได้ของแอปฝั่งผู้ป่วย ตั้งคำสั่งหมอได้ 9 แบบ (A–I) มีแจ้งเตือน บัตรสะสมแต้ม กราฟ Recorded Peak Expiratory Flow การเทียบ personal best และแผนต่อไป ใช้แผงด้านข้างเพื่อตั้งค่า เลื่อนวัน หรือจำลองปัญหา</p>
+  <div class="proto">ต้นแบบเพื่อคุยและทดสอบ ค่าทั้งหมดสมมติ ไม่ต่อเครื่องจริง ไม่เก็บข้อมูล ไม่ใช่แอปทางการของเครื่อง PRAAN</div>
+  <a class="jump" href="#gallery">ดูรูปกราฟิกทั้งหมด ↓</a>
+</header>
+
+<div class="stage">
+  <div>
+    <div class="phone">
+      <div class="screen" id="screen" aria-live="polite"></div>
+      <nav class="tabbar" id="tabbar" aria-label="เมนูแอป"></nav>
+      <button type="button" class="splash" id="splash" data-act="greetclose" hidden></button>
+    </div>
+    <div class="exit row"><button type="button" data-ctl="skip">ข้ามไปรอบถัดไป</button><button type="button" data-ctl="test">ออกจากโหมดทดสอบ</button></div>
+  </div>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>Setting คำสั่งหมอ A–I</h2>
+      <div class="row orders" role="group" aria-label="แบบคำสั่ง">
+        <button type="button" data-ctl="ordA">A · คลินิก</button>
+        <button type="button" data-ctl="ordB">B · วินิจฉัย</button>
+        <button type="button" data-ctl="ordC">C · ลองยา</button>
+        <button type="button" data-ctl="ordD">D · งาน</button>
+        <button type="button" data-ctl="ordE">E · ค่าดีที่สุด</button>
+        <button type="button" data-ctl="ordF">F · ช่วงสั้น</button>
+        <button type="button" data-ctl="ordG">G · ระยะยาว</button>
+        <button type="button" data-ctl="ordH">H · เมื่อมีอาการ</button>
+        <button type="button" data-ctl="ordI">I · ตามอาการ</button>
+      </div>
+      <p class="small" id="ord-desc"></p>
+      <div class="set">
+        <label for="set-days">จำนวนวัน<input id="set-days" type="number" min="1" max="180" inputmode="numeric"></label>
+        <label for="set-pb">Personal best (L/min)<input id="set-pb" type="number" min="60" max="1000" inputmode="numeric" placeholder="เว้นว่างได้"></label>
+        <label for="set-g">โซนเขียว ตั้งแต่ (%)<input id="set-g" type="number" min="1" max="100" inputmode="numeric"></label>
+        <label for="set-r">โซนแดง ไม่เกิน (%)<input id="set-r" type="number" min="1" max="99" inputmode="numeric"></label>
+      </div>
+      <label class="check" for="set-show"><input type="checkbox" id="set-show"><span>ให้ผู้ป่วยเห็นค่าวันนี้เทียบกับ personal best</span></label>
+      <div class="box warn" id="set-warn" hidden>แบบวินิจฉัยโดยทั่วไปยังไม่มี personal best และการให้เห็นผลเทียบอาจมีผลต่อแรงเป่า ให้หมอตัดสินใจ</div>
+      <details><summary>ข้อความแผนของแต่ละโซน (ตัวอย่าง)</summary>
+        <div class="set one">
+          <label for="set-pg">เขียว<textarea id="set-pg" rows="2"></textarea></label>
+          <label for="set-py">เหลือง<textarea id="set-py" rows="3"></textarea></label>
+          <label for="set-pr">แดง<textarea id="set-pr" rows="2"></textarea></label>
+        </div>
+      </details>
+      <div class="row"><button type="button" data-ctl="apply">ใช้ค่านี้</button></div>
+      <div id="set-msg" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <h2>หน้าทักทายของน้องเป่า</h2>
+      <div class="row"><button type="button" data-ctl="open">เปิดแอปตามสถานะตอนนี้</button></div>
+      <p class="small">ขึ้นราว 2 วินาทีแล้วหายเอง แตะเพื่อข้ามได้ ยกเว้นโหมดนอนที่ค้างไว้จนแตะ ชื่อ เวลา อุณหภูมิ และ PM2.5 ในภาพเป็นค่าตัวอย่าง</p>
+      <p class="small"><b>ดูค้างไว้ทีละแบบ</b> (แตะหน้าจอเพื่อปิด)</p>
+      <div class="row">
+        <button type="button" data-ctl="greet-morning">เช้า ก่อนเป่า</button>
+        <button type="button" data-ctl="greet-after" disabled>หลังเป่าเช้า (เว้นไว้ก่อน)</button>
+        <button type="button" data-ctl="greet-evening">ถึงเวลาเย็น</button>
+        <button type="button" data-ctl="greet-sleep">หลังเป่าเย็น</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>แผงผู้วิจัย</h2>
+      <div class="row">
+        <button type="button" data-ctl="lock">ดูแจ้งเตือนบนหน้าล็อก</button>
+        <button type="button" data-ctl="skip">ข้ามไปรอบถัดไป</button>
+        <button type="button" data-ctl="fill">เติมตัวอย่างครึ่งทาง</button>
+        <button type="button" data-ctl="last">ไปบัตรใบสุดท้าย</button>
+        <button type="button" data-ctl="end">ดูตอนครบกำหนด</button>
+        <button type="button" data-ctl="reset">เริ่มใหม่</button>
+      </div>
+      <div class="row">
+        <button type="button" data-ctl="shaky">จำลองเป่าไม่สม่ำเสมอ</button>
+        <button type="button" data-ctl="nolink">จำลองต่อเครื่องไม่ได้</button>
+        <button type="button" data-ctl="test">โหมดทดสอบ (โชว์แค่โทรศัพท์)</button>
+      </div>
+      <p class="small">ข้ามรอบโดยยังไม่ได้วัด รอบนั้นจะนับว่าขาด และย้อนกลับไปกรอกไม่ได้</p>
+    </div>
+    <div class="panel">
+      <h2>สิ่งที่หมอเห็น</h2>
+      <div id="report"></div>
+    </div>
+  </aside>
+</div>
+
+<section class="panel gallery" id="gallery">
+  <h2>รูปกราฟิก</h2>
+  <p class="small">แตะรูปเพื่อดูขนาดใหญ่ ตัวเลขและวันในรูปเป็นตัวอย่าง</p>
+  <div id="groups"></div>
+</section>
+
+<div class="plan">
+  <div class="panel">
+    <h2>โจทย์ทดสอบการใช้งาน</h2>
+    <ol>
+      <li>ดูแจ้งเตือนบนหน้าล็อก แล้วบอกว่าให้ทำอะไร (ฟังว่าเข้าใจเป็นพ่นยาหรือเป่าเครื่องวัด)</li>
+      <li>ตั้งค่าครั้งแรกจนถึงหน้า "วันนี้"</li>
+      <li>บันทึก 1 รอบให้สำเร็จ</li>
+      <li>เปิดจำลองเป่าไม่สม่ำเสมอ แล้วทำต่อจนบันทึกได้</li>
+      <li>บอกด้วยคำพูดตัวเองว่าต้องทำถึงเมื่อไร และหมอจะใช้ข้อมูลทำอะไร</li>
+      <li>ข้ามหนึ่งรอบ แล้วบอกว่าต้องทำอะไรต่อ</li>
+      <li>เปิดแท็บ Recorded PEF และแผนต่อไป แล้วเล่าว่าเห็นอะไรและจะทำอะไร</li>
+      <li>สมมติว่าหอบหนัก หาว่าแอปบอกให้ทำอะไร</li>
+    </ol>
+    <p class="small">จดทุกข้อ: ทำเองได้ไหม ใช้เวลาเท่าไร ติดตรงไหน ข้อแรกและข้อสุดท้ายเป็นเรื่องความปลอดภัย ถ้ามีคนหาไม่เจอแม้คนเดียวต้องแก้ ผู้ทดสอบรอบแรกราว 5–8 คน ถามอาจารย์เรื่องจริยธรรมก่อนเริ่ม</p>
+  </div>
+  <div class="panel">
+    <h2>หลักที่ใช้ออกแบบ</h2>
+    <ul>
+      <li>บอกเหตุผลและวันนัดไว้หน้าแรกเสมอ</li>
+      <li>ผู้ป่วยตั้งเวลาวัดเอง และผูกกับกิจวัตรได้ถ้าต้องการ</li>
+      <li>ได้แต้มเมื่อวัดครบ ไม่ว่าค่าจะสูงหรือต่ำ ยกเว้นแบบ H ที่วัดเฉพาะตอนมีอาการจึงไม่ให้แต้ม</li>
+      <li>น้องเป่าเป็นตัวการ์ตูนรูปยาพ่น จึงให้ถือเครื่อง peak flow และเขียนว่าไม่ใช่พ่นยา</li>
+      <li>พลาดรอบใช้หน้าเป็นห่วง ไม่ใช้หน้าโกรธ</li>
+      <li>พลาดแล้วไม่เริ่มนับใหม่ และไม่ให้กรอกย้อนหลัง</li>
+      <li>แบบวินิจฉัย (A–D) ไม่เทียบกับ personal best ให้ผู้ป่วย เว้นแต่หมอเปิดเอง</li>
+      <li>E ก่อนหมอยืนยัน บอกแค่สัดส่วนเทียบค่าดีที่สุดถึงตอนนี้ ยังไม่แบ่งโซน</li>
+      <li>ถามอาการหนักก่อนให้เป่าทุกครั้ง</li>
+      <li>ชมเมื่อ 3 ครั้งใกล้กัน ไม่ชมค่าสูง ต้องดูตอนทดสอบว่ามีคนเป่าเบาๆ ให้เท่ากันเพื่อเอาคำชมไหม</li>
+      <li>บอกว่าสบายดีก็ต้องวัด โดยไม่ขู่ ถามผู้ทดสอบว่าอ่านแล้วกังวลไหม</li>
+    </ul>
+    <p class="small">ยังไม่พบหลักฐานว่าวิธีจูงใจเหล่านี้ได้ผลกับ peak flow โดยตรง ใช้การทดสอบเป็นตัวตัดสิน เกณฑ์ที่ติดป้าย "ค่าสมมติ" ต้องให้แพทย์กำหนด</p>
+  </div>
+</div>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="ดูรูปขนาดใหญ่" hidden>
+  <div class="vbar"><span id="vcap"></span><button type="button" data-v-act="close">ปิด</button></div>
+  <div class="vimg" id="vbox"><img id="vpic" alt=""></div>
+  <div class="vnav"><button type="button" data-v-act="prev">ก่อนหน้า</button><button type="button" data-v-act="zoom" id="vzoom">ขยายเต็มขนาด</button><button type="button" data-v-act="next">ถัดไป</button></div>
+</div>
+
+<script>
+/* แกลเลอรีรูปกราฟิก */
+(function(){
+  var GROUPS=[
+    ['หน้าทักทายตอนเปิดแอป','tall',[['g/greet-morning.jpg','เช้า ก่อนเป่า'],['g/greet-evening.jpg','เย็น ก่อนเป่า']]],
+    ['แจ้งเตือนบนมือถือ','',[['g/notif-1-morning.png','เตือนรอบเช้า'],['g/notif-2-evening.png','เตือนรอบเย็น'],['g/notif-3-stamped.png','ได้อีก 1 แต้ม'],['g/notif-4-missed.png','พลาดรอบก่อน'],['g/notif-5-card-done.png','จบบัตร 1 ใบ'],['g/notif-6-all-done.png','ครบกำหนด'],['g/notif-7-praise.png','ชมเมื่อ 3 ครั้งใกล้กัน'],['g/notif-8-nosymptom.png','สบายดีก็ยังต้องเป่า']]],
+    ['บัตรสะสมแต้ม (ตัวอย่าง 30 วัน)','',[['g/card-example-filled.png','ตัวอย่างตอนสะสมแล้ว'],['g/card-30days-1.png','ใบที่ 1 · วันที่ 1–7'],['g/card-30days-2.png','ใบที่ 2 · วันที่ 8–14'],['g/card-30days-3.png','ใบที่ 3 · วันที่ 15–21'],['g/card-30days-4.png','ใบที่ 4 · วันที่ 22–28'],['g/card-30days-5.png','ใบที่ 5 · วันที่ 29–30']]],
+    ['แผ่นพิมพ์ A4 และน้องเป่า','tall',[['g/print-A4-30days.png','บัตร 30 วัน สำหรับพิมพ์'],['img/smile.png','ยิ้ม ใช้ตอนเตือน'],['img/happy.png','ดีใจ ใช้ตอนได้แต้ม'],['img/sad.png','เป็นห่วง ใช้ตอนพลาดรอบ']]]
+  ];
+  var all=[],cur=0,opener=null,root=document.getElementById('groups');
+  var viewer=document.getElementById('viewer'),pic=document.getElementById('vpic'),cap=document.getElementById('vcap'),box=document.getElementById('vbox'),zoom=document.getElementById('vzoom');
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
+  GROUPS.forEach(function(g){
+    root.appendChild(el('h3','',g[0]));
+    var wrap=el('div','thumbs'+(g[1]?' '+g[1]:''));
+    g[2].forEach(function(it){
+      var n=all.push(it)-1,b=el('button','thumb'),im=el('img');
+      b.type='button';im.src=it[0];im.alt=it[1];b.appendChild(im);b.appendChild(el('span','',it[1]));
+      b.addEventListener('click',function(){opener=b;open(n);});wrap.appendChild(b);
+    });
+    root.appendChild(wrap);
+  });
+  function full(on){box.classList.toggle('full',on);zoom.textContent=on?'ย่อให้พอดีจอ':'ขยายเต็มขนาด';}
+  function open(n){cur=(n+all.length)%all.length;pic.src=all[cur][0];pic.alt=all[cur][1];cap.textContent=all[cur][1]+' ('+(cur+1)+'/'+all.length+')';full(false);box.scrollTop=0;box.scrollLeft=0;viewer.hidden=false;document.documentElement.style.overflow='hidden';}
+  function close(){viewer.hidden=true;document.documentElement.style.overflow='';if(opener)opener.focus();}
+  viewer.addEventListener('click',function(e){
+    var t=e.target.closest('[data-v-act]');if(!t)return;var a=t.getAttribute('data-v-act');
+    if(a==='close')close();else if(a==='prev')open(cur-1);else if(a==='next')open(cur+1);else full(!box.classList.contains('full'));
+  });
+  document.addEventListener('keydown',function(e){
+    if(viewer.hidden)return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')open(cur-1);else if(e.key==='ArrowRight')open(cur+1);
+  });
+})();
+</script>
+<script>
+(function(){
+var GAP_LIMIT=40;      /* สองค่าสูงสุดห่างเกินนี้ให้เป่าเพิ่ม (PCRS-UK 2017, 2020) ; เพดาน 5 ครั้งและเกณฑ์คำชมเป็นค่าของทีม */
+var SYM=['กระสับกระส่าย','ตื่นกลางคืน','หายใจลำบาก','ไอ','แน่นหน้าอก','หายใจมีเสียงหวีด'];
+var AM=['หลังแปรงฟันตอนเช้า','ก่อนกินข้าวเช้า','ก่อนออกจากบ้าน'];
+var PM=['ก่อนเข้านอน','หลังกินข้าวเย็น','ตอนกลับถึงบ้าน'];
+var REASON=['ลืม','ไม่สะดวก','เครื่องมีปัญหา','ไม่สบาย'];
+/* ข้อความแผนเป็นตัวอย่าง แพทย์ต้องกำหนดรายคน · เส้นแบ่ง 80/50 ตามแบบฟอร์มตัวอย่างในแนวทางหืดเด็กไทย 2564 */
+var PLAN={g:'ใช้ยาตามปกติ แล้ววัดรอบถัดไปตามเวลา',y:'พ่นยาบรรเทาอาการตามแผน วัดซ้ำตามที่หมอกำหนด และติดต่อคลินิก',r:'พ่นยาตามแผนทันที แล้วไปโรงพยาบาลหรือโทร 1669'};
+var ORD={
+ A:{name:'ตรวจในคลินิกครั้งเดียว',days:1,fixed:true,rounds:['ก่อนพ่น','หลังพ่น'],times:[],diag:true,show:false,pb:'',
+    purpose:'หมอดูว่าหลอดลมของคุณตอบสนองต่อยาขยายหลอดลมแค่ไหน',
+    how:'เป่า 3 ครั้งก่อนพ่นยา พยาบาลให้พ่นยาแล้วรอ 10–15 นาที จากนั้นเป่าอีก 3 ครั้ง',
+    after:'หมอแปลผลร่วมกับอาการ ถ้ายังไม่ชัดอาจนัดตรวจซ้ำหรือให้บันทึกที่บ้าน'},
+ B:{name:'สมุดบันทึกเพื่อวินิจฉัย',days:14,rounds:['เช้า','เย็น'],times:['07:00','20:00'],diag:true,show:false,pb:'',
+    purpose:'หมอจะดูว่าหลอดลมของคุณแกว่งระหว่างเช้ากับเย็นมากกว่าปกติไหม',
+    how:'เป่าวันละ 2 รอบ เช้าและเย็น รอบละ 3 ครั้ง',
+    after:'หมอแปลผลในวันนัด ถ้ายืนยันว่าเป็นหืดอาจเริ่มรักษา แล้วหาค่าดีที่สุดของคุณ'},
+ C:{name:'ลองรักษาแล้ววัดผล',days:28,fixed:true,rounds:['วัน'],times:['08:00'],diag:true,show:false,pb:'',
+    purpose:'หมอเทียบค่าก่อนเริ่มยากับหลังใช้ยาครบ 4 สัปดาห์',
+    how:'เป่าวันที่ 1 ก่อนเริ่มยา และวันที่ 28 ระหว่างนั้นกดยืนยันว่าใช้ยาทุกวัน',
+    after:'หมอเทียบค่าก่อนและหลัง แล้วทบทวนการวินิจฉัยและยา'},
+ D:{name:'บันทึกเรื่องงาน',days:18,rounds:['รอบ 1','รอบ 2','รอบ 3','รอบ 4'],times:['07:00','11:00','16:00','21:00'],diag:true,show:false,pb:'',
+    purpose:'หมอดูว่าค่าที่เป่าต่างกันระหว่างวันทำงานกับวันหยุดไหม',
+    how:'เป่าวันละ 4 รอบ ทั้งวันทำงานและวันหยุด และบอกว่าอยู่ที่ไหน',
+    after:'ผู้เชี่ยวชาญแปลผล ปรึกษาหมอก่อนตัดสินใจเรื่องงาน'},
+ E:{name:'หาค่าดีที่สุด',days:14,rounds:['เช้า','เย็น'],times:['07:00','20:00'],diag:false,show:true,pb:'',
+    purpose:'หาค่าที่ดีที่สุดของคุณ เพื่อให้หมอเขียนแผนว่าค่าเท่าไรต้องทำอะไร',
+    how:'เป่าวันละ 2 รอบ เช้าและเย็น ช่วงที่คุมโรคได้ดี',
+    after:'หมอยืนยัน personal best และเขียนแผนโซนสีให้คุณ'},
+ F:{name:'วัดช่วงสั้นแบบมีวันจบ',days:7,rounds:['เช้า','เย็น'],times:['07:00','20:00'],diag:false,show:true,pb:460,
+    purpose:'ติดตามว่าหลอดลมของคุณฟื้นกลับใกล้ค่าที่ดีที่สุดไหม',
+    how:'เป่าวันละ 2 รอบจนถึงวันจบที่หมอกำหนด เช่น หลังกำเริบหรือเปลี่ยนยา',
+    after:'หมอดูกราฟ แล้วตัดสินว่าหยุดวัด วัดต่อ หรือปรับยา'},
+ G:{name:'วัดระยะยาว',days:30,max:180,rounds:['เช้า','เย็น'],times:['07:00','20:00'],diag:false,show:true,pb:460,
+    purpose:'จับการกำเริบให้เร็ว โดยดูว่าค่าตกจากค่าที่ดีที่สุดของคุณหรือไม่',
+    how:'เป่าวันละ 2 รอบต่อเนื่อง หมอทบทวนกราฟตามนัด',
+    after:'หมอทบทวนกราฟและ personal best แล้วตัดสินว่าวัดต่อหรือเปลี่ยนแบบ'},
+ H:{name:'วัดเมื่อมีอาการ',days:30,max:180,rounds:['อาการ'],times:[],diag:false,show:true,pb:460,
+    purpose:'เช็กว่าตอนมีอาการ หลอดลมของคุณอยู่โซนไหน และต้องทำอะไร',
+    how:'ไม่ต้องวัดทุกวัน เมื่อมีอาการให้กด "ฉันมีอาการ" แล้วเป่า ถ้ายังไม่กลับโซนเขียวให้วัดซ้ำตามที่หมอกำหนด',
+    after:'หมอดูว่ามีอาการบ่อยแค่ไหน แล้วตัดสินว่าใช้แบบเดิมหรือวัดถี่ขึ้น'},
+ I:{name:'ติดตามด้วยอาการ',days:30,max:180,rounds:['อาการ'],times:['20:00'],diag:false,show:false,pb:'',
+    purpose:'ติดตามอาการและทำตามแผน โดยไม่ต้องใช้เครื่องวัด',
+    how:'บันทึกอาการและการใช้ยาพ่นบรรเทาวันละครั้ง ไม่ต้องเป่าเครื่องวัด',
+    after:'หมอดูบันทึกอาการ แล้วตัดสินว่าติดตามด้วยอาการต่อ หรือให้วัด peak flow'}
+};
+/* ค่าสมมติของแบบ H: จำนวนครั้งที่มีอาการในช่วงติดตามที่ควรให้หมอทบทวน */
+var EP_LIMIT=3;
+var PLAN_I={g:'ใช้ยาตามปกติ และบันทึกอาการต่อ',y:'ทำตามแผนอาการที่หมอเขียน และติดต่อคลินิกถ้าอาการบ่อยขึ้น',r:'พ่นยาตามแผนทันที แล้วไปโรงพยาบาลหรือโทร 1669'};
+var cfg, st, DAYS, R, N;
+
+function defaults(k){var o=ORD[k],p=k==='I'?PLAN_I:PLAN;return {k:k,days:o.days,pb:o.pb,show:o.show,g:80,r:50,pg:p.g,py:p.y,pr:p.r};}
+function sizes(){DAYS=cfg.days;R=ORD[cfg.k].rounds.length;N=DAYS*R;}
+function fresh(){
+  return {screen:'order',i:0,rec:[],onboard:false,times:ORD[cfg.k].times.slice(),am:'',pm:'',consent:false,helper:false,
+    shaky:st?st.shaky:false,nolink:st?st.nolink:false,checkin:null,draft:null,err:'',just:-1,waited:false,ev:[],open:false,last:null};
+}
+function O(){return ORD[cfg.k];}
+function is(k){return cfg.k===k;}
+function dayOf(i){return Math.floor(i/R)+1;}
+function rOf(i){return i%R;}
+function slotName(i){return O().rounds[rOf(i)];}
+function slotLabel(i){if(is('I'))return 'บันทึกอาการ';if(is('H'))return 'วัดตอนมีอาการ';return is('C')?'การวัด':(is('A')?slotName(i)+'ยา':'รอบ'+(is('D')?' '+(rOf(i)+1):slotName(i)));}
+function timeOf(i){return st.times[rOf(i)]||'';}
+function anchor(i){return R===2&&!is('A')?(rOf(i)===0?st.am:st.pm):'';}
+function isMeas(i){return !is('C')||dayOf(i)===1||dayOf(i)===DAYS;}
+function workDay(d){return (d-1)%7<5;}
+function minDays(){return Math.ceil(DAYS*10/14);}
+/* แบบ H เก็บเป็นเหตุการณ์ ไม่ใช่รอบประจำ */
+function episodes(){var n=0;st.ev.forEach(function(e){if(e.start)n++;});return n;}
+function openCount(){var n=0,k;if(!st.open)return 0;for(k=st.ev.length-1;k>=0;k--){n++;if(st.ev[k].start)break;}return n;}
+/* แบบ G: ค่าดีที่สุดของวันต่ำกว่า 80% ของ personal best ติดต่อกันเกิน 2 วัน
+   (GINA 2026 หน้า 173 กล่าวถึง PEF ตกเกิน 20% นานเกิน 2 วัน ในที่นี้ใช้ personal best แทนค่าปกติของผู้ป่วย) */
+function dayBest(d){var x=dayVals(d).filter(function(n){return n!==null;});return x.length?Math.max.apply(null,x):null;}
+function lowRun(){var run=0,best_=0,d,v;if(!is('G')||!cfg.pb)return {now:0,max:0};
+  for(d=1;d<=DAYS;d++){v=dayBest(d);if(v===null)continue;run=v<cfg.pb*0.8?run+1:0;best_=Math.max(best_,run);}
+  return {now:run,max:best_};}
+function trendBox(){var t=lowRun();return t.now>=3?'<div class="box warn"><b>ค่าต่ำกว่า 80% ของ personal best ติดต่อกัน '+t.now+' วัน</b><p>'+esc(cfg.py)+'</p></div>':'';}
+
+function mins(t){var p=String(t).split(':');return p.length<2?NaN:Number(p[0])*60+Number(p[1]);}
+function timeCheck(){
+  var m=st.times.map(mins),i;
+  if(m.some(isNaN))return {ok:false,html:'<div class="box warn">ใส่เวลาให้ครบทุกรอบ</div>'};
+  for(i=1;i<m.length;i++)if(m[i]<=m[i-1])return {ok:false,html:'<div class="box warn">เวลาต้องเรียงจากรอบแรกไปรอบหลัง ถ้าทำงานกะกลางคืนให้บอกพยาบาล</div>'};
+  var need=R===2?480:120;
+  for(i=1;i<m.length;i++)if(m[i]-m[i-1]<need)return {ok:true,html:'<div class="box warn">มีรอบที่ห่างกันไม่ถึง '+(need/60)+' ชั่วโมง (ค่าสมมติ) ถามหมอว่าใช้เวลานี้ได้ไหม</div>'};
+  return {ok:true,html:''};
+}
+
+/* ค่าตัวอย่างแบบกำหนดตายตัว เพื่อให้ผู้ทดสอบทุกคนเห็นเหมือนกัน */
+function target(i){
+  var d=dayOf(i),r=rOf(i),j=((i*37)%21)-10;
+  if(is('A'))return r?461:372;
+  if(is('H'))return [305,362,405,442][Math.min(openCount(),3)];
+  if(is('G'))return Math.round((d>=12&&d<=15?338:446)+j-(r?0:14));
+  if(is('C'))return d===1?362:446;
+  if(is('D'))return [405,455,448,442][r]+j-(workDay(d)&&r>=1&&r<=2?48:0);
+  if(is('F')){var p=Math.min(0.97,0.62+0.38*i/Math.max(1,N-1));return Math.round(460*p*(r?1:0.96)+j/2);}
+  var base=is('E')?420+Math.min(d,10)*5:455, dip=r===0?(0.87+(((d*13)%7)-3)/100):1;
+  return Math.round(base*dip+j);
+}
+function nextBlow(n){var t=target(st.i);return (st.shaky?[t-82,t,t-95,t-9,t-14]:[t-12,t,t-19,t-6,t-9])[n];}
+function gap(a){var s=a.slice().sort(function(x,y){return y-x;});return s[0]-s[1];}
+/* ชมเมื่อ 3 ครั้งแรกต่างกันไม่เกินเกณฑ์ (ค่าสมมติ) ชมความสม่ำเสมอ ไม่ชมค่าสูง */
+function isTight(b){if(b.length<3)return false;var f=b.slice(0,3);return Math.max.apply(null,f)-Math.min.apply(null,f)<=GAP_LIMIT;}
+function recs(){var a=[],k;for(k=0;k<N;k++)if(st.rec[k]&&!st.rec[k].miss)a.push(k);return a;}
+function doneCount(){return recs().length;}
+function tightCount(){return recs().filter(function(k){return st.rec[k].tight;}).length;}
+function dayVals(d){var a=[],r,x;for(r=0;r<R;r++){x=st.rec[(d-1)*R+r];a.push(x&&!x.miss&&x.best!==undefined?x.best:null);}return a;}
+function fullDays(){var c=0,d,r,ok;for(d=0;d<DAYS;d++){ok=true;for(r=0;r<R;r++){var x=st.rec[d*R+r];if(!x||x.miss)ok=false;}if(ok)c++;}return c;}
+function amp(v){var x=v.filter(function(n){return n!==null;});if(x.length<2)return null;var hi=Math.max.apply(null,x),lo=Math.min.apply(null,x);return (hi-lo)/((hi+lo)/2)*100;}
+function avg(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;}
+function pct1(v){return v===null?'–':v.toFixed(1)+'%';}
+
+/* การเทียบกับ personal best */
+function best(){var m=null;recs().forEach(function(k){var v=st.rec[k].best;if(v!==undefined&&(m===null||v>m))m=v;});return m;}
+function ref(v){
+  if(!cfg.show)return null;
+  if(cfg.pb){var p=Math.round(v/cfg.pb*100);return {kind:'pb',ref:cfg.pb,pct:p,z:p>=cfg.g?'g':(p>cfg.r?'y':'r')};}
+  if(is('E'))return {kind:'prov',ref:Math.max(best()||v,v),pct:Math.round(v/Math.max(best()||v,v)*100)};
+  return {kind:'none'};
+}
+var ZN={g:['โซนเขียว','ok'],y:['โซนเหลือง','warn'],r:['โซนแดง','red']};
+function compare(v){
+  var c=ref(v);
+  if(!c)return O().diag?'<p class="small">ช่วงนี้แอปยังไม่เทียบกับค่าอื่น หมอจะแปลผลให้</p>':'';
+  if(c.kind==='none')return '<div class="box soft">หมอยังไม่ได้ใส่ personal best จึงยังเทียบไม่ได้</div>';
+  if(c.kind==='prov')return '<div class="box soft"><span class="small">เทียบกับค่าดีที่สุดที่บันทึกได้ถึงตอนนี้ ('+c.ref+')</span><div class="pct">'+c.pct+'%</div><p class="small">ยังไม่ใช่ personal best ที่หมอยืนยัน จึงยังไม่แบ่งโซน</p></div>';
+  return '<div class="box '+ZN[c.z][1]+'"><span class="small">ค่านี้เทียบกับ personal best ของคุณ ('+c.ref+' L/min)</span><div class="pct">'+c.pct+'%</div><b>'+ZN[c.z][0]+'</b><p><b>แผนต่อไป:</b> '+esc(cfg['p'+c.z])+'</p>'+(c.z==='r'?btn('go:emergency','ดูหน้าฉุกเฉิน','danger solid'):'')+'</div>';
+}
+
+function symPlan(x){
+  if(!x||x.miss)return '';
+  var has=x.sym.length||x.med==='yes';
+  return '<div class="box '+(has?'warn':'ok')+'"><b>'+(has?'วันนี้มีอาการหรือใช้ยาบรรเทา':'วันนี้ไม่มีอาการ')+'</b><p><b>แผนต่อไป:</b> '+esc(has?cfg.py:cfg.pg)+'</p></div>';
+}
+function susceptText(){
+  return O().diag
+    ?'อาการมาๆ หายๆ ได้ หมอต้องเห็นค่าทั้งวันที่มีอาการและวันที่สบายดี จึงจะแปลผลได้ถูก'
+    :'คนเป็นหืดบางคนหลอดลมตีบลงโดยยังไม่รู้สึก การวัดช่วยให้เห็นได้เร็วขึ้น';
+}
+function curve(){
+  return '<svg viewBox="0 0 300 130" width="100%" role="img" aria-label="ภาพประกอบแนวคิด: ความรู้สึกดูคงที่ แต่ค่าที่เป่าได้ขึ้นลง">'+
+  '<text x="4" y="16" font-size="13" font-weight="700" fill="#46636F">ที่รู้สึก</text><path d="M70 22 C130 20 200 24 294 21" fill="none" stroke="#8FA9B6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>'+
+  '<text x="4" y="66" font-size="13" font-weight="700" fill="#075A7F">ที่วัดได้</text><path d="M70 66 C86 40 100 48 112 70 S140 94 156 72 S182 46 198 64 S224 98 240 80 S272 44 294 58" fill="none" stroke="#0A76A6" stroke-width="4" stroke-linecap="round"/>'+
+  '<text x="150" y="124" font-size="11.5" text-anchor="middle" fill="#46636F">ภาพประกอบแนวคิด ไม่ใช่ข้อมูลจริง</text></svg>';
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function btn(a,l,c,dis){return '<button type="button" class="btn '+(c||'')+'" data-act="'+a+'"'+(dis?' disabled':'')+'>'+l+'</button>';}
+function chip(a,v,l,on){return '<button type="button" class="chip" data-act="'+a+'" data-v="'+esc(v)+'" aria-pressed="'+(!!on)+'">'+l+'</button>';}
+function pic(n){return 'img/'+(is('I')?'n-':'')+n+'.png';}
+function img(n,c){return '<img class="mascot '+(c||'')+'" src="'+pic(n)+'" alt="">';}
+
+/* บัตรสะสมแต้ม ใบละ 7 วัน */
+function cardCount(){return Math.ceil(DAYS/7);}
+function cardOf(i){return Math.floor(Math.min(i,N-1)/(7*R));}
+function cardPlan(){var f=Math.floor(DAYS/7),r=DAYS%7;if(!r)return 'บัตร '+f+' ใบ ใบละ 7 วัน';if(!f)return 'บัตร 1 ใบ '+r+' วัน';return 'บัตร 7 วัน '+f+' ใบ แล้วใบสุดท้าย '+r+' วัน';}
+function stamp(k){
+  var x=st.rec[k],c='st',t='',lab='ยังไม่ถึง';
+  if(x&&!x.miss){c+=' on'+(k===st.just?' new':'');lab='ได้แต้มแล้ว';}
+  else if(x){c+=' miss';t='–';lab='ขาด';}
+  else if(k===st.i){c+=' now';lab='รอบนี้';}
+  return '<span class="'+c+'" role="img" aria-label="วันที่ '+dayOf(k)+' '+slotName(k)+' '+lab+'">'+t+'</span>';
+}
+function rows(c,which){
+  var d0=c*7,d1=Math.min(DAYS,d0+7),n=d1-d0,d;
+  var h='<div class="pg" style="grid-template-columns:auto repeat('+n+',minmax(0,'+(n===7?'1fr':'52px')+'))"><span></span>';
+  for(d=d0;d<d1;d++)h+='<span>'+(d+1)+'</span>';
+  which.forEach(function(r){h+='<span>'+O().rounds[r]+'</span>';for(var d=d0;d<d1;d++)h+=stamp(d*R+r);});
+  return h+'</div>';
+}
+function all(){return O().rounds.map(function(_,r){return r;});}
+function card(c){
+  var d0=c*7,d1=Math.min(DAYS,d0+7);
+  return '<div class="pcard"><h3>บัตรสะสมแต้ม ลมหายใจ</h3><div class="sub">ใบที่ '+(c+1)+' จาก '+cardCount()+' · วันที่ '+(d0+1)+(d1>d0+1?'–'+d1:'')+'</div>'+rows(c,all())+'</div>';
+}
+function allCards(){var h='',c;for(c=0;c<cardCount();c++)h+=card(c);return '<div>'+h+'</div>';}
+function cardStamps(c){var n=0,t=0,k;for(k=c*7*R;k<Math.min(N,(c+1)*7*R);k++){t++;if(st.rec[k]&&!st.rec[k].miss)n++;}return [n,t];}
+
+function nextText(i){
+  if(is('H'))return 'ต่อไป: ไม่มีรอบประจำ วัดเมื่อมีอาการ';
+  if(i>=N-1)return 'นี่คือรอบสุดท้าย';
+  var j=i+1;
+  if(is('I'))return 'ต่อไป: พรุ่งนี้ '+esc(timeOf(j))+' น. · บันทึกอาการ';
+  if(is('A'))return 'ต่อไป: พ่นยา รอ 10–15 นาที แล้ววัดอีกครั้ง';
+  var day=dayOf(j)===dayOf(i)?'วันนี้':'พรุ่งนี้';
+  return 'ต่อไป: '+day+' '+esc(timeOf(j))+' น. · '+(isMeas(j)?slotLabel(j):'ยืนยันการใช้ยา');
+}
+
+/* กราฟ Recorded Peak Expiratory Flow */
+var SER=[['#0A76A6','#fff'],['#0A76A6','#0A76A6'],['#9A6A00','#9A6A00'],['#5B3FA8','#5B3FA8']];
+function graph(){
+  var vals=[],k,d,r;
+  recs().forEach(function(k){if(st.rec[k].best!==undefined)vals.push(st.rec[k].best);});
+  var zones=cfg.show&&cfg.pb, prov=cfg.show&&!cfg.pb&&is('E')&&vals.length;
+  var line=zones?Number(cfg.pb):(prov?best():null);
+  var ext=vals.slice(); if(line)ext.push(line); if(zones)ext.push(cfg.pb*cfg.r/100);
+  var lo=ext.length?Math.floor((Math.min.apply(null,ext)-30)/50)*50:250, hi=ext.length?Math.ceil((Math.max.apply(null,ext)+30)/50)*50:550;
+  var step=36, W=Math.max(300,DAYS*step+20), H=240, T=14, B=26;
+  function Y(v){return T+(H-T-B)*(hi-v)/(hi-lo);}
+  function X(d){return 10+(W-20)*(d-0.5)/DAYS;}
+  var tick=(hi-lo)>250?100:50, ax='<svg width="40" height="'+H+'" aria-hidden="true">', s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟ Recorded Peak Expiratory Flow">';
+  if(zones){
+    var yg=Y(Math.min(hi,Math.max(lo,cfg.pb*cfg.g/100))), yr=Y(Math.min(hi,Math.max(lo,cfg.pb*cfg.r/100)));
+    s+='<rect x="0" y="'+T+'" width="'+W+'" height="'+(yg-T)+'" fill="#E3F5EA"/><rect x="0" y="'+yg+'" width="'+W+'" height="'+(yr-yg)+'" fill="#FFF3C9"/><rect x="0" y="'+yr+'" width="'+W+'" height="'+(H-B-yr)+'" fill="#FDE6E6"/>';
+  }
+  for(var v=Math.ceil(lo/tick)*tick;v<=hi;v+=tick){ax+='<text x="36" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#4A6774">'+v+'</text>';s+='<line x1="0" x2="'+W+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#C9DAE3" stroke-width="1"/>';}
+  for(d=1;d<=DAYS;d++)s+='<text x="'+X(d)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="#4A6774">'+d+'</text>';
+  if(line){s+='<line x1="0" x2="'+W+'" y1="'+Y(line)+'" y2="'+Y(line)+'" stroke="#127A48" stroke-width="2" stroke-dasharray="6 4"/>';}
+  for(r=0;r<R;r++){
+    var path='',pen=false,dots='';
+    for(d=1;d<=DAYS;d++){
+      var y=dayVals(d)[r];
+      if(y===null){if(!is('C'))pen=false;continue;}
+      var px=X(d)+(R>1?(r-(R-1)/2)*5:0),py=Y(y);
+      path+=(pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);pen=true;
+      dots+='<circle class="pt" cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4" stroke="'+SER[r][0]+'" stroke-width="2" fill="'+SER[r][1]+'"><title>วันที่ '+d+' '+O().rounds[r]+' '+y+' L/min</title></circle>';
+    }
+    if(path)s+='<path d="'+path+'" fill="none" stroke="'+SER[r][0]+'" stroke-width="1.5" opacity=".75"/>';
+    s+=dots;
+  }
+  var legend=O().rounds.map(function(n,r){return '<span><i style="border-color:'+SER[r][0]+';background:'+SER[r][1]+'"></i>'+(is('C')?'ค่าที่วัด':n)+'</span>';}).join('')+(line?'<span><b style="color:#127A48">- - -</b> '+(zones?'personal best ':'สูงสุดถึงตอนนี้ ')+line+'</span>':'');
+  return '<div class="legend">'+legend+'<span>แกนตั้ง L/min · แกนนอน วันที่</span></div><div class="graph">'+ax+'</svg><div class="gscroll" id="gscroll">'+s+'</svg></div></div>';
+}
+function graphH(){
+  if(!st.ev.length)return '<div class="box soft">ยังไม่มีค่าที่บันทึก</div>';
+  var vals=st.ev.map(function(e){return e.best;}),pb=cfg.show&&cfg.pb;
+  var ext=vals.slice();if(pb){ext.push(pb);ext.push(pb*cfg.r/100);}
+  var lo=Math.floor((Math.min.apply(null,ext)-30)/50)*50,hi=Math.ceil((Math.max.apply(null,ext)+30)/50)*50,H=240,T=14,B=26,W=Math.max(300,vals.length*46+20);
+  function Y(v){return T+(H-T-B)*(hi-v)/(hi-lo);}function X(k){return 10+(W-20)*(k+0.5)/vals.length;}
+  var ax='<svg width="40" height="'+H+'" aria-hidden="true">',s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟ Recorded Peak Expiratory Flow">',v,k;
+  if(pb){var yg=Y(pb*cfg.g/100),yr=Y(pb*cfg.r/100);s+='<rect x="0" y="'+T+'" width="'+W+'" height="'+(yg-T)+'" fill="#E3F5EA"/><rect x="0" y="'+yg+'" width="'+W+'" height="'+(yr-yg)+'" fill="#FFF3C9"/><rect x="0" y="'+yr+'" width="'+W+'" height="'+(H-B-yr)+'" fill="#FDE6E6"/><line x1="0" x2="'+W+'" y1="'+Y(pb)+'" y2="'+Y(pb)+'" stroke="#127A48" stroke-width="2" stroke-dasharray="6 4"/>';}
+  for(v=Math.ceil(lo/50)*50;v<=hi;v+=50){ax+='<text x="36" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#4A6774">'+v+'</text>';s+='<line x1="0" x2="'+W+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#C9DAE3"/>';}
+  st.ev.forEach(function(e,k){
+    if(k&&!e.start)s+='<line x1="'+X(k-1)+'" y1="'+Y(st.ev[k-1].best)+'" x2="'+X(k)+'" y2="'+Y(e.best)+'" stroke="#0A76A6" stroke-width="1.5"/>';
+    s+='<circle class="pt" cx="'+X(k)+'" cy="'+Y(e.best)+'" r="4.5" fill="#0A76A6"><title>วันที่ '+e.day+' '+e.best+' L/min</title></circle><text x="'+X(k)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="#4A6774">'+e.day+'</text>';
+  });
+  return '<div class="legend"><span>จุดละ 1 ครั้งที่วัด · เส้นเชื่อมครั้งในเหตุการณ์เดียวกัน</span>'+(pb?'<span><b style="color:#127A48">- - -</b> personal best '+pb+'</span>':'')+'<span>แกนตั้ง L/min · แกนนอน วันที่</span></div><div class="graph">'+ax+'</svg><div class="gscroll" id="gscroll">'+s+'</svg></div></div>';
+}
+function evTable(){
+  if(!st.ev.length)return '';
+  return '<div class="dtbl"><table><tr><th>วัน</th><th>ค่า</th><th>อาการ</th></tr>'+st.ev.map(function(e){return '<tr><td>'+e.day+'</td><td class="'+(cfg.show&&cfg.pb?'z'+ref(e.best).z:'')+'">'+e.best+'</td><td>'+(e.sym.length?esc(e.sym.join(', ')):'–')+'</td></tr>';}).join('')+'</table></div>';
+}
+function symTable(){
+  var h='',d,x;
+  for(d=1;d<=DAYS;d++){x=st.rec[d-1];if(!x)continue;h+='<tr><td>'+d+'</td><td>'+(x.miss?'ขาด':(x.sym.length?esc(x.sym.join(', ')):'ไม่มี'))+'</td><td>'+(x.miss?'–':(x.med==='yes'?'ใช้':'ไม่ใช้'))+'</td></tr>';}
+  return h?'<div class="dtbl"><table><tr><th>วัน</th><th>อาการ</th><th>ยาบรรเทา</th></tr>'+h+'</table></div>':'<p class="small">ยังไม่มีบันทึก</p>';
+}
+function dayTable(){
+  var h='<div class="dtbl"><table><tr><th>วัน</th>'+O().rounds.map(function(n){return '<th>'+(is('C')?'ค่า':n)+'</th>';}).join('')+'</tr>',d,r,any=false;
+  for(d=1;d<=DAYS;d++){
+    var cells='',has=false;
+    for(r=0;r<R;r++){
+      var x=st.rec[(d-1)*R+r],t='–',c='';
+      if(x){has=true;if(x.miss)t='ขาด';else if(x.check)t='ใช้ยา ✓';else{t=x.best;if(cfg.show&&cfg.pb)c='z'+ref(x.best).z;}}
+      cells+='<td class="'+c+'">'+t+'</td>';
+    }
+    if(has){any=true;h+='<tr><td>'+d+'</td>'+cells+'</tr>';}
+  }
+  return any?h+'</table></div>':'<p class="small">ยังไม่มีค่าที่บันทึก</p>';
+}
+
+function zoneTable(){
+  if(is('I'))return '<div class="box ok"><b>ไม่มีอาการ</b><p>'+esc(cfg.pg)+'</p></div><div class="box warn"><b>มีอาการหรือต้องใช้ยาบรรเทา</b><p>'+esc(cfg.py)+'</p></div><div class="box red"><b>อาการหนัก</b><p>'+esc(cfg.pr)+'</p></div><p class="small">ข้อความแผนในต้นแบบเป็นตัวอย่าง หมอเป็นคนกำหนดว่าอาการระดับไหนทำอะไร</p>';
+  if(!(cfg.show&&cfg.pb))return '<div class="box soft">'+(O().diag?'ช่วงวินิจฉัยยังไม่มีแผนโซนสี หมอจะทำให้หลังแปลผล':'ยังไม่มีแผนโซนสี หมอจะทำให้เมื่อยืนยัน personal best')+'</div>';
+  var g=Math.ceil(cfg.pb*cfg.g/100),r=Math.floor(cfg.pb*cfg.r/100);
+  return '<div class="box ok"><b>เขียว ≥ '+cfg.g+'% ('+g+' ขึ้นไป)</b><p>'+esc(cfg.pg)+'</p></div>'+
+   '<div class="box warn"><b>เหลือง '+cfg.r+'–'+cfg.g+'% ('+(r+1)+'–'+(g-1)+')</b><p>'+esc(cfg.py)+'</p></div>'+
+   '<div class="box red"><b>แดง ≤ '+cfg.r+'% ('+r+' ลงไป)</b><p>'+esc(cfg.pr)+'</p></div><p class="small">ข้อความแผนในต้นแบบเป็นตัวอย่าง หมอเป็นคนกำหนด</p>';
+}
+
+var V={
+order:function(){
+  return '<div class="hero-row"><div><span class="small">หมอสั่งแบบ '+cfg.k+'</span><h2>'+O().name+'</h2></div>'+img('smile')+'</div>'+
+  '<div class="box soft"><b>เพื่ออะไร</b><p>'+O().purpose+'</p></div>'+
+  '<div class="box"><b>ต้องทำอะไร</b><p>'+O().how+(is('A')||is('C')?'':' เป็นเวลา '+DAYS+' วัน')+(is('I')?'':' ใช้เครื่องเดิมทุกครั้ง')+'</p></div>'+
+  (is('H')?'<div class="box"><b>ไม่มีบัตรสะสมแต้ม</b><p>แบบนี้วัดเฉพาะตอนจำเป็น จึงไม่ให้แต้ม</p></div>':'<div class="box"><b>สะสมแต้ม</b><p>ทำครบ 1 รอบ ได้ 1 แต้ม · '+cardPlan()+'</p></div>')+
+  '<div class="box"><b>นัดดูผล</b><p>'+(is('A')?'วันนี้ในคลินิก':'วันที่ '+(DAYS+1)+' ที่คลินิก (ตัวอย่าง)')+'</p></div>'+
+  '<div class="push">'+btn(is('A')||is('H')?'go:consent':(is('I')?'go:routine':'go:why'),'เริ่มตั้งค่า')+'</div>';
+},
+why:function(){
+  return '<div class="hero-row"><div><h2>สบายดี ก็ยังต้องวัด</h2></div>'+img('smile')+'</div>'+
+  '<div class="box">'+curve()+'</div><div class="box soft"><p>'+susceptText()+'</p></div>'+
+  '<p class="small">ค่าที่ขึ้นลงไม่ได้แปลว่าจะกำเริบเสมอไป หมอเป็นคนแปลผล</p>'+
+  '<div class="push">'+btn('go:routine','เข้าใจแล้ว')+'</div>';
+},
+routine:function(){
+  var t=timeCheck();
+  var boxes=st.times.map(function(v,r){
+    var label=R===2?'รอบ'+O().rounds[r]:(R===1?'เวลาเตือนประจำวัน':'รอบที่ '+(r+1));
+    var chips='';
+    if(R===2){var key=r?'pm':'am';chips='<p class="small" style="margin:8px 0 6px">ผูกกับกิจวัตร (ไม่บังคับ)</p><div class="chips">'+(r?PM:AM).map(function(a){return chip(key,a,a,st[key]===a);}).join('')+'</div>';}
+    return '<div class="box"><label for="t-'+r+'"><b>'+label+'</b></label><input class="big" type="time" id="t-'+r+'" data-time="'+r+'" value="'+esc(v)+'">'+chips+'</div>';
+  }).join('');
+  return '<h2>'+(is('I')?'จะบันทึกตอนไหน':'จะเป่าตอนไหน')+'</h2><p class="small">แตะที่ตัวเลขเพื่อตั้งเวลาเอง แอปจะเตือนตามเวลานี้ทุกวัน</p>'+boxes+
+  '<div id="time-msg">'+t.html+'</div><div class="push">'+btn('go:consent','ต่อไป','time-next',!t.ok)+'</div>';
+},
+routine2:function(){return V.routine().replace('data-act="go:consent"','data-act="home"').replace('ต่อไป','บันทึกเวลา');},
+consent:function(){
+  return '<h2>ข้อมูลของคุณ</h2><p>'+(is('I')?'อาการ เวลา และการใช้ยา':'ค่าที่เป่า เวลา อาการ และการใช้ยา')+' จะส่งให้ทีมรักษาของคุณ</p>'+
+  '<label class="check" for="c-consent"><input type="checkbox" id="c-consent" data-chk="consent"'+(st.consent?' checked':'')+'><span>ฉันยินยอมให้ส่งข้อมูลนี้</span></label>'+
+  (is('A')?'':'<label class="check" for="c-helper"><input type="checkbox" id="c-helper" data-chk="helper"'+(st.helper?' checked':'')+'><span>ให้คนในบ้านช่วยเตือน เมื่อฉันพลาดรอบ (ไม่บังคับ ไม่ส่งค่าที่เป่าให้)</span></label>')+
+  '<div class="push">'+btn(is('I')?'onboard':'go:practice',is('I')?'เริ่มบันทึก':'ต่อไป','',!st.consent)+'</div>';
+},
+practice:function(){
+  return '<h2>วิธีเป่า</h2><div class="box soft">▶ วิดีโอสาธิต 1 นาที (ตัวอย่าง)</div>'+
+  '<ol class="how"><li>ยืนหรือนั่งตัวตรง</li><li>หายใจเข้าให้เต็มที่</li><li>อมปากเป่าให้สนิท ลิ้นไม่ปิดรู</li><li>เป่าออกแรงและเร็วที่สุดหนึ่งครั้ง</li></ol>'+
+  '<div class="box warn">ให้พยาบาลดูคุณเป่าก่อนเริ่ม</div><div class="push">'+btn('onboard','พยาบาลตรวจแล้ว เป่าได้')+'</div>';
+},
+lock:function(){
+  var i=Math.min(st.i,N-1),p=st.i>0?st.rec[st.i-1]:null,x=st.rec[i],m;
+  var blowE='เป่าออกที่เครื่องวัด ไม่ใช่พ่นยา';
+  if((is('H')||is('I'))&&st.i<N){
+    var h_=is('H');
+    m=h_?(st.open?{img:'smile',t:'ถึงเวลาวัดซ้ำ',b:'ยังไม่กลับโซนเขียว',e:blowE,tag:'วัดซ้ำ',go:'go:danger'}:{img:'smile',t:'มีอาการหรือเปล่า',b:'ถ้ามีอาการ เปิดแอปแล้วเป่าเครื่องวัด',e:'ไม่มีรอบประจำ',tag:'เปิดแอป',go:'home'})
+      :(x?{img:'happy',t:'วันนี้บันทึกแล้ว',b:'ได้แต้มของวันนี้',e:'ถ้าหอบหนัก โทร 1669',tag:'ดูบัตร',go:'home'}:{img:p&&p.miss?'sad':'smile',t:'วันนี้มีอาการไหม',b:'บันทึกอาการในแอป ใช้เวลาไม่นาน',e:'ถ้าหอบหนัก โทร 1669',tag:'กดเลย',go:'go:danger'});
+  }
+  else if(st.i>=N)m={img:'happy',t:'ถึงเส้นชัยแล้ว!',b:'ไปพบหมอตามนัด เอาเครื่องวัดไปด้วย',e:'ครบ '+DAYS+' วัน',tag:'ดูสรุป',go:'home'};
+  else if(x)m={img:'happy',t:'ได้แต้มของรอบนี้แล้ว',b:'บันทึกเรียบร้อย',e:'ทุกแต้มนับ ไม่ว่าค่าจะเท่าไร',tag:'ดูบัตร',go:'home'};
+  else if(!isMeas(i))m={img:p&&p.miss?'sad':'smile',t:'วันนี้ใช้ยาหรือยัง',b:'กดยืนยันในแอปเมื่อใช้ยาแล้ว',e:'ใช้ยาตามที่หมอสั่ง',tag:'กดเลย',go:'home'};
+  else if(p&&p.miss)m={img:'sad',t:'พลาดไปไม่เป็นไรนะ',b:'ไม่สบายหรือเปล่า รอบนี้ยังเก็บได้',e:'ถ้าหอบหนัก โทร 1669',tag:'กดเลย',go:'go:danger'};
+  else if(!is('A')&&p&&p.sym&&!p.sym.length&&rOf(i)===0&&dayOf(i)%3===0)m={img:'smile',t:'สบายดี ก็ยังต้องเป่า',b:'หลอดลมอาจเปลี่ยนได้โดยไม่รู้สึก · เป่าเครื่องวัด 3 ครั้ง',e:blowE,tag:'กดเลย',go:'go:danger'};
+  else m={img:'smile',t:'ได้เวลาเป่า'+slotLabel(i),b:'เป่าเครื่องวัด 3 ครั้ง'+(anchor(i)?' · '+esc(anchor(i)):''),e:blowE,tag:'กดเลย',go:'go:danger'};
+  return '<div class="lock"><div class="clock">'+esc(timeOf(i)||'09:30')+'<small>วันที่ '+dayOf(i)+' จาก '+DAYS+' (จำลอง)</small></div>'+
+  '<button type="button" class="noti" data-act="'+m.go+'"><span class="nh"><img src="img/stamp.png" alt=""><span><span class="app">PAOO · ตอนนี้</span><span><b>'+m.t+'</b></span><span>'+m.b+'</span></span></span>'+
+  '<span class="pic"><img src="'+pic(m.img)+'" alt=""><span class="bubble">'+m.t+'<em>'+m.e+'</em><i>'+m.tag+'</i></span></span>'+
+  (is('H')?'':'<span class="strip" style="display:block">'+rows(cardOf(i),[rOf(i)])+'</span>')+'</button><p class="small" style="text-align:center">แตะแจ้งเตือนเพื่อเปิดแอป</p></div>';
+},
+home:function(){
+  var i=st.i,d=dayOf(i),x=st.rec[i],h='';
+  if(is('H')){
+    var today=st.ev.filter(function(e){return e.day===d;});
+    h='<div class="day"><h2>วันที่ '+d+' จาก '+DAYS+'</h2><span class="small">แบบ H · นัดหมออีก '+(DAYS+1-d)+' วัน</span></div><div class="box soft">'+O().purpose+'</div>';
+    if(st.open)h+='<div class="box warn"><b>ครั้งล่าสุดยังไม่กลับโซนเขียว</b><p>'+esc(cfg.py)+'</p></div>'+btn('go:danger','วัดซ้ำ','big');
+    else h+='<div class="hero-row">'+img('smile')+'<div class="box"><b>วันนี้ไม่มีรอบประจำ</b><p class="small">มีอาการเมื่อไรค่อยวัด</p></div></div>'+btn('go:danger','ฉันมีอาการ','big');
+    if(today.length){var l=today[today.length-1];h+='<div class="box"><span class="small">ค่าล่าสุดวันนี้</span><div class="num">'+l.best+'</div><span class="small">L/min · วันนี้วัด '+today.length+' ครั้ง</span></div>'+compare(l.best);}
+    return h+'<div class="push">'+btn('go:emergency','หอบหนักตอนนี้','danger')+'</div>';
+  }
+  h+='<div class="day"><h2>'+(is('A')?'ตรวจในคลินิก':'วันที่ '+d+' จาก '+DAYS)+'</h2><span class="small">แบบ '+cfg.k+(is('A')?'':' · นัดหมออีก '+(DAYS+1-d)+' วัน')+'</span></div>';
+  h+='<div class="box soft">'+O().purpose+'</div>';
+  var p=i>0?st.rec[i-1]:null;
+  if(p&&p.miss){
+    h+='<div class="box warn"><div class="hero-row"><div><b>รอบที่แล้วไม่ได้บันทึก</b><p class="small">ไม่เป็นไร แต้มอื่นยังอยู่ เพราะอะไรหรือ (ไม่ตอบก็ได้)</p></div>'+img('sad')+'</div><div class="chips">'+
+      REASON.map(function(r){return chip('reason',r,r,p.reason===r);}).join('')+'</div>'+
+      (p.reason==='ไม่สบาย'?'<p><b>ถ้าอาการแย่ลง ติดต่อคลินิก ถ้าหอบหนักกดปุ่มแดงด้านล่าง</b></p>':'')+(st.helper?'<p class="small">จำลอง: แจ้งคนช่วยเตือนแล้ว</p>':'')+'</div>';
+  }
+  if(d===3&&st.checkin===null){h+='<div class="box"><b>พยาบาลฝากถาม</b><p class="small">สองวันแรกติดตรงไหนไหม</p><div class="chips">'+chip('checkin','ok','ราบรื่นดี')+chip('checkin','call','อยากให้ติดต่อกลับ')+'</div></div>';}
+  else if(d===3&&st.checkin==='call'){h+='<div class="box ok">ส่งคำขอให้พยาบาลแล้ว (จำลอง)</div>';}
+  if(x){
+    h+='<div class="hero-row">'+img('happy')+'<div class="box ok"><b>'+(x.check?'ยืนยันการใช้ยาแล้ว':slotLabel(i)+' ได้แต้มแล้ว')+'</b><p class="small">'+nextText(i)+'</p></div></div>';
+    if(!x.check&&!x.miss&&x.best!==undefined)h+=trendBox()+'<div class="box"><span class="small">ค่าล่าสุด</span><div class="num">'+x.best+'</div><span class="small">L/min</span></div>'+compare(x.best);
+    if(is('I'))h+=symPlan(x);
+    if(i===N-1)h+=btn('finish','ดูสรุป');
+  } else if(is('A')&&i===1&&!st.waited){
+    h+='<div class="box warn"><b>พยาบาลให้พ่นยาขยายหลอดลม แล้วรอ 10–15 นาที</b></div>'+btn('waited','ครบเวลาแล้ว (จำลอง)');
+  } else if(!isMeas(i)){
+    h+='<div class="hero-row">'+img('smile')+'<div class="box"><b>วันนี้ใช้ยาตามที่หมอสั่งแล้วหรือยัง</b><p class="small">'+esc(timeOf(i))+' น. · ไม่ต้องเป่าวันนี้</p></div></div>'+btn('medcheck','ใช้ยาแล้ว','big');
+  } else {
+    var note=is('C')?(d===1?'วัดก่อนเริ่มยาครั้งแรก ถ้าเริ่มยาไปแล้วใช้ต่อได้ ไม่ต้องหยุด':'ครบ 4 สัปดาห์แล้ว วัดเทียบกับวันแรก'):(anchor(i)?esc(anchor(i)):'');
+    h+=trendBox()+'<div class="hero-row">'+(p&&p.miss?'':img('smile'))+'<div class="box"><b>'+slotLabel(i)+(timeOf(i)?' · '+esc(timeOf(i))+' น.':'')+'</b><p class="small">'+(note?note+'<br>':'')+(is('I')?'ไม่ต้องเป่าเครื่องวัด':'เป่าเครื่องวัด ไม่ใช่พ่นยา')+'</p></div></div>'+btn('go:danger',is('I')?'บันทึกวันนี้':'เริ่มวัด','big');
+  }
+  h+='<div><p><b>สะสมแล้ว '+doneCount()+' จาก '+N+' แต้ม</b></p>'+card(cardOf(i))+'</div>';
+  h+='<div class="push">'+btn('go:emergency','หอบหนักตอนนี้','danger')+'</div>';
+  return h;
+},
+danger:function(){
+  return '<h2>'+(is('I')?'':'ก่อนเป่า ')+'ตอนนี้มีอาการเหล่านี้ไหม</h2><div class="box red"><ul class="how"><li>หอบหนัก</li><li>พูดไม่เป็นประโยค</li><li>พ่นยาแล้วไม่ดีขึ้น</li></ul></div>'+
+  '<div class="push">'+btn('go:emergency','มี','danger solid')+'</div>'+btn('dangerno','ไม่มี');
+},
+emergency:function(){
+  return '<h2>ไม่ต้องเป่า ขอความช่วยเหลือเดี๋ยวนี้</h2><div class="box red"><p>โทร</p><div class="num">1669</div><p>หรือไปโรงพยาบาลที่ใกล้ที่สุด และใช้ยาตามที่หมอสั่ง</p></div>'+
+  '<div class="box warn">แอปนี้ไม่มีคนเฝ้าตลอด 24 ชั่วโมง ไม่มีใครรู้ว่าคุณมีอาการจนกว่าคุณจะติดต่อเอง</div><div class="push">'+btn('home','กลับหน้าวันนี้','ghost')+'</div>';
+},
+connect:function(){
+  if(st.nolink)return '<h2>ต่อเครื่องไม่ได้</h2><ol class="how"><li>เปิดเครื่องวัด</li><li>เปิด Bluetooth ในโทรศัพท์</li><li>วางเครื่องใกล้โทรศัพท์</li><li>ชาร์จแบตเตอรี่</li></ol><div class="push">'+btn('retry','ลองใหม่')+'</div>'+btn('go:manual','กรอกค่าจากจอเครื่อง','ghost');
+  return '<h2>เชื่อมต่อเครื่องแล้ว</h2><div class="box ok">พร้อมรับค่า (จำลอง)</div><div class="push">'+btn('startblow','เริ่มเป่า')+'</div>';
+},
+manual:function(){
+  return '<h2>กรอกค่าสูงสุดจาก 3 ครั้ง</h2><p class="small">ใช้ได้เมื่อหมออนุญาต ค่านี้จะติดป้าย "กรอกเอง"</p><label for="m-val">ค่า PEF (L/min)</label><input class="big" id="m-val" type="number" inputmode="numeric" min="60" max="1000">'+
+  (st.err?'<div class="box warn">'+st.err+'</div>':'')+'<div class="push">'+btn('manualok','ต่อไป')+'</div>'+btn('home','ยกเลิก','ghost');
+},
+blow:function(){
+  var b=st.draft.blows,n=b.length,slots=Math.max(3,n),k;
+  var complete=n>=5||(n>=3&&gap(b)<=GAP_LIMIT);
+  var h='<h2>'+(complete?'เป่าครบแล้ว':'เป่าครั้งที่ '+(n+1))+'</h2><p class="small">หายใจเข้าเต็มที่ แล้วเป่าแรงและเร็วที่สุด</p><div class="blows">';
+  for(k=0;k<slots;k++)h+='<div class="blow'+(k<n?' has':'')+'"><span class="small">ครั้ง '+(k+1)+'</span><b>'+(k<n?b[k]:'–')+'</b></div>';
+  h+='</div>';
+  if(n<3)return h+'<div class="push">'+btn('blow','เป่า (จำลอง)','big')+'</div>';
+  var far=gap(b)>GAP_LIMIT;
+  if(far&&n<5)return h+'<div class="box warn"><b>สองค่าที่ดีที่สุดยังห่างกัน</b><p class="small">ลองอีกครั้ง ปิดปากให้สนิท และเป่าให้เร็วตั้งแต่เริ่ม</p></div><div class="push">'+btn('blow','เป่าอีกครั้ง','big')+'</div>';
+  var msg;
+  if(far)msg='<div class="box warn">บันทึกได้ จะแจ้งหมอว่ารอบนี้ค่าไม่ค่อยนิ่ง</div>';
+  else if(isTight(b))msg='<div class="box ok"><div class="hero-row">'+img('happy')+'<div><b>เยี่ยมมาก! 3 ครั้งใกล้กัน</b><p class="small">เป่าสม่ำเสมอแล้ว รอบหน้าก็เป่าให้สุดแรงแบบนี้ทุกครั้งนะ</p></div></div></div>';
+  else if(n>3)msg='<div class="box ok"><b>ทำได้แล้ว!</b><p class="small">ปรับตามคำแนะนำจนสองค่าที่ดีที่สุดใกล้กัน</p></div>';
+  else msg='<div class="box ok">บันทึกค่าที่ดีที่สุดได้เลย</div>';
+  return h+msg+'<div class="push">'+btn('go:symptom','ต่อไป')+'</div>';
+},
+symptom:function(){
+  var f=st.draft;
+  return '<h2>อีกนิดเดียว</h2>'+
+  (is('A')?'':'<div><b>'+(is('I')?'วันนี้ใช้ยาพ่นบรรเทาอาการไหม':'ก่อนเป่ารอบนี้ พ่นยาขยายหลอดลมไหม')+'</b><div class="chips">'+chip('med','yes',is('I')?'ใช้':'พ่น',f.med==='yes')+chip('med','no',is('I')?'ไม่ได้ใช้':'ไม่ได้พ่น',f.med==='no')+'</div></div>')+
+  (is('D')?'<div><b>ตอนนี้อยู่ที่ไหน</b><div class="chips">'+chip('place','ที่ทำงาน','ที่ทำงาน',f.place==='ที่ทำงาน')+chip('place','บ้าน','บ้านหรือที่อื่น',f.place==='บ้าน')+'</div></div>':'')+
+  '<div><b>ช่วงนี้มีอาการอะไร (เลือกได้หลายข้อ)</b><div class="chips">'+SYM.map(function(s){return chip('sym',s,s,f.sym.indexOf(s)>=0);}).join('')+'</div><p class="small">ไม่มีอาการไม่ต้องเลือก</p></div>'+
+  '<div class="push">'+btn('save','บันทึก','',f.med===null)+'</div>';
+},
+done:function(){
+  if(is('H')){
+    var l=st.last,t=cfg.show&&cfg.pb?ref(l.best):null;
+    var o='<div class="hero-row"><div><h2>บันทึกแล้ว</h2><p>'+(st.open?'ยังต้องวัดซ้ำ':(t&&t.z==='g'?'กลับสู่โซนเขียว จบเหตุการณ์นี้':'ส่งข้อมูลให้หมอแล้ว'))+'</p></div>'+img(st.open?'smile':'happy','big')+'</div>';
+    o+='<div class="box"><span class="small">ค่าครั้งนี้</span><div class="num">'+l.best+'</div><span class="small">L/min</span></div>'+compare(l.best);
+    if(l.tight)o+='<div class="box ok"><b>3 ครั้งใกล้กัน เป่าได้ดีมาก</b></div>';
+    if(episodes()>=EP_LIMIT)o+='<div class="box warn">มีอาการแล้ว '+episodes()+' ครั้งในช่วงนี้ แอปจะแจ้งหมอ (เกณฑ์สมมติ)</div>';
+    return o+'<div class="push">'+btn('home','กลับหน้าวันนี้')+'</div>';
+  }
+  if(is('I')){
+    var y=st.rec[st.i],ci=cardOf(st.i);
+    return '<div class="hero-row"><div><h2>ได้อีก 1 แต้ม!</h2><p>สะสมแล้ว '+doneCount()+' จาก '+N+' แต้ม</p></div>'+img('happy','big')+'</div>'+symPlan(y)+'<div class="box"><b>'+nextText(st.i)+'</b></div>'+card(ci)+'<div class="push">'+btn('home','กลับหน้าวันนี้')+'</div>';
+  }
+  var x=st.rec[st.i],c=cardOf(st.i),end=st.i%(7*R)===7*R-1||st.i===N-1,cs=cardStamps(c);
+  var h='<div class="hero-row"><div><h2>'+(end?'จบบัตรใบที่ '+(c+1)+' แล้ว':'ได้อีก 1 แต้ม!')+'</h2><p>'+(end?'เก็บได้ '+cs[0]+' จาก '+cs[1]+' แต้ม':'สะสมแล้ว '+doneCount()+' จาก '+N+' แต้ม')+'</p></div>'+img('happy','big')+'</div>';
+  if(!x.check){
+    h+=trendBox()+'<div class="box"><span class="small">ค่าที่บันทึกรอบนี้</span><div class="num">'+x.best+'</div><span class="small">L/min'+(x.manual?' · กรอกเอง':'')+'</span></div>'+compare(x.best);
+    if(x.tight)h+='<div class="box ok"><b>3 ครั้งใกล้กัน เป่าได้ดีมาก</b><p class="small">ทำแบบนี้ได้แล้ว '+tightCount()+' รอบ</p></div>';
+    if(!is('A')&&!x.sym.length)h+='<div class="box soft"><b>วันที่สบายดีก็มีความหมาย</b><p class="small">'+susceptText()+'</p></div>';
+    if(x.sym.indexOf('หายใจลำบาก')>=0)h+='<div class="box warn">คุณเลือก "หายใจลำบาก" ถ้าแย่ลงให้ติดต่อคลินิก ถ้าหอบหนักโทร 1669</div>';
+  }
+  h+='<div class="box"><b>'+nextText(st.i)+'</b></div>'+card(c);
+  return h+'<div class="push">'+btn('home',is('A')&&st.i<N-1?'ไปขั้นต่อไป':'กลับหน้าวันนี้')+'</div>';
+},
+graph:function(){
+  if(is('I'))return '<h2>บันทึกอาการ</h2><p class="small">อาการและการใช้ยาบรรเทาของทุกวัน (แบบนี้ไม่ใช้ peak flow)</p>'+symTable();
+  if(is('H'))return '<h2 lang="en">Recorded Peak Expiratory Flow</h2><p class="small">ค่าที่เป่าตอนมีอาการ</p>'+graphH()+'<h3>ค่าที่บันทึก</h3>'+(evTable()||'<p class="small">ยังไม่มี</p>');
+  return '<h2 lang="en">Recorded Peak Expiratory Flow</h2><p class="small">ค่าที่เป่าได้ของทุกวัน (ค่าดีที่สุดของแต่ละรอบ)</p>'+graph()+
+  (cfg.show&&cfg.pb?'<p class="small">พื้นสีคือโซนเทียบ personal best</p>':(O().diag?'<p class="small">กราฟนี้ยังไม่บอกว่าปกติหรือไม่ หมอเป็นคนแปลผล</p>':''))+
+  '<h3>ค่าทุกวัน</h3>'+dayTable();
+},
+plan:function(){
+  var i=Math.min(st.i,N-1),h='<h2>แผนต่อไป</h2><ul class="line">';
+  var upcoming=is('H')?(st.open?'วัดซ้ำตามที่หมอกำหนด':'ไม่มีรอบประจำ วัดเมื่อมีอาการ'):st.i>=N?'ครบทุกรอบแล้ว':(st.rec[i]?nextText(i).replace('ต่อไป: ',''):(timeOf(i)?'วันนี้ '+esc(timeOf(i))+' น. · ':'')+(isMeas(i)?slotLabel(i):'ยืนยันการใช้ยา'));
+  h+='<li><span>รอบถัดไป</span><b>'+upcoming+'</b></li>';
+  if(is('H'))h+='<li><span>ช่วงติดตาม</span><b>ถึงวันที่ '+DAYS+'</b></li>';
+  else if(!is('A')){
+    var c=cardOf(i),e=Math.min(DAYS,(c+1)*7);
+    h+='<li><span>บัตรใบนี้</span><b>ใบที่ '+(c+1)+' จาก '+cardCount()+' จบวันที่ '+e+'</b></li><li><span>ครบกำหนด</span><b>วันที่ '+DAYS+(st.i<N?' (อีก '+(DAYS-dayOf(i)+1)+' วันรวมวันนี้)':'')+'</b></li>';
+  }
+  h+='<li><span>นัดหมอ</span><b>'+(is('A')?'วันนี้ หลังตรวจเสร็จ':'วันที่ '+(DAYS+1))+'</b></li><li><span>หลังนัด</span><b>'+O().after+'</b></li></ul>';
+  if(is('G'))h+=trendBox();
+  h+='<h3>'+(is('I')?'ถ้าอาการเป็นแบบนี้ ให้ทำอะไร':'ถ้าค่าเป็นแบบนี้ ให้ทำอะไร')+'</h3>'+zoneTable()+'<div class="box red">หอบหนัก ไม่ว่า'+(is('I')?'กรณีใด':'ค่าเท่าไร')+' โทร 1669</div>';
+  return h;
+},
+history:function(){return '<h2>บัตรของฉัน</h2><p>สะสมแล้ว '+doneCount()+' จาก '+N+' แต้ม</p>'+allCards();},
+help:function(){
+  return '<h2>ช่วยเหลือ</h2><div class="box soft"><b>แบบ '+cfg.k+' · '+O().name+'</b><p>'+O().purpose+'</p></div>'+
+  (is('A')||is('H')||is('I')?'':'<div class="box"><b>สบายดี ทำไมยังต้องวัด</b><p>'+susceptText()+'</p>'+curve()+'</div>')+
+  (is('I')?'<div class="box"><b>อาการที่ให้บันทึก</b><p>'+SYM.join(' · ')+'</p></div>':'<div class="box"><b>วิธีเป่า</b><ol class="how"><li>ยืนหรือนั่งตัวตรง</li><li>หายใจเข้าให้เต็มที่</li><li>อมปากเป่าให้สนิท</li><li>เป่าแรงและเร็วที่สุด</li></ol></div>')+
+  (is('A')||is('H')?'':'<div class="box"><b>เวลาที่เลือกไว้</b><p>'+st.times.map(function(t,r){return (R===1?'ทุกวัน':O().rounds[r])+' '+esc(t)+' น.'+(anchor(r)?' · '+esc(anchor(r)):'');}).join('<br>')+'</p></div>'+btn('go:routine2','เปลี่ยนเวลา','ghost'))+
+  '<div class="push">'+btn('go:emergency','หอบหนักตอนนี้','danger')+'</div>';
+},
+finish:function(){
+  if(is('H'))return '<div class="hero-row"><div><h2>ครบ '+DAYS+' วันแล้ว</h2><p>มีอาการ '+episodes()+' ครั้ง วัดทั้งหมด '+st.ev.length+' ครั้ง</p></div>'+img('happy','big')+'</div><div class="box ok"><b>ส่งสรุปให้หมอแล้ว (จำลอง)</b></div><div class="box soft"><b>แผนต่อไป</b><p>'+O().after+'</p></div>'+btn('go:graph','ดูกราฟค่าที่บันทึก','ghost');
+  var ok=is('B')||is('E')?fullDays()>=minDays():true;
+  return '<div class="hero-row"><div><h2>'+(is('A')?'ตรวจครบแล้ว':'ครบ '+DAYS+' วันแล้ว')+'</h2><p>สะสมได้ '+doneCount()+' จาก '+N+' แต้ม</p></div>'+img('happy','big')+'</div>'+
+  (ok?'<div class="box ok"><b>ส่งสรุปให้หมอแล้ว (จำลอง)</b></div>':'<div class="box warn"><b>ส่งเท่าที่มีให้หมอแล้ว (จำลอง)</b><p class="small">ข้อมูลน้อยกว่าเกณฑ์ตัวอย่าง หมอจะบอกว่าต้องทำต่อไหม</p></div>')+
+  '<div class="box soft"><b>แผนต่อไป</b><p>'+O().after+'</p></div>'+btn('go:graph',is('I')?'ดูบันทึกอาการ':'ดูกราฟค่าที่บันทึก','ghost')+allCards();
+}
+};
+
+/* รายงานฝั่งหมอ */
+function stat(b,s){return '<div><b>'+b+'</b><span>'+s+'</span></div>';}
+function change(a,b){return a!==null&&b!==null?(b-a)/a*100:null;}
+function report(){
+  var head='<p class="small">แบบ '+cfg.k+' · '+O().name+'</p><div class="stats">';
+  if(is('H')){
+    var zc={g:0,y:0,r:0};st.ev.forEach(function(e){if(cfg.pb)zc[e.best/cfg.pb*100>=cfg.g?'g':(e.best/cfg.pb*100>cfg.r?'y':'r')]++;});
+    return head+stat(episodes(),'ครั้งที่มีอาการ · เกณฑ์สมมติให้ทบทวน ≥'+EP_LIMIT)+stat(st.ev.length,'จำนวนครั้งที่วัด')+stat(cfg.pb?zc.g+' / '+zc.y+' / '+zc.r:'–','ค่า เขียว / เหลือง / แดง')+'</div>'+
+      (episodes()>=EP_LIMIT?'<p class="small"><b>มีอาการบ่อย: พิจารณาให้วัดถี่ขึ้น (แบบ F หรือ G)</b></p>':'')+(st.open?'<p class="small"><b>เหตุการณ์ล่าสุดยังไม่กลับโซนเขียว</b></p>':'')+
+      (st.ev.length?'<div class="tbl"><table><tr><th>วัน</th><th>ค่า</th><th>อาการ</th><th>หมายเหตุ</th></tr>'+st.ev.map(function(e){return '<tr><td>'+e.day+'</td><td>'+e.best+'</td><td>'+(e.sym.length?esc(e.sym.join(', ')):'–')+'</td><td>'+[e.start?'เริ่มเหตุการณ์':'',e.med==='yes'?'พ่นยาก่อน':'',e.manual?'กรอกเอง':''].filter(Boolean).join(', ')+'</td></tr>';}).join('')+'</table></div>':'<p class="small">ยังไม่มีการวัด</p>');
+  }
+  if(is('I')){
+    var ks=recs(),sd=ks.filter(function(k){return st.rec[k].sym.length;}).length,md=ks.filter(function(k){return st.rec[k].med==='yes';}).length;
+    return head+stat(ks.length+'/'+N,'วันที่บันทึก')+stat(sd,'วันที่มีอาการ')+stat(md,'วันที่ใช้ยาบรรเทา')+'</div><p class="small" style="margin:10px 0">เวลาเตือน: '+st.times.map(esc).join(' · ')+'</p><div class="tbl">'+symTable()+'</div>';
+  }
+  var h=head+stat(doneCount()+'/'+N,'รอบที่บันทึก'),d,v;
+  if(is('A')){v=dayVals(1);var c=change(v[0],v[1]);h+=stat((v[0]||'–')+' → '+(v[1]||'–'),'ก่อน → หลังพ่นยา')+stat(pct1(c),'เปลี่ยนจากค่าก่อน · เกณฑ์ผู้ใหญ่ ≥20% เด็ก ≥15% (GINA 2026 เมื่อไม่มี spirometry)');}
+  else if(is('C')){var a=dayVals(1)[0],b=dayVals(DAYS)[0];var med=recs().filter(function(k){return st.rec[k].check;}).length;
+    h+=stat((a||'–')+' → '+(b||'–'),'ก่อนยา → ครบ 4 สัปดาห์')+stat(pct1(change(a,b)),'เกณฑ์ผู้ใหญ่ ≥20% เด็ก ≥15% (GINA 2026)')+stat(med+'/'+(DAYS-2),'วันที่ยืนยันใช้ยา');}
+  else if(is('D')){var w=[],o=[],wa=[],oa=[];for(d=1;d<=DAYS;d++){v=dayVals(d);var x=v.filter(function(n){return n!==null;});if(!x.length)continue;(workDay(d)?w:o).push(avg(x));if(amp(v)!==null)(workDay(d)?wa:oa).push(amp(v));}
+    h+=stat(fullDays()+'/'+DAYS,'วันครบ 4 รอบ · เกณฑ์ข้อมูล ≥4 ครั้ง/วัน ≥2.5 สัปดาห์')+stat((w.length?Math.round(avg(w)):'–')+' / '+(o.length?Math.round(avg(o)):'–'),'ค่าเฉลี่ย วันทำงาน / วันหยุด')+stat(pct1(avg(wa))+' / '+pct1(avg(oa)),'ความแกว่งเฉลี่ย วันทำงาน / วันหยุด · ผู้เชี่ยวชาญแปลผล');}
+  else if(is('B')){var vs=[];for(d=1;d<=DAYS;d++){var m=amp(dayVals(d));if(m!==null)vs.push(m);}
+    h+=stat(fullDays()+'/'+DAYS,'วันครบเช้าเย็น (ค่าสมมติขั้นต่ำ '+minDays()+')')+stat(pct1(avg(vs)),'variability เฉลี่ยจาก '+vs.length+' วัน · เกณฑ์ผู้ใหญ่ &gt;10% (GINA 2026)');}
+  else if(is('E')){var all_=recs().map(function(k){return st.rec[k].best;}).sort(function(a,b){return b-a;});
+    h+=stat(fullDays()+'/'+DAYS,'วันครบเช้าเย็น')+stat(all_.length?all_[0]:'–','ค่าสูงสุด · ถัดมา '+(all_.length>1?all_[1]:'–')+(cfg.pb?' · ยืนยัน PB '+cfg.pb:' · รอแพทย์ยืนยัน personal best'));}
+  else if(is('G')){var t=lowRun(),zg={g:0,y:0,r:0};recs().forEach(function(k){if(cfg.pb){var p=st.rec[k].best/cfg.pb*100;zg[p>=cfg.g?'g':(p>cfg.r?'y':'r')]++;}});
+    h+=stat(cfg.pb?zg.g+' / '+zg.y+' / '+zg.r:'–','รอบ เขียว / เหลือง / แดง')+stat(cfg.pb?t.max+' วัน':'–','ต่ำกว่า 80% ของ PB ติดต่อกันนานสุด · ≥3 วันคือเกิน 2 วัน (อิง GINA หน้า 173)')+stat(fullDays()+'/'+DAYS,'วันครบเช้าเย็น');}
+  else {var z={g:0,y:0,r:0},last=null;recs().forEach(function(k){var q=st.rec[k].best;last=q;if(cfg.pb){var p=q/cfg.pb*100;z[p>=cfg.g?'g':(p>cfg.r?'y':'r')]++;}});
+    h+=stat(cfg.pb?z.g+' / '+z.y+' / '+z.r:'–','รอบ เขียว / เหลือง / แดง')+stat(cfg.pb&&last?Math.round(last/cfg.pb*100)+'%':'–','ค่าล่าสุดเทียบ PB '+(cfg.pb||'(ยังไม่ใส่)'));}
+  h+='</div>';
+  var reasons={},k;for(k=0;k<N;k++){var q=st.rec[k];if(q&&q.miss&&q.reason)reasons[q.reason]=(reasons[q.reason]||0)+1;}
+  var rs=Object.keys(reasons).map(function(x){return x+' '+reasons[x];}).join(' · ');
+  h+='<p class="small" style="margin:10px 0">รอบที่ 3 ครั้งแรกใกล้กัน (ค่าสมมติ ต่างไม่เกิน '+GAP_LIMIT+'): '+tightCount()+'<br>'+(is('A')?'':'เวลาเตือนที่ผู้ป่วยตั้ง: '+st.times.map(esc).join(' · ')+'<br>')+'เหตุผลที่ขาด: '+(rs||'ยังไม่มีคำตอบ')+(st.checkin==='call'?' · <b>ผู้ป่วยขอให้พยาบาลติดต่อกลับ</b>':'')+'</p>';
+  var rowsH='';
+  for(d=1;d<=DAYS;d++){
+    var cells='',has=false,fl=[];
+    for(var r=0;r<R;r++){var y=st.rec[(d-1)*R+r],t='–';
+      if(y){has=true;t=y.miss?'ขาด':(y.check?'ยา ✓':y.best);var n=O().rounds[r]+' ';if(y.med==='yes'&&!y.check)fl.push(n+'พ่นยาก่อน');if(y.low)fl.push(n+'ค่าไม่นิ่ง');if(y.manual)fl.push(n+'กรอกเอง');if(y.place==='ที่ทำงาน')fl.push(n+'ที่ทำงาน');}
+      cells+='<td>'+t+'</td>';}
+    if(has)rowsH+='<tr><td>'+d+(is('D')?(workDay(d)?' งาน':' หยุด'):'')+'</td>'+cells+(is('B')||is('D')?'<td>'+pct1(amp(dayVals(d)))+'</td>':'')+'<td>'+fl.join(', ')+'</td></tr>';
+  }
+  h+=rowsH?'<div class="tbl"><table><tr><th>วัน</th>'+O().rounds.map(function(n){return '<th>'+(is('C')?'ค่า':n)+'</th>';}).join('')+(is('B')||is('D')?'<th>variability</th>':'')+'<th>หมายเหตุ</th></tr>'+rowsH+'</table></div>':'<p class="small">ยังไม่มีข้อมูล เมื่อบันทึกรอบแรกจะแสดงตรงนี้</p>';
+  return h;
+}
+
+function tabs(){var t=[['home','วันนี้'],['graph',is('I')?'บันทึกอาการ':'Recorded PEF'],['plan','แผนต่อไป'],['history','บัตร'],['help','ช่วยเหลือ']];return is('H')?t.filter(function(x){return x[0]!=='history';}):t;}
+var lastScreen='';
+function render(){
+  var sc=document.getElementById('screen'),keep=sc.scrollTop;
+  sc.innerHTML=V[st.screen]();
+  sc.scrollTop=st.screen===lastScreen?keep:0;
+  var g=document.getElementById('gscroll');
+  if(g)g.scrollLeft=is('H')?g.scrollWidth:Math.max(0,g.scrollWidth*Math.min(1,dayOf(Math.min(st.i,N-1))/DAYS)-g.clientWidth+20);
+  lastScreen=st.screen; st.just=-1;
+  var tb=document.getElementById('tabbar');
+  tb.hidden=!(st.onboard&&['home','graph','plan','history','help','done','finish'].indexOf(st.screen)>=0);
+  tb.style.gridTemplateColumns='repeat('+tabs().length+',minmax(0,1fr))';
+  tb.innerHTML=tabs().map(function(t){return '<button type="button" data-act="'+(t[0]==='home'?'home':'go:'+t[0])+'"'+(st.screen===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>';}).join('');
+  document.getElementById('report').innerHTML=report();
+  [].forEach.call(document.querySelectorAll('[data-ctl]'),function(b){
+    var c=b.dataset.ctl,on=null;
+    if(c.indexOf('ord')===0)on=cfg.k===c.slice(3);
+    if(c==='shaky')on=st.shaky; if(c==='nolink')on=st.nolink;
+    if(on!==null)b.setAttribute('aria-pressed',String(on));
+  });
+}
+function $(id){return document.getElementById(id);}
+function fillSettings(msg){
+  $('set-days').value=cfg.days;$('set-days').disabled=!!O().fixed;$('set-pb').value=cfg.pb;$('set-show').checked=cfg.show;
+  $('set-g').value=cfg.g;$('set-r').value=cfg.r;$('set-pg').value=cfg.pg;$('set-py').value=cfg.py;$('set-pr').value=cfg.pr;
+  $('ord-desc').textContent=cfg.k+' · '+O().name+': '+O().how+(O().fixed?' (จำนวนวันคงที่)':'')+(is('I')?' · ไม่ใช้ค่า personal best และเส้นโซน ช่องข้อความแผนใช้เป็น ไม่มีอาการ / มีอาการ / อาการหนัก':'');
+  ['set-pb','set-show','set-g','set-r'].forEach(function(id){$(id).disabled=is('I');});
+  $('set-msg').innerHTML=msg||'';
+  warnShow();
+}
+function warnShow(){$('set-warn').hidden=!(O().diag&&$('set-show').checked);}
+function applySettings(){
+  var days=O().fixed?O().days:Math.round(Number($('set-days').value));
+  var pbRaw=$('set-pb').value.trim(),pb=pbRaw===''?'':Math.round(Number(pbRaw));
+  var g=Math.round(Number($('set-g').value)),r=Math.round(Number($('set-r').value)),min=O().min&&3;
+  var maxD=O().max||90;
+  if(!(days>=1&&days<=maxD)||(!O().fixed&&days<3))return fillErr('จำนวนวันต้องอยู่ระหว่าง 3 ถึง '+maxD);
+  if(pb!==''&&!(pb>=60&&pb<=1000))return fillErr('personal best ต้องอยู่ระหว่าง 60 ถึง 1000 หรือเว้นว่าง');
+  if(!(r>0&&g<=100&&r<g))return fillErr('เส้นแบ่งโซนต้องเป็นตัวเลข และเส้นแดงต้องต่ำกว่าเส้นเขียว');
+  var reset=days!==cfg.days;
+  cfg.days=days;cfg.pb=pb;cfg.g=g;cfg.r=r;cfg.show=$('set-show').checked;
+  var dp=is('I')?PLAN_I:PLAN;cfg.pg=$('set-pg').value.trim()||dp.g;cfg.py=$('set-py').value.trim()||dp.y;cfg.pr=$('set-pr').value.trim()||dp.r;
+  sizes();if(reset)st=fresh();
+  fillSettings('<div class="box ok">ใช้ค่าใหม่แล้ว'+(reset?' และเริ่มข้อมูลใหม่เพราะจำนวนวันเปลี่ยน':'')+'</div>');
+}
+function fillErr(m){$('set-msg').innerHTML='<div class="box warn">'+m+'</div>';}
+function setOrder(k){cfg=defaults(k);sizes();st=fresh();fillSettings();}
+
+function goHome(){
+  if(is('A')&&st.rec[st.i]&&st.i<N-1)st.i++;
+  st.screen=st.i>=N?'finish':'home';st.draft=null;st.err='';
+}
+function newDraft(){return {blows:[],med:is('A')?'no':null,sym:[],manual:false,place:is('D')?(workDay(dayOf(st.i))&&rOf(st.i)>=1&&rOf(st.i)<=2?'ที่ทำงาน':'บ้าน'):''};}
+/* หน้าทักทายของน้องเป่า แสดงตอนเปิดแอป แล้วหายเอง (โหมดนอนค้างไว้จนแตะ) */
+var GREET_MS=2000, splash=null, splashTimer=null;
+/* ในต้นแบบ "ถึงเวลารอบเย็น" = เลื่อนมาถึงรอบเย็นแล้ว แอปจริงให้เทียบนาฬิกากับเวลาที่ผู้ป่วยตั้ง */
+function greetKind(){
+  if(!st.onboard)return 'hello';
+  if(st.i>=N)return 'end';
+  if(is('A')||is('H'))return 'hi';
+  var r=rOf(st.i),eve=R===2?r===1:mins(timeOf(st.i))>=900;
+  if(!st.rec[st.i])return eve?'evening':'morning';
+  return eve&&r===R-1?'sleep':'after';
+}
+function laterClock(t){var m=mins(t);if(isNaN(m))m=1200;m=(m+5)%1440;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+/* ภาพหน้าทักทายที่ทีมวาด ใช้กับรอบที่ต้องเป่า ข้อความในภาพ (ชื่อ เวลา อุณหภูมิ PM2.5) เป็นค่าตัวอย่างคงที่ */
+var ART={
+  morning:['g/greet-morning.jpg','เวลา 06.00 สวัสดีตอนเช้า คุณเอิ้กอ้าก ได้เวลาเป่าแล้ว อุณหภูมิวันนี้ 33°C ค่า PM2.5 12.7 (ค่าตัวอย่าง)'],
+  evening:['g/greet-evening.jpg','สวัสดียามเย็น คุณเอิ้กอ้าก ได้เวลาเป่าแล้ว อุณหภูมิตอนนี้ 22°C ค่า PM2.5 30 (ค่าตัวอย่าง)']
+};
+Object.keys(ART).forEach(function(k){(new Image()).src=ART[k][0];});
+/* แบบ I และวันที่ไม่ต้องวัด ห้ามขึ้นภาพ "ได้เวลาเป่าแล้ว" */
+function artFor(k){return ART[k]&&!is('I')&&isMeas(Math.min(st.i,N-1))?ART[k]:null;}
+function greetHTML(k){
+  var last=st.times[st.times.length-1]||'20:00';
+  if(k==='sleep')return '<span class="g-time">'+esc(laterClock(last))+'</span>';
+  var a=artFor(k);
+  if(a)return '<img class="g-art" src="'+a[0]+'" alt="'+a[1]+'">';
+  var todo=is('I')?'น้องเป่าชวนบันทึกอาการของวันนี้':'อย่าลืมใช้ยาตามที่หมอสั่งนะ';
+  var m={
+    morning:['sun','smile','Good morning','สวัสดีตอนเช้า',todo],
+    evening:['moon','smile','Good evening','สวัสดีตอนเย็น',todo],
+    hello:['sun','smile','Hello!','สวัสดี เราชื่อน้องเป่า','มาดูแลลมหายใจไปด้วยกันนะ'],
+    hi:['sun','smile','Hello!','น้องเป่าสวัสดี',is('A')?'วันนี้ตรวจในคลินิกนะ':(st.open?'อย่าลืมวัดซ้ำนะ':'มีอาการเมื่อไร กดวัดได้เลย')],
+    end:['done','happy','You did it!','ครบกำหนดแล้ว','น้องเป่าขอบคุณที่อยู่ด้วยกันจนครบ']
+  }[k];
+  return '<span class="g-brand">PAOO</span><span class="g-sky '+m[0]+'" aria-hidden="true"></span><span class="g-title" lang="en">'+m[2]+'</span><span class="g-sub">'+m[3]+'</span>'+
+    '<img class="g-pao" src="'+pic(m[1])+'" alt="น้องเป่า"><span class="g-line">'+m[4]+'</span>';
+}
+function closeGreet(){clearTimeout(splashTimer);splash=null;var e=$('splash');e.hidden=true;e.innerHTML='';e.className='splash';}
+function showGreet(k,hold){
+  closeGreet();k=k||greetKind();
+  if(k==='after')return;   /* หน้าหลังเป่าเช้ายังไม่ออกแบบ: เข้าแอปเลย */
+  splash=k;
+  var e=$('splash'),a=artFor(k);e.innerHTML=greetHTML(k);e.className='splash '+(a?'art ':'')+k;e.hidden=false;
+  e.setAttribute('aria-label',(a?a[1]:(k==='sleep'?'โหมดนอน':'หน้าทักทาย'))+' · แตะเพื่อเข้าแอป');
+  if(hold||k==='sleep')return;
+  function start(){splashTimer=setTimeout(closeGreet,GREET_MS);}
+  var im=e.querySelector('.g-art');
+  /* เริ่มนับ 2 วินาทีเมื่อภาพขึ้นแล้ว */
+  if(im&&!im.complete){im.onload=function(){if(im.isConnected)start();};im.onerror=closeGreet;}else start();
+}
+
+function act(a,v){
+  if(a==='greetclose'){closeGreet();return;}
+  var opening=st.screen==='lock';
+  if(a.indexOf('go:')===0){st.screen=a.slice(3);st.err='';}
+  else if(a==='home')goHome();
+  else if(a==='am'||a==='pm')st[a]=st[a]===v?'':v;
+  else if(a==='onboard'){st.onboard=true;st.screen='home';}
+  else if(a==='retry')st.nolink=false;
+  else if(a==='dangerno'){if(is('I')){st.draft=newDraft();st.screen='symptom';}else st.screen='connect';}
+  else if(a==='startblow'){st.draft=newDraft();st.screen='blow';}
+  else if(a==='blow'){if(st.draft.blows.length<5)st.draft.blows.push(nextBlow(st.draft.blows.length));}
+  else if(a==='manualok'){
+    var n=Math.round(Number($('m-val').value));
+    if(!(n>=60&&n<=1000))st.err='ใส่ตัวเลขระหว่าง 60 ถึง 1000';
+    else{st.draft=newDraft();st.draft.blows=[n];st.draft.manual=true;st.err='';st.screen='symptom';}
+  }
+  else if(a==='med')st.draft.med=v;
+  else if(a==='place')st.draft.place=v;
+  else if(a==='sym'){var j=st.draft.sym.indexOf(v);if(j>=0)st.draft.sym.splice(j,1);else st.draft.sym.push(v);}
+  else if(a==='save'&&is('H')){
+    var q=st.draft,v=Math.max.apply(null,q.blows),zn=cfg.show&&cfg.pb?ref(v).z:'g';
+    st.last={day:dayOf(st.i),best:v,med:q.med,sym:q.sym.slice(),manual:q.manual,start:!st.open,tight:!q.manual&&isTight(q.blows)};
+    st.ev.push(st.last);st.open=zn!=='g';st.screen='done';
+  }
+  else if(a==='save'&&is('I')){
+    var s_=st.draft;if(st.i<N&&!st.rec[st.i]){st.rec[st.i]={med:s_.med,sym:s_.sym.slice()};st.just=st.i;}st.screen='done';
+  }
+  else if(a==='save'){
+    var f=st.draft;
+    if(st.i<N&&!st.rec[st.i]){st.rec[st.i]={best:Math.max.apply(null,f.blows),med:f.med,sym:f.sym.slice(),manual:f.manual,place:f.place,low:!f.manual&&gap(f.blows)>GAP_LIMIT,tight:!f.manual&&isTight(f.blows)};st.just=st.i;}
+    st.screen='done';
+  }
+  else if(a==='medcheck'){if(!st.rec[st.i]){st.rec[st.i]={check:true,med:'yes',sym:[]};st.just=st.i;}st.screen='done';}
+  else if(a==='waited')st.waited=true;
+  else if(a==='reason'){var p=st.rec[st.i-1];if(p)p.reason=v;}
+  else if(a==='checkin')st.checkin=v;
+  else if(a==='finish'){st.i=N;st.screen='finish';}
+  render();
+  if(opening&&st.screen!=='lock')showGreet();
+}
+function skip(){
+  if(st.i>=N)return;
+  st.onboard=true;
+  if(!st.rec[st.i]&&!is('H'))st.rec[st.i]={miss:true};
+  st.i++;st.screen=st.i>=N?'finish':'home';st.draft=null;
+}
+function fill(to){
+  st.onboard=true;st.consent=true;
+  var from=st.i,k;
+  to=Math.min(to,N);
+  if(is('H')){
+    [[4,[305,362,405]],[11,[362,405]]].forEach(function(e){if(e[0]<=to&&e[0]>from)e[1].forEach(function(v,n){st.ev.push({day:e[0],best:v,med:'no',sym:['ไอ'],manual:false,start:n===0,tight:true});});});
+    st.i=Math.max(from,to);st.open=false;st.screen=st.i>=N?'finish':'home';st.draft=null;return;
+  }
+  for(k=from;k<to;k++){
+    if(st.rec[k])continue;
+    st.i=k;
+    if((k===5||k===12||k===33)&&!is('A'))st.rec[k]={miss:true,reason:k===12?'ไม่สะดวก':'ลืม'};
+    else if(!isMeas(k))st.rec[k]={check:true,med:'yes',sym:[]};
+    else if(is('I'))st.rec[k]={med:k%9===4?'yes':'no',sym:k%9===4?['ไอ','หายใจมีเสียงหวีด']:[]};
+    else st.rec[k]={best:target(k),med:'no',sym:[],manual:false,low:false,tight:k%4!==0,place:is('D')&&workDay(dayOf(k))&&rOf(k)>=1&&rOf(k)<=2?'ที่ทำงาน':'บ้าน'};
+  }
+  st.i=Math.max(from,to);
+  if(is('A')&&st.i===1)st.waited=true;
+  if(dayOf(st.i)>3&&st.checkin===null)st.checkin='ok';
+  st.screen=st.i>=N?'finish':'home';st.draft=null;
+}
+function ctl(c){
+  closeGreet();
+  if(c==='open'){st.screen=!st.onboard?'order':(st.i>=N?'finish':'home');st.draft=null;render();showGreet();return;}
+  if(c.indexOf('greet-')===0){showGreet(c.slice(6),true);return;}
+  if(c.indexOf('ord')===0)setOrder(c.slice(3));
+  else if(c==='apply')applySettings();
+  else if(c==='reset')st=fresh();
+  else if(c==='skip')skip();
+  else if(c==='fill')fill(Math.max(1,Math.floor(DAYS/2)*R));
+  else if(c==='last')fill((cardCount()-1)*7*R);
+  else if(c==='end')fill(N);
+  else if(c==='lock'){st.onboard=true;st.screen='lock';}
+  else if(c==='shaky')st.shaky=!st.shaky;
+  else if(c==='nolink')st.nolink=!st.nolink;
+  else if(c==='test'){document.body.classList.toggle('test');window.scrollTo(0,0);}
+  render();
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act],[data-ctl]');
+  if(!t||t.disabled)return;
+  if(t.dataset.ctl)ctl(t.dataset.ctl);else act(t.dataset.act,t.dataset.v);
+});
+document.addEventListener('change',function(e){
+  var k=e.target.dataset&&e.target.dataset.chk;
+  if(k){st[k]=e.target.checked;render();}
+  if(e.target.id==='set-show')warnShow();
+});
+/* ช่องเวลา: อัปเดตเฉพาะข้อความและปุ่ม ไม่วาดหน้าใหม่ เพื่อไม่ให้เคอร์เซอร์หลุดระหว่างพิมพ์ */
+document.addEventListener('input',function(e){
+  var k=e.target.dataset&&e.target.dataset.time;
+  if(k===undefined)return;
+  st.times[Number(k)]=e.target.value;
+  var t=timeCheck();
+  $('time-msg').innerHTML=t.html;
+  document.querySelector('#screen .time-next').disabled=!t.ok;
+  $('report').innerHTML=report();
+});
+
+cfg=defaults('B');sizes();st=fresh();fillSettings();
+fill(5);              /* เปิดมาที่หน้าล็อก วันที่ 3 (ข้อมูลตัวอย่าง) */
+st.screen='lock';
+render();
+})();
+</script>

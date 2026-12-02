@@ -1,0 +1,1379 @@
+<meta charset="utf-8">
+<title>PAOO Hospital และ Personal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Mali:wght@600;700&family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: แถบเลือกแอปด้านบน ; Hospital = iPad + แผงผู้ทดสอบ ; Personal = มือถือ + แผงผู้ทดสอบ ; ล่าง = ฐานข้อมูลกลาง ; โทนสว่างเท่านั้น */
+:root{
+  --bg:#EEF5F8;--surface:#FFFFFF;--ink:#12303F;--muted:#4A6774;--line:#D6E4EC;
+  --accent:#0A76A6;--accent-ink:#075A7F;--accent-soft:#E0F1F9;
+  --g:#0E6B3F;--g-bg:#E1F5E9;--y:#7A5200;--y-bg:#FFEFB5;--r:#A81F22;--r-bg:#FDE0E0;
+  --fd:"Anuphan","Noto Sans Thai",system-ui,Thonburi,Tahoma,sans-serif;
+  --fb:"Sarabun","Noto Sans Thai",system-ui,Thonburi,Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.6;
+  padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--fd);line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(25px,5vw,34px)}
+h2{font-size:23px}
+h3{font-size:17px}
+p{margin:0}
+.head p{color:var(--muted)}
+.note{background:var(--y-bg);color:var(--y);border-radius:10px;padding:6px 12px;font-size:14.5px;margin-top:6px;display:inline-block}
+.small{font-size:14.5px;color:var(--muted)}
+.card .small{color:inherit}
+.center .chips,.chips.center{justify-content:center}
+
+.apptabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px}
+.apptabs button{flex:1;min-width:0;font:inherit;font-family:var(--fd);font-weight:700;font-size:19px;line-height:1.3;min-height:60px;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;padding:8px}
+.apptabs small{display:block;font-family:var(--fb);font-weight:500;font-size:13px}
+.apptabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+
+.btn{font:inherit;font-family:var(--fd);font-weight:600;font-size:19px;width:100%;min-height:54px;border-radius:16px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;padding:10px 14px}
+.btn.ghost{background:#fff;color:var(--accent-ink)}
+.btn.danger{background:#fff;color:var(--r);border-color:var(--r)}
+.btn.red{background:var(--r);border-color:var(--r);color:#fff}
+.btn.big{min-height:84px;font-size:25px;border-radius:22px}
+.btn:disabled{background:#C9D8DF;border-color:#C9D8DF;color:#4A6774;cursor:not-allowed}
+.mini{font:inherit;font-size:14.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:40px}
+.mini:disabled{opacity:.5;cursor:default}
+.link{font:inherit;font-size:15.5px;font-weight:700;background:none;border:0;color:var(--accent-ink);text-decoration:underline;cursor:pointer;padding:8px;min-height:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #7CC4E4;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.field{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15.5px;min-width:0}
+.field input,.field textarea{font:inherit;font-weight:400;font-size:19px;width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink);background:#fff;min-width:0}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:16px}
+.check input{width:24px;height:24px;flex-shrink:0;margin-top:2px;accent-color:var(--accent)}
+.card{border-radius:18px;padding:14px 16px;background:var(--accent-soft)}
+.card.g{background:var(--g-bg);color:var(--g)}
+.card.y{background:var(--y-bg);color:var(--y)}
+.card.r{background:var(--r-bg);color:var(--r)}
+.card.plain{background:#fff;border:1.5px solid var(--line)}
+.steps{margin:6px 0 0;padding-left:22px}.steps li{margin-bottom:4px}
+.tag{display:inline-block;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.tag.h{background:var(--accent-ink);color:#fff}.tag.p{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.g{background:var(--g-bg);color:var(--g)}.tag.y{background:var(--y-bg);color:var(--y)}.tag.r{background:var(--r-bg);color:var(--r)}
+
+.stage{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:22px;align-items:start}
+.hstage{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}
+@media (max-width:980px){.hstage{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+
+/* มือถือ : ทุกหน้า = หัว + กลาง (ยืดเต็มที่) + ปุ่มล่าง */
+.phone{width:100%;max-width:390px;height:780px;margin:0 auto;background:#fff;border:9px solid var(--ink);border-radius:38px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.screen{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:20px 20px 16px;font-size:17px}
+.screen>*{flex-shrink:0}
+.mid{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.mid.fill>.choice{flex:1}
+.foot{display:flex;flex-direction:column;gap:10px}
+/* หน้าวันนี้: ปุ่มติดขอบล่างเสมอ (ปุ่มมีอาการต้องเห็นตลอด) */
+.foot.stick{position:sticky;bottom:-16px;z-index:2;background:#fff;margin-bottom:-16px;padding:8px 0 16px;gap:8px}
+.msgs{display:flex;flex-direction:column;gap:8px}
+.msgs .card{padding:8px 12px;font-size:15.5px;line-height:1.5;border-radius:14px}
+.msgs .link{padding:0 6px;min-height:32px}
+.center{text-align:center}
+.stack{display:flex;flex-direction:column}
+.mascot{height:170px;width:auto;align-self:center}
+.mascot.sm{height:110px}
+.title{font-size:27px}
+.value{font-family:var(--fd);font-weight:700;font-size:76px;line-height:1;font-variant-numeric:tabular-nums}
+.choice{font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2.5px solid var(--accent);border-radius:24px;background:var(--accent-soft);cursor:pointer;padding:18px;min-height:170px}
+.choice b{font-family:var(--fd);font-size:27px}
+.choice.h{background:#fff}
+.ring{width:158px;height:158px;border-radius:50%;border:10px solid currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;background:#fff;line-height:1.35}
+.ring .value{font-size:50px}
+.donerow{display:flex;align-items:center;justify-content:center;gap:16px}
+.donerow .value{font-size:48px}
+/* บัตรสะสมแต้ม */
+.pcard{border:2.5px solid var(--ink);border-radius:18px;padding:10px 10px 8px;background:#fff;text-align:center}
+.pchead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin-bottom:6px}
+.pchead b{font-family:"Mali",var(--fd);font-size:18px}
+.pchead span{font-size:13.5px;color:var(--muted);font-weight:700}
+.pg{display:grid;grid-template-columns:minmax(30px,auto) repeat(7,minmax(0,1fr));gap:7px 3px;align-items:center;justify-items:center;font-size:12.5px;color:var(--muted)}
+.pg .rn{font-weight:700;color:var(--ink);font-size:14px;justify-self:start}
+.pg .today{background:var(--accent);color:#fff;border-radius:999px;min-width:22px;font-weight:700}
+.st{position:relative;width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;color:#6E8794;background:#fff}
+.st.on{border:0;background:url(img/stamp.png) center/cover}
+.st i{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.st i.g{background:#2E9E63}.st i.y{background:#F2C230}.st i.r{background:var(--r)}
+.st.miss{border:2px dashed #8FA9B6}
+.st.now{border:4px solid #E8A800;background:#FFF6D5}
+.got{display:flex;align-items:center;justify-content:center;gap:12px;border:2.5px solid var(--ink);border-radius:18px;padding:8px 12px}
+.got img{width:56px;height:56px}
+.st.new,.got img{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.3) rotate(-30deg)}70%{transform:scale(1.3) rotate(6deg)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.st.new,.got img{animation:none}}
+.tabbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.tabbar button{font:inherit;font-weight:700;font-size:16px;min-height:60px;background:#fff;border:0;border-top:4px solid transparent;color:var(--muted);cursor:pointer}
+.tabbar button[aria-current="page"]{color:var(--accent-ink);border-top-color:var(--accent);background:var(--accent-soft)}
+.blows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.blow{border:2px dashed var(--line);border-radius:16px;text-align:center;padding:12px 4px;min-height:104px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.blow.has{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.blow.cut{border-color:var(--line);background:#F2F4F5;color:var(--muted)}
+.blow.cut b{text-decoration:line-through}
+.blow b{font-family:var(--fd);font-size:30px;font-variant-numeric:tabular-nums}
+.timer{font-family:var(--fd);font-weight:700;font-size:80px;line-height:1;font-variant-numeric:tabular-nums}
+.list{display:flex;flex-direction:column}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.item b{font-family:var(--fd);font-size:24px;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:auto;display:block;max-height:240px}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+.splash{position:absolute;inset:0;z-index:5;border:0;padding:0;width:100%;cursor:pointer;background:#C0E1F2}
+.splash.evening{background:#9AAFB4}
+.splash img{display:block;width:100%;height:100%;object-fit:contain}
+.splash.sleep{background:#000;color:#C9CED6;font-family:var(--fd);font-size:92px;display:flex;justify-content:center;padding-top:96px}
+
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel h2{font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .mini{background:var(--bg)}
+.mini[aria-pressed="true"],.row .mini[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbl{overflow:auto;max-height:300px;border:1px solid var(--line);border-radius:10px;flex-shrink:0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-family:var(--fd);font-weight:600;position:sticky;top:0;white-space:nowrap}
+td.g{background:var(--g-bg)}td.y{background:var(--y-bg)}td.r{background:var(--r-bg)}
+.tbl.roster{max-height:520px}.roster table{min-width:640px}.roster .row{flex-wrap:nowrap}
+.roster .rc{font-family:var(--fd);font-weight:700;font-size:19px;letter-spacing:.08em;white-space:nowrap}
+@media (max-width:760px){.roster table{min-width:0}.roster tr:first-child{display:none}.roster tr{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line);padding:8px 0}.roster td{border:0;padding:3px 10px}.roster td{grid-column:1/-1}}
+
+/* iPad : รูปแบบเดียวกับมือถือ (หัว + กลาง + ปุ่มล่าง + แถบเมนู) */
+.ipad{background:#fff;border:9px solid var(--ink);border-radius:38px;overflow:hidden;display:flex;flex-direction:column;height:780px;min-width:0}
+.ibar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{height:42px;width:auto}
+.brand b{font-family:var(--fd);font-size:20px;letter-spacing:.16em;color:var(--accent-ink)}
+.brand span{font-size:15px;font-weight:600;color:var(--muted)}
+.dev{font-size:13.5px;font-weight:700;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:3px 12px}
+.dev.off{color:var(--r);background:var(--r-bg)}
+.imain{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:22px 24px 18px;font-size:17px;overflow-y:auto}
+.imain>*{flex-shrink:0;width:100%;max-width:660px;margin-left:auto;margin-right:auto}
+.imain h2{font-size:27px}
+.imain form{display:flex;flex-direction:column;gap:10px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fields.wide{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+.stats div{border-radius:18px;padding:10px 8px;background:var(--accent-soft)}
+.stats div.g{background:var(--g-bg);color:var(--g)}.stats div.y{background:var(--y-bg);color:var(--y)}.stats div.r{background:var(--r-bg);color:var(--r)}
+.stats b{display:block;font-family:var(--fd);font-size:30px;line-height:1.2}
+.alert{border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.alert.new{border-color:transparent;background:var(--r-bg)}
+.lc{display:inline-block;background:var(--accent-ink);color:#fff;border-radius:9px;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.lc b{font-family:var(--fd);font-size:18px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+/* ยาที่กำลังใช้งาน : แถบเลื่อนในหน้าวันนี้ + หน้าดูเพิ่มเติม */
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mhead b{font-family:var(--fd);font-size:18px}
+.mhead .link{padding:4px 0;min-height:36px}
+.mcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+.mcard{flex:0 0 150px;scroll-snap-align:start;border:1.5px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:0}
+.mt{display:grid;place-items:center;background:var(--accent-soft)}
+.mcard .mt{height:56px}
+.mt svg{width:44px;height:44px;fill:var(--accent)}
+.mt.r{background:#D3E6F0}.mt.r svg{fill:var(--accent-ink)}
+.mt.o{background:#EAEFF2}.mt.o svg{fill:#5F7683}
+.mcard .mb{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
+.mcard .mb b{font-family:var(--fd);font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mcard .mb span{font-size:13px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mcard .mb .k{font-size:12px;font-weight:700;color:var(--accent-ink)}
+.mbig{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:10px 12px;background:#fff}
+.mbig .mt{height:68px;border-radius:14px}
+.mbig b{font-family:var(--fd);font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.mbig .k{font-size:13px;font-weight:700;color:var(--accent-ink)}
+.medrow{padding:6px 0;border-bottom:1px solid var(--line);font-size:16.5px}.medrow:last-child{border-bottom:0}
+.mline{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:6px 8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mline select,.mline input{font:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:7px 10px;min-width:0;width:100%;background:#fff;color:var(--ink)}
+.mline .ur{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,150px) auto;gap:8px;align-items:center}
+/* Action Plan 3 สี (ใช้ทั้งแอป Personal และหน้าคัดกรองในแอปพยาบาล) */
+.apblocks{flex:1;min-height:340px;display:flex;flex-direction:column;gap:10px}
+/* หน้าคัดกรอง 3 สี ตามแบบที่ผู้ใช้ส่งมา : พื้นครีม การ์ดมุมมน ตัวการ์ตูนเกาะขอบการ์ด */
+.screen.cream,.imain.cream{background:#FAF8EC}
+.tri{display:flex;flex-direction:column;gap:24px;padding-bottom:6px}
+.trihead{text-align:center;font-family:"Mali",var(--fd);color:#5B4636}
+.trihead b{display:block;font-size:30px;line-height:1.25;font-weight:700}
+.trihead span{display:block;font-size:17px;font-weight:600;margin-top:2px}
+.tricard{position:relative;border:0;font-family:"Mali",var(--fd);cursor:pointer;width:76%;margin:0 auto;min-height:116px;border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.tricard.g{background:#689E96;color:#fff}.tricard.y{background:#FDE276;color:#5B4636}.tricard.r{background:#FF6468;color:#fff}
+.tricard b{font-size:36px;line-height:1.15;font-weight:700}
+.tricard span{font-size:16px;font-weight:700;line-height:1.55}
+.tricard svg{position:absolute;width:84px;height:94px}
+.tricard.g svg{left:-36px;top:50%;transform:translateY(-62%)}
+.tricard.y svg{right:-34px;bottom:-16px}
+.tricard.r svg{left:-36px;bottom:-16px}
+.tricap{text-align:center;font-size:13.5px;color:#7A624F;margin:-14px 0 -4px}
+.aphead.g{background:#4F8F85}.aphead.y{background:#FDE276;color:#5B4636}.aphead.r{background:#E8484D}
+.aphead{position:relative;margin:-20px -20px 0;padding:34px 20px 20px;text-align:center;color:#fff}
+
+.aptitle{font-family:var(--fd);font-weight:700;font-size:40px;line-height:1.2}
+.apx{position:absolute;right:12px;top:10px;width:44px;height:44px;border:0;background:transparent;color:inherit;font-size:34px;line-height:1;cursor:pointer}
+.apfoot{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:auto}
+.apside{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:80px}
+.apside i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;color:#fff;font-style:normal;font-size:26px}
+.apside i.g{background:#4F8F85}.apside i.y{background:#FDE276;color:#5B4636}.apside i.r{background:#E8484D}
+.apcircle{width:132px;height:132px;border-radius:50%;border:3px solid currentColor;background:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;cursor:pointer}
+.apcircle b{font-family:var(--fd);font-size:30px}.apcircle span{font-size:13.5px;padding:0 8px}
+.apcircle.y{color:#9A6B00}.apcircle.r{color:#C62828}
+.inhcard{border:1.5px solid var(--line);border-radius:18px;padding:10px 12px;background:#fff;display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:start}
+.inhcard .mt{height:60px;border-radius:14px}
+#tabbar button{font-size:14.5px;padding:0 2px}
+.linkcode{font-family:var(--fd);font-weight:700;font-size:40px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.rline{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:8px;align-items:center}
+.rline input{font:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:7px 10px;min-width:0;width:100%;background:#fff;color:var(--ink)}
+@media (max-width:720px){.ipad{height:auto;min-height:700px}.imain{padding:16px 14px}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <h1>PAOO · สามแอป ฐานข้อมูลเดียว</h1>
+    <p>Nurse คือแอป iPad ของพยาบาลที่สถานีวัด · Doctor คือแอปของแพทย์ · Personal คือแอปในมือถือของผู้ป่วย ทั้งสามใช้ฐานข้อมูลเดียวกัน (แอป Nurse และ Doctor เป็นภาษาอังกฤษ ยกเว้นหน้าคัดกรองอาการ 3 สีของพยาบาลที่เป็นภาษาไทย)</p>
+    <span class="note">ต้นแบบ ชื่อและค่าทั้งหมดสมมติ ไม่ต่อเครื่องจริง ไม่มีการส่งข้อความจริง รีเฟรชแล้วข้อมูลหาย ห้ามกรอกข้อมูลผู้ป่วยจริง</span>
+  </header>
+
+  <div class="apptabs" role="tablist" aria-label="เลือกแอป">
+    <button type="button" role="tab" data-tab="nurse">Nurse<small>iPad · พยาบาลที่สถานี</small></button>
+    <button type="button" role="tab" data-tab="doctor">Doctor<small>แท็บเล็ต · แพทย์</small></button>
+    <button type="button" role="tab" data-tab="personal">Personal<small>มือถือผู้ป่วย</small></button>
+  </div>
+
+  <section id="tab-nurse">
+    <div class="hstage">
+      <div class="ipad" data-app="nurse">
+        <div class="ibar" id="nbar"></div>
+        <div class="imain" id="nmain" aria-live="polite"></div>
+        <nav class="tabbar" id="ntabs" aria-label="Nurse app menu"></nav>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>แผงผู้ทดสอบ</h2>
+          <p class="small">ค่าที่คนไข้จะเป่าได้</p>
+          <div class="row" id="nzones"></div>
+          <div class="row">
+            <button type="button" class="mini" data-t="shaky">จำลองเป่าไม่สม่ำเสมอ</button>
+            <button type="button" class="mini" data-t="nolink">จำลองต่อเครื่องไม่ได้</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>ลองทั้งเส้นทาง</h2>
+          <ol class="steps small">
+            <li>เลือก 482913 (Emma R.) แล้วยืนยันตัวคนไข้</li>
+            <li>หน้าแรกคือหน้าคัดกรองอาการ 3 สี (ภาษาไทย): เขียวไปหน้าเป่า · เหลืองและแดงไปหน้าคำแนะนำ (ข้อความชั่วคราว)</li>
+            <li>วัดจนบันทึก แล้วไปแท็บ Doctor เพื่อตั้งแผนดูแลที่บ้าน</li>
+            <li>แท็บ Personal: กรอกรหัส 482913 เป่าให้ได้สีแดง แล้วกลับมาดูแจ้งเตือนที่แท็บ Doctor</li>
+          </ol>
+          <button type="button" class="mini" data-t="roster">ดูคนไข้ตัวอย่างและรหัส</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-doctor" hidden>
+    <div class="hstage">
+      <div class="ipad" data-app="doctor">
+        <div class="ibar" id="dbar"></div>
+        <div class="imain" id="dmain" aria-live="polite"></div>
+        <nav class="tabbar" id="dtabs" aria-label="Doctor app menu"></nav>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>ลองแอปแพทย์</h2>
+          <ol class="steps small">
+            <li>เปิดคนไข้ที่มีแจ้งเตือน เช่น Henry D. (439675)</li>
+            <li>กด Set up home monitoring plan เพื่อตั้งวัน รอบ เกณฑ์ และรายการยา</li>
+            <li>ส่งแผนแล้วดูผลที่แท็บ Personal ของคนไข้คนนั้น</li>
+          </ol>
+          <button type="button" class="mini" data-t="roster">ดูคนไข้ตัวอย่างและรหัส</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-personal" hidden>
+    <div class="stage">
+      <div>
+        <div class="phone">
+          <div class="screen" id="screen" aria-live="polite"></div>
+          <nav class="tabbar" id="tabbar" aria-label="เมนูแอป"></nav>
+          <button type="button" class="splash" id="splash" data-a="greetclose" hidden></button>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>แผงผู้ทดสอบ</h2>
+          <p class="small">ค่าที่จะเป่าได้ครั้งต่อไป</p>
+          <div class="row" id="pzones"></div>
+          <div class="row">
+            <button type="button" class="mini" data-t="next">ข้ามไปรอบถัดไป</button>
+            <button type="button" class="mini" data-t="streak">จำลองเหลืองมาก่อนหน้านี้</button>
+            <button type="button" class="mini" data-t="shaky">จำลองเป่าไม่สม่ำเสมอ</button>
+            <button type="button" class="mini" data-t="nolink">จำลองต่อเครื่องไม่ได้</button>
+            <button type="button" class="mini" data-t="greet">ดูหน้าทักทาย</button>
+            <button type="button" class="mini" data-t="restart">เปิดแอปครั้งแรกใหม่</button>
+          </div>
+          <p class="small">รหัสผู้ป่วย เช่น 482913 (Emma R.) ใช้กรอกเข้าแอปนี้ · เลือกคนไข้คนอื่นได้จากตารางด้านล่าง</p>
+          <button type="button" class="mini" data-t="roster">ดูคนไข้ตัวอย่างและรหัส</button>
+          <p class="small">แผนดูแลที่บ้านตั้งจากแท็บ Doctor</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel" id="roster">
+    <h2>คนไข้ตัวอย่างและรหัส</h2>
+    <p class="small">รหัสผู้ป่วย 6 หลักเป็นรหัสเดียว ใช้ค้นหาในแอป Hospital และกรอกเข้าแอป Personal · หรือกดปุ่มท้ายแถวเพื่อเข้าเป็นคนนั้นทันที</p>
+    <div class="row" id="rfil"></div>
+    <div id="rtable"></div>
+  </section>
+
+  <section class="panel">
+    <h2>ฐานข้อมูลกลาง (จำลอง)</h2>
+    <p class="small" id="dbnote"></p>
+    <div id="db"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var SYM=['กระสับกระส่าย','ตื่นกลางคืน','หายใจลำบาก','ไอ','แน่นหน้าอก','หายใจมีเสียงหวีด'];
+var GAP=40; /* สองค่าสูงสุดห่างเกินนี้ให้เป่าเพิ่ม (PCRS-UK) ; เพดานครั้งเป็นค่าของทีม */
+var ZN={g:'โซนเขียว',y:'โซนเหลือง',r:'โซนแดง'};
+var AN={red:'ค่าโซนแดง',streak:'ต่ำกว่าเขียวหลายวัน',symptom:'อาการรุนแรง',callback:'ขอให้ติดต่อกลับ'};
+var AS={new:'ใหม่',ack:'รับทราบแล้ว',done:'ติดต่อแล้ว'};
+var HOWTO=['ยืนหรือนั่งตัวตรง','หายใจเข้าให้เต็มที่','อมปากเป่าให้สนิท ลิ้นไม่ปิดรู','เป่าแรงและเร็วที่สุดหนึ่งครั้ง'];
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s===undefined||s===null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function thisYear(){return new Date().getFullYear()+543;}
+function copy(o){return JSON.parse(JSON.stringify(o));}
+function fmt(d){return d.toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+function isInt(v,a,b){v=Number(v);return v%1===0&&v>=a&&v<=b;}
+
+/* ค่าปกติ (predicted PEF, L/min) ผู้ใหญ่ไทย อายุ 15 ปีขึ้นไป
+   สัมประสิทธิ์ได้จากการ fit ตาราง "ค่ามาตรฐาน PEFR (Appendix 4)" ที่อ้าง Dejsomritrutai W, et al. J Med Assoc Thai 2000;83:457-66
+   คลาดจากตารางไม่เกิน 1 L/min หลังปัดเศษ (ชาย สูง 150-184, หญิง 150-182) */
+function predicted(sex,a,h){
+  if(sex==='M')return -1011.53527+18.4189469*a+8.46027521*h-0.107988512*a*a-0.0600038137*a*h;
+  return -1882.55836+9.73611971*a+23.4691562*h-0.0504189698*a*a-0.0594103995*h*h-0.043285789*a*h;
+}
+function normalOf(p){
+  if(!p||!p.sex||!p.birth||!p.height){var m=[];if(p){if(!p.birth)m.push('อายุ');if(!p.height)m.push('ส่วนสูง');}return {v:null,why:'ยังไม่มีข้อมูล'+(m.length?' '+m.join(' ')+' ':' ')+'สำหรับคำนวณค่าปกติ ให้พยาบาลหรือแพทย์บันทึกที่โรงพยาบาลก่อน'};}
+  var a=thisYear()-Number(p.birth),h=Number(p.height);
+  if(a<15)return {v:null,why:'สูตรค่าปกตินี้ใช้กับอายุ 15 ปีขึ้นไป แพทย์ต้องกำหนดค่าอ้างอิงให้'};
+  if(a>100)return {v:null,why:'อายุเกินช่วงของตารางอ้างอิง แพทย์ต้องกำหนดค่าอ้างอิงให้'};
+  var v=Math.round(predicted(p.sex,a,h));
+  if(!(v>=60))return {v:null,why:'คำนวณจากข้อมูลนี้ไม่ได้ แพทย์ต้องกำหนดค่าอ้างอิงให้'};
+  return {v:v,out:h<150||h>(p.sex==='M'?184:182)};
+}
+function sexName(s){return s==='M'?'ชาย':'หญิง';}
+function whyE(p){
+  var a=ageOf(p);
+  if(!p.birth||!p.height)return 'Predicted PEF cannot be calculated: '+[!p.birth&&'age',!p.height&&'height'].filter(Boolean).join(' and ')+' not recorded. Use "Record weight, height & age" first, or set a clinician reference value below.';
+  if(a<15)return 'The Thai adult predicted-PEF equation applies from age 15. Set a clinician reference value.';
+  if(a>100)return 'Age is outside the reference table. Set a clinician reference value.';
+  return 'Predicted PEF cannot be calculated from these data. Set a clinician reference value.';
+}
+var NONE='ไม่มีโรคประจำตัว';
+var CONDS=[NONE,'โรคหืด','ภูมิแพ้จมูก','โรคปอดอุดกั้นเรื้อรัง (COPD)','ความดันโลหิตสูง','เบาหวาน','โรคหัวใจ','กรดไหลย้อน'];
+function finalConds(p){var l=(p.cond||[]).slice();if(!blank(p.condOther))l.push(String(p.condOther).trim());return l.length?l:null;}
+function condText(p){var l=finalConds(p);return l?l.join(', '):'ยังไม่ได้บันทึก';}
+function splitConds(list){var k=list||[];return {cond:k.filter(function(c){return CONDS.indexOf(c)>=0;}),other:k.filter(function(c){return CONDS.indexOf(c)<0;}).join(', ')};}
+function toggleCond(list,v){var i=list.indexOf(v),k;if(i>=0){list.splice(i,1);return;}if(v===NONE)list.length=0;else{k=list.indexOf(NONE);if(k>=0)list.splice(k,1);}list.push(v);}
+function blank(v){return v===undefined||v===null||String(v).trim()==='';}
+function ageOf(p){return p&&p.birth?thisYear()-Number(p.birth):null;}
+function bodyText(p){var a=ageOf(p);return 'อายุ '+(a===null?'–':a+' ปี (เกิด '+p.birth+')')+' · สูง '+(p.height?p.height+' ซม.':'–')+' · หนัก '+(p.weight?p.weight+' กก.':'–');}
+function missing(p){var m=[];if(!p.birth)m.push('อายุ');if(!p.height)m.push('ส่วนสูง');if(!p.weight)m.push('น้ำหนัก');return m;}
+function isoToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+/* ค่าปัจจุบัน = ค่าล่าสุดของแต่ละอย่างในประวัติ ; อายุที่บันทึก ณ วันที่วัด แปลงเป็นปีเกิด */
+function applyBody(p){p.body.slice().sort(function(a,b){return a.t-b.t||a.id-b.id;}).forEach(function(e){if(e.weight!==null)p.weight=e.weight;if(e.height!==null)p.height=e.height;if(e.age!==null)p.birth=e.t.getFullYear()+543-e.age;});}
+function zoneBy(v,ref,g,r){if(!ref)return null;return v*100>=ref*g?'g':(v*100<ref*r?'r':'y');}
+function zr(x){return zoneBy(x.best,x.ref,x.g,x.r);}
+function cut(ref,p){return Math.ceil(ref*p/100-1e-9);}
+function ztag(z){return z?'<span class="tag '+z+'">'+ZN[z]+'</span>':'';}
+function used(blows){return blows.filter(function(b){return !b.x;}).map(function(b){return b.v;});}
+function gapOf(a){if(a.length<2)return 0;var s=a.slice().sort(function(x,y){return y-x;});return s[0]-s[1];}
+function noteOf(x){var cutN=(x.blows||[]).filter(function(b){return b.x;}).length;
+  return [x.post?'หลังพ่นยา':'',x.recheck?'วัดซ้ำ':'',x.extra?'วัดตอนมีอาการ':'',(x.sym||[]).join(', '),x.med==='yes'?'พ่นยาก่อนเป่า':'',x.manual?'กรอกเอง':'',x.low?'ค่าไม่นิ่ง':'',cutN?'ตัดออก '+cutN+' ครั้ง':'',x.memo?'พยาบาล: '+x.memo:''].filter(Boolean).join(' · ')||'–';}
+
+/* ===== ฐานข้อมูลกลาง ===== */
+function basePlan(){return {ver:0,by:'',days:14,rounds:[{n:'เช้า',t:'07:00'},{n:'เย็น',t:'20:00'}],blows:3,g:80,r:60,yd:3,wait:15,meds:[],reliever:'',controller:'',phone:'',note:'',refSet:'',
+  tg:'ใช้ยาควบคุมตามปกติ: {C}\nเป่ารอบต่อไปตามเวลา',
+  ty:'พ่นยาบรรเทาอาการ: {R}\nรอ {W} นาที แล้วเป่าซ้ำ\nสังเกตอาการ และเป่าให้ครบทุกรอบ',
+  te:'ติดต่อคลินิกภายในวันนี้ เพื่อให้แพทย์ทบทวนยา\nใช้ยาตามแผนที่แพทย์สั่ง\nถ้าอาการแย่ลง ไปโรงพยาบาลทันที',
+  tr:'พ่นยาบรรเทาอาการเดี๋ยวนี้: {R}\nไปโรงพยาบาลทันที หรือโทร 1669\nไม่ต้องรอวัดซ้ำ และอย่าขับรถไปเอง'};}
+var SELF=basePlan();
+var STAFF={nurse:'RN Demo',doctor:'Dr. Demo'};
+var DB={seq:1,patients:[],records:[],alerts:[]};
+
+/* ===== คนไข้ตัวอย่าง : ครอบคลุมทุกสถานการณ์ (สมมติทั้งหมด) ===== */
+function minAgo(m){var s=new Date();s.setHours(0,0,0,0);return new Date(Math.max(s.getTime(),Date.now()-m*60000));}
+function dayTime(ago,h){var d=new Date();d.setDate(d.getDate()-ago);d.setHours(h,0,0,0);return d>new Date()?minAgo(1):d;}
+function addP(code,name,sex,birth,height,grp,sc,more){
+  var p={code:code,name:name,sex:sex,birth:birth,height:height,weight:null,cond:null,body:[],plan:null,msg:null,appt:false,app:false,pos:null,grp:grp,sc:sc},k;
+  for(k in more)p[k]=more[k];DB.patients.push(p);return p;
+}
+/* ยาตัวอย่างสำหรับทดสอบต้นแบบเท่านั้น ไม่ใช่คำสั่งการรักษา */
+var KIND={c:'ยาควบคุม',r:'ยาบรรเทา',o:'ยาอื่น'};
+function medLine(m){return m.n+(m.u?' '+m.u:'');}
+function medsToText(o){var m=o.meds||[];o.controller=m.filter(function(x){return x.k==='c';}).map(medLine).join(' · ');o.reliever=m.filter(function(x){return x.k==='r';}).map(medLine).join(' · ');}
+function givePlan(p,days,meds){var o=basePlan();o.days=days||14;o.ver=DB.seq++;o.by=STAFF.doctor;o.atD=dayTime(10,9);o.at=fmt(o.atD);o.meds=meds||[{k:'c',n:'Budesonide/Formoterol',u:'พ่น 2 ครั้ง เช้า-เย็น แล้วบ้วนปาก',q:'1 กระบอก (120 พัฟ)'},{k:'r',n:'Salbutamol',u:'พ่น 2 ครั้ง เมื่อไอ แน่นหน้าอก หรือเหนื่อย',q:'1 กระบอก (200 พัฟ)'}];medsToText(o);o.phone='02-000-0000';p.plan=o;}
+function three(v){return [{v:v-12},{v:v},{v:v-19}];}
+/* ผลที่สถานี ; pct = % ของค่าอ้างอิง ถ้าไม่มีค่าอ้างอิง pct คือค่าที่เป่าได้ */
+function station(p,pct,t,more){
+  var o=p.plan||SELF,ref=normalOf(p).v||Number(o.refSet)||null,best=ref?Math.round(ref*pct/100):pct,k;
+  var x={id:DB.seq++,code:p.code,src:'h',sent:true,t:t,best:best,blows:three(best),sym:[],med:'no',ref:ref,g:o.g,r:o.r,seen:false,fresh:true,staff:STAFF.nurse};
+  for(k in more)x[k]=more[k];DB.records.push(x);return x;
+}
+function past(p,pct,ago){return station(p,pct,dayTime(ago,10),{seen:true,fresh:false});}
+/* ผลที่บ้าน ; list = [[%เช้า,%เย็น], ...] วันสุดท้ายคือวันนี้ ; at = ตำแหน่งในแอปมือถือ [วัน, รอบ] */
+function home(p,list,at,shift){
+  var o=p.plan||SELF,ref=normalOf(p).v,n=list.length,last=null;
+  list.forEach(function(day,k){day.forEach(function(pct,i){
+    if(pct===null)return;var best=Math.round(ref*pct/100),z=zoneBy(best,ref,o.g,o.r);
+    last={id:DB.seq++,code:p.code,src:'p',sent:true,sig:sigOf(o),t:dayTime(n-1-k+(shift||0),Number(o.rounds[i].t.slice(0,2))),day:k+1,ri:i,label:'รอบ'+o.rounds[i].n,best:best,blows:three(best),sym:z==='r'?['หายใจมีเสียงหวีด','แน่นหน้าอก']:(z==='y'?['ไอ']:[]),med:z==='g'?'no':'yes',ref:ref,g:o.g,r:o.r};
+    DB.records.push(last);
+  });});
+  p.app=true;p.pos={day:at[0],ri:at[1],sig:sigOf(o)};return last;
+}
+function seedAlert(p,type,text,t,status,going){DB.alerts.push({id:DB.seq++,code:p.code,type:type,t:t,text:text,status:status||'new',by:status?STAFF.doctor:'',seen:false,going:!!going});}
+function pctText(x){return 'เป่าได้ '+x.best+' L/min ('+Math.floor(x.best*100/x.ref)+'% ของค่าอ้างอิง)';}
+function seedAll(){
+  var p,x,Y=thisYear();
+  /* ยังไม่ได้ตรวจวันนี้ */
+  p=addP('482913','Emma R.','F',2540,160,'wait','รอวัดวันนี้ · เคยวัดเมื่อเดือนก่อน (เขียว) · ยังไม่เคยใช้แอป',{appt:true});past(p,95.2,30);
+  addP('730154','Daniel K.','M',2505,168,'wait','รอวัดวันนี้ · ยังไม่เคยวัดเลย',{appt:true});
+  /* วัดที่สถานีวันนี้ รอแพทย์ */
+  p=addP('265831','Oliver S.','M',2528,172,'done','วัดแล้ว · เขียว · รอแพทย์',{appt:true});station(p,94,minAgo(95),{memo:'เป่าได้ดี'});
+  p=addP('918347','Sophia L.','F',2515,155,'done','วัดแล้ว · เหลือง · รอแพทย์',{appt:true});past(p,84,45);station(p,70,minAgo(80),{sym:['ไอ','แน่นหน้าอก'],med:'yes'});
+  p=addP('540276','James T.','M',2520,165,'done','วัดแล้ว · แดง · รอแพทย์',{appt:true});station(p,51,minAgo(65),{sym:['หายใจลำบาก','หายใจมีเสียงหวีด'],med:'yes',memo:'แจ้งแพทย์แล้ว'});
+  /* วัดที่สถานีวันนี้ แพทย์ตรวจแล้ว */
+  p=addP('173598','Olivia M.','F',2535,162,'done','วัดแล้ว · เขียว · แพทย์ตรวจและส่งแผนแล้ว ยังไม่เปิดแอป',{appt:true});givePlan(p);station(p,91,minAgo(55),{seen:true,manual:true,blows:[{v:Math.round(normalOf(p).v*.91)}]});
+  p=addP('826419','Lucas B.','M',2510,170,'done','วัดแล้ว · เหลือง แล้วหลังพ่นยาเป็นเขียว · ตรวจแล้ว',{appt:true});x=station(p,66,minAgo(50),{seen:true,sym:['แน่นหน้าอก']});station(p,84,minAgo(25),{seen:true,post:true,pre:x.best,med:undefined});
+  p=addP('394052','Grace H.','F',2500,152,'done','วัดแล้ว · แดง · แพทย์ตรวจและส่งแผนแล้ว',{appt:true});past(p,68,21);givePlan(p);station(p,55,minAgo(40),{seen:true,sym:['หายใจลำบาก'],med:'yes'});
+  /* ใช้แอปที่บ้าน */
+  p=addP('651783','Mia C.','F',2537,158,'home','บ้าน · เขียวต่อเนื่อง 6 วัน · รอเป่ารอบเย็น',{});past(p,88,12);givePlan(p);home(p,[[93,96],[91,95],[97,94],[92,98],[96,95],[94,null]],[6,1]);
+  p=addP('207946','Ethan W.','M',2525,175,'home','บ้าน · เหลืองครั้งแรกเช้านี้ ยังไม่แจ้งเตือน',{});givePlan(p);home(p,[[94,96],[92,90],[95,91],[72,null]],[4,0]);
+  p=addP('785120','Chloe P.','F',2518,156,'home','บ้าน · ต่ำกว่าเขียว 3 วันติด มีแจ้งเตือนใหม่',{});past(p,82,20);givePlan(p);x=home(p,[[92,90],[76,74],[73,70],[69,null]],[4,1]);seedAlert(p,'streak','ต่ำกว่าเขียว 3 วัน ค่าล่าสุด '+x.best,x.t);
+  p=addP('439675','Henry D.','M',2508,166,'home','บ้าน · แดงวันนี้ คนไข้กดว่ากำลังไปโรงพยาบาล',{});past(p,78,25);givePlan(p);x=home(p,[[88,85],[82,79],[74,68],[52,null]],[4,0]);seedAlert(p,'red',pctText(x),x.t,'',true);
+  p=addP('968204','Ava N.','F',2530,164,'home','บ้าน · เหลืองหลายวัน และขอให้คลินิกติดต่อกลับ',{});givePlan(p);x=home(p,[[90,86],[78,75],[72,77],[74,71],[70,null]],[5,0]);seedAlert(p,'streak','ต่ำกว่าเขียว 4 วัน ค่าล่าสุด '+x.best,x.t);seedAlert(p,'callback','ผู้ป่วยขอให้คลินิกติดต่อกลับ ค่าล่าสุด '+x.best,x.t);
+  p=addP('312857','Noah F.','M',2533,169,'home','บ้าน · กดอาการรุนแรง แพทย์รับทราบแล้ว',{});givePlan(p);x=home(p,[[91,89],[83,null]],[2,0]);seedAlert(p,'symptom','ผู้ป่วยกดว่ามีอาการรุนแรง',x.t,'ack',true);
+  p=addP('574630','Lily J.','F',2512,157,'home','บ้าน · เคยแดง แพทย์ติดต่อแล้ว ตอนนี้กลับเป็นเขียว มีข้อความจากแพทย์',{});past(p,73,15);givePlan(p);home(p,[[75,68],[55,63],[72,78],[83,86],[89,null]],[5,0]);x=DB.records.filter(function(r){return r.code===p.code&&r.day===2&&r.ri===0;})[0];seedAlert(p,'red',pctText(x),x.t,'done');p.msg={text:'ค่าดีขึ้นแล้ว ใช้ยาตามแผน และมาตรวจตามนัด',seen:false};
+  p=addP('840291','Liam G.','M',2538,178,'home','บ้าน · เป่าครบแผน 7 วันแล้ว',{});givePlan(p,7);home(p,[[92,94],[90,93],[76,82],[85,88],[91,95],[94,92],[93,96]],[8,0],1);
+  p=addP('126748','Zoe A.','F',2543,161,'home','บ้าน · ยังไม่มีแผนจากแพทย์ ใช้แผนเริ่มต้น',{});home(p,[[95,97],[93,96],[98,94],[92,95],[96,null]],[5,0]);
+  /* กรณีพิเศษ */
+  p=addP('693015','Leo V.','M',Y-10,136,'special','เด็ก 10 ปี · ไม่มีค่าอ้างอิง แพทย์ต้องกำหนด',{appt:true});station(p,230,minAgo(35),{sym:['ไอ']});
+  p=addP('357482','Ruby E.','F',2522,147,'special','ส่วนสูงนอกช่วงตาราง · ค่าไม่นิ่ง · เหลือง',{appt:true});x=station(p,72,minAgo(15),{low:true});x.blows=[{v:x.best},{v:x.best-58},{v:x.best-66},{v:x.best-49},{v:x.best-71}];
+  p=addP('901563','Jack O.','M',2503,163,'special','อาการรุนแรงที่สถานี · ไม่ได้ให้เป่า แจ้งแพทย์',{appt:true});seedAlert(p,'symptom','พบที่สถานีวัด',minAgo(5));
+  /* ประวัติร่างกายไม่ครบ */
+  addP('246801','Nora Q.','F',2531,null,'special','ยังไม่มีส่วนสูง น้ำหนัก · รอวัดวันนี้',{appt:true});
+  addP('135702','Theo Z.','M',2522,171,'special','มีอายุ ส่วนสูง แต่ยังไม่มีน้ำหนัก · รอวัดวันนี้',{appt:true});
+  addP('579024','Ivy X.','F',null,null,'special','ยังไม่มีอายุ ส่วนสูง น้ำหนัก · รอวัดวันนี้',{appt:true});
+  var CD={'482913':['โรคหืด'],'730154':['โรคหืด','ภูมิแพ้จมูก'],'265831':[NONE],'918347':['โรคหืด'],'540276':['โรคหืด','ความดันโลหิตสูง'],'173598':['ภูมิแพ้จมูก'],'826419':['โรคปอดอุดกั้นเรื้อรัง (COPD)'],'394052':['โรคหืด','กรดไหลย้อน'],'651783':['โรคหืด'],'207946':['โรคหืด','เบาหวาน'],'785120':['โรคหืด'],'439675':['โรคหืด','โรคหัวใจ'],'968204':['โรคหืด','ภูมิแพ้จมูก'],'312857':[NONE],'574630':['โรคหืด'],'840291':['โรคหืด'],'126748':['ภูมิแพ้จมูก'],'693015':['โรคหืด','ภูมิแพ้ผิวหนัง'],'357482':['โรคหืด'],'901563':[NONE],'246801':[NONE],'135702':['โรคหืด']};
+  DB.patients.forEach(function(q){q.cond=CD[q.code]||null;});
+  var WT={'482913':58,'730154':72,'265831':80,'918347':52,'540276':68,'173598':60,'826419':76,'394052':49,'651783':55,'207946':82,'785120':50,'439675':70,'968204':63,'312857':74,'574630':54,'840291':78,'126748':57,'693015':32,'357482':47,'901563':66,'135702':null};
+  DB.patients.forEach(function(q){
+    if(WT[q.code]!==undefined&&WT[q.code]!==null)q.weight=WT[q.code];
+    if(q.birth||q.height||q.weight)q.body.push({id:DB.seq++,t:dayTime(30,9),weight:q.weight,height:q.height,age:q.birth?thisYear()-q.birth:null,by:STAFF.nurse});
+  });
+}
+function patient(c){return DB.patients.filter(function(p){return p.code===c;})[0]||null;}
+function sentOf(code){return DB.records.filter(function(x){return x.sent&&x.code===code;}).sort(function(a,b){return a.t-b.t||a.id-b.id;});}
+function lastRec(code){var a=sentOf(code);return a[a.length-1]||null;}
+function addAlert(code,type,text){
+  var a=DB.alerts.filter(function(x){return x.code===code&&x.type===type&&x.status!=='done';})[0];
+  if(a){a.t=new Date();a.text=text;a.status='new';a.seen=false;return a;}
+  a={id:DB.seq++,code:code,type:type,t:new Date(),text:text,status:'new',by:'',seen:false,going:false};DB.alerts.push(a);return a;
+}
+var SIM={zone:'g',shaky:false,nolink:false};
+function simTarget(ref,g,r){var base=ref||400,pct=SIM.zone==='g'?Math.min(100,g+12):(SIM.zone==='y'?(g+r)/2:r-9);return Math.round(base*pct/100);}
+function simBlow(t,n){var a=SIM.shaky?[-82,0,-95,-9,-14,-11,-7,-5]:[-12,0,-19,-6,-9,-4,-8,-3];return Math.max(60,t+a[n%a.length]);}
+
+/* ===== Personal ===== */
+function freshP(){return {place:null,linked:null,profile:{sex:'',birth:'',height:'',weight:'',cond:[],condOther:'',consent:false},screen:'where',ret:'',ver:0,sig:'',times:[],remind:true,day:1,ri:0,onboard:false,draft:null,last:null,err:'',missed:false,newPlan:false,waitEnd:0,confirmDel:false};}
+var P=freshP();
+function pt(){return P.linked?patient(P.linked):null;}
+function me(){return pt()||P.profile;}
+function plan(){var p=pt();return p&&p.plan?p.plan:SELF;}
+function sigOf(o){return o.days+'|'+o.rounds.map(function(x){return x.n;}).join(',');}
+function timeOf(i){return P.times[i]||plan().rounds[i].t;}
+function refVal(){return normalOf(me()).v||Number(plan().refSet)||null;}
+function refName(){return normalOf(me()).v?'ค่าปกติของคุณ':'ค่าที่แพทย์กำหนด';}
+function canSend(){return !!(P.linked&&P.profile.consent);}
+/* ผลที่บ้านของเครื่องนี้: ของรหัสที่เชื่อมอยู่ หรือที่บันทึกในเครื่องก่อนเชื่อม (dev) */
+function mine(){return DB.records.filter(function(x){return x.src==='p'&&((P.linked&&x.code===P.linked)||(x.dev&&(!x.code||!P.linked)));});}
+function cur(){return mine().filter(function(x){return x.sig===P.sig;});}
+function inRound(d,i){return cur().filter(function(x){return x.day===d&&x.ri===i&&!x.extra;});}
+function dayRecs(d){return cur().filter(function(x){return x.day===d;});}
+function worst(list){var z=null;list.forEach(function(x){var k=zr(x);if(k==='r')z='r';else if(k==='y'&&z!=='r')z='y';else if(k==='g'&&!z)z='g';});return z;}
+/* วันต่ำ = มีค่าต่ำกว่าเขียวอย่างน้อย 1 ครั้งในวันนั้น ; นับติดต่อกันเฉพาะวันที่มีการวัด */
+function lowDays(){var n=0,d,w;for(d=Math.min(P.day,plan().days);d>=1;d--){if(!dayRecs(d).length)continue;w=worst(dayRecs(d));if(w==='y'||w==='r')n++;else break;}return n;}
+/* รับแผนใหม่จากแพทย์ ; เริ่มนับวันใหม่เฉพาะเมื่อจำนวนวันหรือรอบเปลี่ยน */
+function sync(){
+  var o=plan(),s=sigOf(o);
+  if(o.ver!==P.ver){P.times=[];if(P.onboard&&o.ver)P.newPlan=true;P.ver=o.ver;}
+  if(s!==P.sig){P.sig=s;P.day=1;P.ri=0;P.missed=false;}
+  if(P.ri>=o.rounds.length)P.ri=0;
+  if(P.onboard&&pt())pt().pos={day:P.day,ri:P.ri,sig:P.sig};
+}
+/* กลับไปที่วันและรอบล่าสุดของคนไข้ที่เชื่อม */
+function resume(){var q=pt(),keep=q&&q.pos,was=P.onboard;P.onboard=false;sync();if(keep&&keep.sig===P.sig){P.day=keep.day;P.ri=keep.ri;}P.onboard=was;}
+function loginAs(code){
+  var q=patient(code);
+  DB.records=DB.records.filter(function(x){return !(x.dev&&!x.code);});
+  closeGreet();P=freshP();P.place='home';P.linked=code;P.profile={sex:q.sex,birth:q.birth?String(q.birth):'',height:q.height?String(q.height):'',weight:q.weight?String(q.weight):'',cond:q.cond?q.cond.slice():[],condOther:'',consent:q.app};
+  if(q.app){resume();P.onboard=true;P.screen='today';}else P.screen='profile';
+}
+function fill(t,o){return String(t).replace(/\{R\}/g,o.reliever||'ตามที่แพทย์สั่ง').replace(/\{C\}/g,o.controller||'ตามที่แพทย์สั่ง').replace(/\{W\}/g,o.wait);}
+function lines(t,o,big){return '<ol class="steps"'+(big?' style="font-size:19px"':'')+'>'+fill(t,o||plan()).split('\n').filter(function(s){return s.trim();}).map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>';}
+function advice(x){
+  var o=plan(),z=zr(x),w=worst(dayRecs(P.day));
+  if(z==='r'||w==='r')return {c:'r',t:z==='r'?'ไปโรงพยาบาลทันที':'วันนี้เคยอยู่โซนแดง ไปโรงพยาบาลทันที',s:o.tr};
+  if(w==='y'&&lowDays()>=o.yd)return {c:'y',esc:true,t:'ต่ำกว่าโซนเขียว '+lowDays()+' วันแล้ว ติดต่อแพทย์วันนี้',s:o.te};
+  if(z==='y')return {c:'y',t:'ระวัง ทำตามนี้',s:o.ty};
+  if(z==='g')return {c:'g',t:'ดีมาก ทำต่อแบบเดิม',s:o.tg};
+  return {c:'plain',t:'รอแพทย์แปลผล',s:'ยังไม่มีค่าอ้างอิง แอปเก็บค่านี้ไว้ให้แพทย์'};
+}
+/* ผลที่บ้านล่าสุดของแผนปัจจุบัน (เรียงตามวัน แล้วตามลำดับที่บันทึก) */
+function latest(){var l=cur().slice().sort(function(a,b){return a.day-b.day||a.id-b.id;});return l[l.length-1]||null;}
+/* การ์ด "ตอนนี้ต้องทำอะไร" : แสดงเฉพาะสิ่งที่ต้องทำตามผลล่าสุด */
+function nowCard(){
+  var x=latest(),o=plan();
+  if(!x)return '<div class="card"><div class="small">ตอนนี้ต้องทำอะไร</div><b>ยังไม่มีผลที่บ้าน</b><p>เป่าครั้งแรก แล้วสิ่งที่ต้องทำจะขึ้นตรงนี้</p>'+btn('measure','เริ่มเป่า','',false,'round')+'</div>';
+  var z=zr(x),a=advice(x),old=x.day<P.day,asked=DB.alerts.some(function(q){return q.code===P.linked&&q.type==='callback'&&q.status!=='done';}),b='';
+  if(a.c==='r')b=btn('going','ฉันกำลังไปโรงพยาบาล','red');
+  else{
+    if(z==='y'&&!old)b+=P.waitEnd>0?btn('towait','กลับไปจับเวลาเป่าซ้ำ'):btn('startwait','พ่นยาแล้ว จับเวลา '+o.wait+' นาที');
+    if(a.esc&&canSend())b+=btn('callback',asked?'ส่งคำขอแล้ว':'ขอให้คลินิกติดต่อกลับ',z==='y'&&!old?'ghost':'',asked);
+  }
+  return '<div class="card '+a.c+'"><div class="small">ตอนนี้ต้องทำอะไร · จากผลล่าสุด '+(old?'วันที่ '+x.day:'วันนี้')+' '+esc(x.label)+'</div>'+
+    '<div class="donerow" style="justify-content:flex-start"><div class="value">'+x.best+'</div><div><b>'+(z?ZN[z]:'บันทึกแล้ว')+'</b><br><span class="small">L/min'+(x.ref?' · '+Math.floor(x.best*100/x.ref)+'% ของ'+refName():'')+'</span></div></div>'+
+    '<h2 style="font-size:21px;margin:6px 0 2px">'+a.t+'</h2>'+lines(a.s,o,true)+((a.esc||a.c==='r')&&o.phone?'<p><b>ติดต่อ: '+esc(o.phone)+'</b></p>':'')+
+    (old?'<p class="small">วันนี้ยังไม่ได้เป่า เป่าแล้วคำแนะนำจะอัปเดตตามผลใหม่</p>':'')+(b?'<div class="foot" style="margin-top:8px">'+b+'</div>':'')+'</div>';
+}
+var ICON={c:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="4" width="14" height="23" rx="3" opacity=".55"/><path d="M12 24H32V30H41a3 3 0 0 1 3 3V37a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3Z"/></svg>',o:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="17" width="38" height="15" rx="7.5" transform="rotate(-35 24 24.5)"/></svg>'};
+ICON.r=ICON.c;
+function medName(n){return esc(n).replace(/\//g,'/<wbr>');}
+function medSorted(){return (plan().meds||[]).slice().sort(function(a,b){return 'cro'.indexOf(a.k)-'cro'.indexOf(b.k);});}
+function medCard(m){return '<button type="button" class="mcard" data-a="meds" aria-label="'+esc(KIND[m.k]+' '+m.n)+' ดูยาที่กำลังใช้งาน"><div class="mt '+m.k+'">'+ICON[m.k]+'</div><div class="mb"><span class="k">'+KIND[m.k]+'</span><b>'+medName(m.n)+'</b>'+(m.u?'<span>'+esc(m.u)+'</span>':'')+(m.q?'<span>จำนวน '+esc(m.q)+'</span>':'')+'</div></button>';}
+/* แถบ "ยาที่กำลังใช้งาน" ในหน้าวันนี้ */
+function medsStrip(){
+  var o=plan(),m=medSorted();
+  if(!m.length)return '<div class="card plain"><b>ยาที่กำลังใช้งาน</b><p class="small">'+(o.ver?'แพทย์ยังไม่ได้ระบุยาในแผนนี้':'ยังไม่มีรายการยาจากแพทย์')+'</p></div>';
+  return '<div><div class="mhead"><b>ยาที่กำลังใช้งาน</b>'+lk('meds','ดูเพิ่มเติม')+'</div><div class="mcar">'+m.map(medCard).join('')+'</div></div>';
+}
+/* ยาที่แพทย์สั่ง จัดกลุ่มตามชนิด */
+function medsCard(){
+  var o=plan(),m=o.meds||[],G=[['c','ยาควบคุม ใช้ประจำ'],['r','ยาบรรเทา ใช้เมื่อมีอาการ'],['o','ยาอื่น']];
+  if(!m.length)return '<div class="card plain"><b>ยาของฉัน</b><p>'+(o.ver?'แพทย์ยังไม่ได้ระบุยาในแผนนี้':'ยังไม่มีรายการยาจากแพทย์ ใช้ยาตามที่แพทย์สั่งจริง')+'</p></div>';
+  return '<div class="card plain"><b>ยาที่แพทย์สั่ง</b>'+G.map(function(g){var l=m.filter(function(x){return x.k===g[0];});
+    return l.length?'<p class="small" style="margin-top:8px"><b>'+g[1]+'</b></p>'+l.map(function(x){return '<div class="medrow"><b>'+esc(x.n)+'</b>'+(x.u?'<br><span>'+esc(x.u)+'</span>':'')+(x.q?'<br><span class="small">จำนวน '+esc(x.q)+'</span>':'')+'</div>';}).join(''):'';}).join('')+
+    (o.ver?'<p class="small" style="margin-top:8px">สั่งโดย '+esc(o.by)+' · '+esc(o.at)+'</p>':'')+'</div>';
+}
+function btn(a,l,c,dis,v){return '<button type="button" class="btn '+(c||'')+'" data-a="'+a+'"'+(v!==undefined?' data-v="'+esc(v)+'"':'')+(dis?' disabled':'')+'>'+l+'</button>';}
+function lk(a,l){return '<button type="button" class="link" data-a="'+a+'">'+l+'</button>';}
+function chip(a,v,l,on){return '<button type="button" class="chip" data-a="'+a+'" data-v="'+esc(v)+'" aria-pressed="'+(!!on)+'">'+l+'</button>';}
+function mascot(n,c){return '<img class="mascot '+(c||'')+'" src="img/'+n+'.png" alt="น้องเป่า">';}
+function page(head,mid,foot,cls){return (head||'')+'<div class="mid '+(cls||'')+'">'+mid+'</div>'+(foot?'<div class="foot">'+foot+'</div>':'');}
+function errBox(m){return m?'<div class="card y">'+m+'</div>':'';}
+function howto(){return '<ol class="steps">'+HOWTO.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol>';}
+function roundName(i){return 'รอบ'+plan().rounds[i].n;}
+function nextText(){
+  var o=plan();
+  if(P.ri<o.rounds.length-1)return 'ต่อไป: วันนี้ '+esc(timeOf(P.ri+1))+' น. · '+esc(roundName(P.ri+1));
+  if(P.day<o.days)return 'ต่อไป: พรุ่งนี้ '+esc(timeOf(0))+' น. · '+esc(roundName(0));
+  return 'นี่คือรอบสุดท้ายของแผน';
+}
+function sentLine(){return canSend()?'<p class="small">ส่งผลให้โรงพยาบาลแล้ว (จำลอง) ไม่มีคนเฝ้าดูตลอด 24 ชั่วโมง</p>':'<p class="small">ผลนี้ยังไม่ได้ส่งให้โรงพยาบาล เพราะยังไม่ได้เชื่อมหรือถอนความยินยอมแล้ว</p>';}
+function zoneBlocks(ref){
+  var o=plan(),g=cut(ref,o.g),r=cut(ref,o.r);
+  return '<div class="card g"><b>เขียว · '+g+' ขึ้นไป</b>'+lines(o.tg)+'</div>'+
+    '<div class="card y"><b>เหลือง · '+r+' ถึง '+(g-1)+'</b>'+lines(o.ty)+'</div>'+
+    '<div class="card y"><b>ต่ำกว่าเขียวติดต่อกัน '+o.yd+' วัน</b>'+lines(o.te)+'</div>'+
+    '<div class="card r"><b>แดง · ต่ำกว่า '+r+' (แม้ครั้งเดียว)</b>'+lines(o.tr)+'</div>';
+}
+function recList(list){
+  if(!list.length)return '<p class="small">ยังไม่มีผลการวัด</p>';
+  return '<div class="list">'+list.map(function(x){
+    return '<div class="item"><div><span class="tag '+x.src+'">'+(x.src==='h'?'โรงพยาบาล':'บ้าน')+'</span> <span class="small">'+esc(x.src==='h'?fmt(x.t):'วันที่ '+x.day+' · '+x.label)+'</span><br>'+ztag(zr(x))+'</div><b>'+x.best+'</b></div>';}).join('')+'</div>';
+}
+/* กราฟ: แถบสีตามค่าอ้างอิงปัจจุบัน สีของจุดตามเกณฑ์ ณ วันที่วัด */
+function chart(list,ref,g,r,E){
+  var a=list.slice(-14);
+  if(!a.length)return '<div class="card">'+(E?'No readings to chart yet':'ยังไม่มีค่าที่จะแสดงเป็นกราฟ')+'</div>';
+  var ext=a.map(function(x){return x.best;});if(ref)ext.push(cut(ref,g),cut(ref,r));
+  var lo=Math.floor((Math.min.apply(null,ext)-40)/50)*50,hi=Math.ceil((Math.max.apply(null,ext)+40)/50)*50,W=330,H=180,L=34;
+  function Y(v){return 10+(H-34)*(hi-v)/(hi-lo);}function X(k){return L+(W-L-8)*(k+0.5)/a.length;}
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(E?'PEF chart in L/min':'กราฟค่าที่เป่าได้ หน่วย L/min')+'">',w=W-L-8;
+  if(ref){var yg=Y(cut(ref,g)),yr=Y(cut(ref,r));
+    s+='<rect x="'+L+'" y="10" width="'+w+'" height="'+(yg-10)+'" fill="#E1F5E9"/><rect x="'+L+'" y="'+yg+'" width="'+w+'" height="'+(yr-yg)+'" fill="#FFEFB5"/><rect x="'+L+'" y="'+yr+'" width="'+w+'" height="'+(H-24-yr)+'" fill="#FDE0E0"/>';}
+  (ref?[cut(ref,g),cut(ref,r)]:[lo,hi]).forEach(function(v){s+='<text x="'+(L-4)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#4A6774">'+v+'</text>';});
+  s+='<polyline fill="none" stroke="#0A76A6" stroke-width="2" points="'+a.map(function(x,k){return X(k).toFixed(1)+','+Y(x.best).toFixed(1);}).join(' ')+'"/>';
+  var prev='';
+  a.forEach(function(x,k){var z=zr(x),f=z==='g'?'#2E9E63':z==='y'?'#D9A400':z==='r'?'#A81F22':'#0A76A6',lab=x.src==='h'?x.t.getDate()+'/'+(x.t.getMonth()+1):(E?'D':'ว.')+x.day;
+    s+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(x.best).toFixed(1)+'" r="5" fill="'+f+'" stroke="#fff" stroke-width="1.5"><title>'+x.best+'</title></circle>';
+    if(lab!==prev){s+='<text x="'+X(k).toFixed(1)+'" y="'+(H-8)+'" font-size="10.5" text-anchor="middle" fill="#4A6774">'+lab+'</text>';prev=lab;}});
+  return s+'</svg>';
+}
+function openAlert(){return DB.alerts.filter(function(a){return a.code===P.linked&&a.status!=='new'&&!a.seen;}).slice(-1)[0];}
+function banners(){
+  var o=plan(),list=[],all=dayRecs(P.day),w=worst(all),m=pt()&&pt().msg,a=P.linked&&openAlert();
+  if(w==='r')list.push('<div class="card r"><b>วันนี้มีค่าโซนแดง</b><br>ไปโรงพยาบาลทันที หรือโทร 1669</div>');
+  else if(w==='y'&&lowDays()>=o.yd)list.push('<div class="card y"><b>ต่ำกว่าเขียว '+lowDays()+' วันแล้ว</b><br>ติดต่อแพทย์วันนี้'+(o.phone?' · '+esc(o.phone):'')+'</div>');
+  if(m&&!m.seen)list.push('<div class="card"><b>ข้อความจากแพทย์</b><br>'+esc(m.text)+' '+lk('seenmsg','อ่านแล้ว')+'</div>');
+  if(a)list.push('<div class="card"><b>คลินิก'+AS[a.status]+'</b><br>เรื่อง'+AN[a.type]+' '+lk('seenalert','ปิด')+'</div>');
+  if(P.newPlan)list.push('<div class="card"><b>แพทย์ส่งแผนใหม่ให้</b> '+lk('go:plan','ดูแผน')+'</div>');
+  if(P.linked&&sentOf(P.linked).some(function(x){return x.src==='h'&&x.fresh;}))list.push('<div class="card"><b>มีผลใหม่จากโรงพยาบาล</b> '+lk('go:results','ดูผล')+'</div>');
+  if(P.missed)list.push('<p class="small">รอบก่อนหน้าไม่ได้เป่า ไม่เป็นไร ทำรอบนี้ต่อได้</p>');
+  return list.slice(0,2).join('');
+}
+function planSource(){return plan().ver?'<p class="small">แผนจาก '+esc(plan().by)+'</p>':'<div class="card y"><b>แผนเริ่มต้น</b> ยังไม่ได้ปรับโดยแพทย์ของคุณ</div>';}
+function timeInputs(){return plan().rounds.map(function(r,i){return '<label class="field" for="o-t'+i+'" style="margin-bottom:8px">รอบ'+esc(r.n)+'<input type="time" id="o-t'+i+'" data-time="'+i+'" value="'+esc(timeOf(i))+'"></label>';}).join('');}
+
+/* บัตรสะสมแต้ม ใบละ 7 วัน ; แถว = รอบตามแผน ; เป่าครบรอบได้ 1 แต้ม ไม่ว่าค่าสูงหรือต่ำ */
+function stampTotal(){var n=0,d,i,o=plan();for(d=1;d<=o.days;d++)for(i=0;i<o.rounds.length;i++)if(inRound(d,i).length)n++;return n;}
+function stampCell(d,i){
+  var recs=inRound(d,i),z=worst(recs),c='st',inner='',lab='ยังไม่ถึง';
+  if(recs.length){c+=' on'+(P.just===d+'-'+i?' new':'');inner=z?'<i class="'+z+'"></i>':'';lab='ได้แต้มแล้ว'+(z?' '+ZN[z]:'');}
+  else if(d===P.day&&i===P.ri){c+=' now';lab='รอบนี้';}
+  else if(d<P.day||(d===P.day&&i<P.ri)){c+=' miss';inner='–';lab='ไม่ได้เป่า';}
+  return '<span class="'+c+'" role="img" aria-label="วันที่ '+d+' '+esc(roundName(i))+' '+lab+'">'+inner+'</span>';
+}
+function stampCard(k){
+  var o=plan(),d0=k*7+1,cards=Math.ceil(o.days/7),d,h;
+  h='<div class="pcard"><div class="pchead"><b>บัตรสะสมแต้ม</b><span>'+(cards>1?'ใบที่ '+(k+1)+'/'+cards+' · ':'')+'สะสม '+stampTotal()+' แต้ม</span></div><div class="pg"><span>วันที่</span>';
+  for(d=d0;d<d0+7;d++)h+='<span'+(d===P.day?' class="today"':'')+'>'+(d<=o.days?d:'')+'</span>';
+  o.rounds.forEach(function(r,i){h+='<span class="rn">'+esc(r.n)+'</span>';for(d=d0;d<d0+7;d++)h+=d<=o.days?stampCell(d,i):'<span></span>';});
+  return h+'</div><p class="small" style="margin-top:6px">ทุกแต้มนับ ไม่ว่าค่าจะสูงหรือต่ำ · จุดสีบอกโซน</p></div>';
+}
+
+var V={
+where:function(){
+  return page('<h2 class="title center">ตอนนี้คุณอยู่ที่ไหน</h2>',
+    '<button type="button" class="choice" data-a="athome"><img src="img/smile.png" alt="" style="height:110px"><b>อยู่ที่บ้าน</b><span>วัดและติดตามด้วยตัวเอง</span></button>'+
+    '<button type="button" class="choice h" data-a="athosp"><b>อยู่ที่โรงพยาบาล</b><span>วัดที่สถานีกับพยาบาล</span></button>',
+    '<p class="small center" style="color:var(--r)">หอบหนัก พูดไม่เป็นประโยค โทร 1669 หรือแจ้งเจ้าหน้าที่ทันที</p>','fill');
+},
+atHospital:function(){
+  return page('',mascot('smile')+'<h2 class="title">ไปที่สถานีวัด Peak Flow</h2><p>กรุณาไปที่สถานีที่มีเครื่อง Peak Flow Meter พี่พยาบาลจะให้คำแนะนำต่อเอง</p><div class="card r">ถ้าหอบหนัก แจ้งเจ้าหน้าที่ทันที ไม่ต้องรอคิว</div>',
+    btn('seehosp','ดูผลที่วัดที่โรงพยาบาล')+btn('athome','ตอนนี้อยู่ที่บ้านแล้ว','ghost'),'center');
+},
+link:function(){
+  return page('<h2 class="title">เคยวัดที่โรงพยาบาลไหม</h2>',
+    '<p>กรอกรหัสผู้ป่วย 6 หลักที่พยาบาลให้ แอปจะดึงข้อมูล ผล และแผนจากแพทย์มาให้</p><label class="field" for="l-code">รหัสผู้ป่วย<input id="l-code" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="000000" style="font-size:30px;text-align:center;letter-spacing:.15em"></label>'+errBox(P.err),
+    btn('dolink','เชื่อมข้อมูล')+btn('skiplink',P.ret==='hosp'||P.onboard?'กลับ':'ยังไม่มีรหัส','ghost'));
+},
+profile:function(){
+  var p=P.profile,q=pt(),mid;
+  if(q)mid='<div class="card"><b>ข้อมูลจากโรงพยาบาล</b><p>'+esc(q.name)+'<br>เพศ'+sexName(q.sex)+'<br>'+bodyText(q)+'<br>โรคประจำตัว: '+esc(condText(q))+'</p></div>'+(missing(q).concat(finalConds(q)?[]:['โรคประจำตัว']).length?'<div class="card y">ยังไม่มี'+missing(q).concat(finalConds(q)?[]:['โรคประจำตัว']).join(' ')+' ขอให้พยาบาลบันทึกที่โรงพยาบาลก่อน (ส่วนสูงและอายุใช้คำนวณค่าปกติ)</div>':'<p class="small">ถ้าข้อมูลผิด แจ้งพยาบาลให้แก้</p>');
+  else mid='<div><b>เพศ</b><div class="chips">'+chip('sex','F','หญิง',p.sex==='F')+chip('sex','M','ชาย',p.sex==='M')+'</div></div>'+
+    '<label class="field" for="p-birth">ปีเกิด (พ.ศ.)<input id="p-birth" data-p="birth" inputmode="numeric" placeholder="เช่น 2535" value="'+esc(p.birth)+'"></label>'+
+    '<label class="field" for="p-height">ส่วนสูง (ซม.)<input id="p-height" data-p="height" inputmode="numeric" placeholder="เช่น 165" value="'+esc(p.height)+'"></label>'+
+    '<label class="field" for="p-weight">น้ำหนัก (กก.) ไม่บังคับ<input id="p-weight" data-p="weight" inputmode="decimal" placeholder="เช่น 60" value="'+esc(p.weight)+'"></label>'+
+    '<div><b>โรคประจำตัว</b><div class="chips">'+CONDS.map(function(c){return chip('cond',c,c,(p.cond||[]).indexOf(c)>=0);}).join('')+'</div></div>'+
+    '<label class="field" for="p-cond">โรคอื่น ๆ (พิมพ์เอง)<input id="p-cond" data-p="condOther" placeholder="เช่น ภูมิแพ้อาหาร" value="'+esc(p.condOther)+'"></label>';
+  mid+='<label class="check" for="p-consent"><input type="checkbox" id="p-consent" data-p="consent"'+(p.consent?' checked':'')+'><span>ฉันยินยอมให้ส่งค่าที่เป่า อาการ และการใช้ยา ให้ทีมรักษา</span></label>'+errBox(P.err);
+  return page('<h2 class="title">ข้อมูลของคุณ</h2><p class="small">เพศ อายุ ส่วนสูง ใช้คำนวณค่าปกติ ส่วนน้ำหนักและโรคประจำตัวเก็บไว้ให้แพทย์</p>',mid,btn('calc','คำนวณค่าปกติของฉัน'));
+},
+normal:function(){
+  var n=normalOf(me()),ref=refVal(),o=plan(),mid;
+  if(!ref)mid=mascot('smile')+'<div class="card y">'+n.why+'</div>';
+  else{var g=cut(ref,o.g),r=cut(ref,o.r);
+    mid='<div class="center"><span>'+refName()+'</span><div class="value">'+ref+'</div><span>ลิตรต่อนาที (L/min)</span></div>'+
+    '<div class="card g"><b>เขียว</b> เป่าได้ '+g+' ขึ้นไป</div><div class="card y"><b>เหลือง</b> '+r+' ถึง '+(g-1)+'</div><div class="card r"><b>แดง</b> ต่ำกว่า '+r+'</div>'+
+    (n.out?'<p class="small">ส่วนสูงอยู่นอกช่วงตารางอ้างอิง ให้แพทย์ยืนยันค่านี้</p>':'');}
+  return page('',mid,btn(P.onboard?'toplan':'tohow','ต่อไป')+(P.linked?'':lk('editme','แก้ข้อมูล')));
+},
+how:function(){
+  return page('<h2 class="title">วิธีเป่า</h2>',mascot('smile','sm')+'<div class="card" style="font-size:20px">'+howto()+'</div><p>เป่าเครื่องวัด ไม่ใช่พ่นยา ใช้เครื่องเดิมทุกครั้ง</p>',btn(P.onboard?'toplan':'toorder',P.onboard?'กลับ':'เข้าใจแล้ว'));
+},
+order:function(){
+  var o=plan();
+  return page('',mascot('happy','sm')+'<h2 class="title center">เป่าด้วยกัน '+o.days+' วัน</h2><div class="card">'+timeInputs()+'<p class="small">เป่ารอบละ '+o.blows+' ครั้ง · ครบ 1 รอบได้ 1 แต้ม · แตะเวลาเพื่อเปลี่ยนเวลาเตือน</p></div>'+planSource()+(o.note?'<p class="center">'+esc(o.note)+'</p>':'')+errBox(P.err),btn('start','เริ่มใช้งาน'));
+},
+today:function(){
+  var o=plan(),recs=inRound(P.day,P.ri),top=banners(),mid,foot,x;
+  var waiting=P.waitEnd>0;
+  if(!recs.length){
+    mid=(top||(plan().meds||[]).length?'':mascot('smile','sm'))+'<div class="center"><h2 class="title">ได้เวลา'+esc(roundName(P.ri))+'</h2><p>'+esc(timeOf(P.ri))+' น. · เป่าเครื่องวัด '+o.blows+' ครั้ง ไม่ใช่พ่นยา</p></div>';
+    foot=btn('measure','เริ่มเป่า','big',false,'round')+(waiting?btn('towait','กลับไปจับเวลาเป่าซ้ำ','ghost'):'');
+  }else{
+    x=recs[recs.length-1];var k=zr(x),ok=esc(roundName(P.ri))+' เรียบร้อย';
+    /* มีกล่องข้อความด้านบน: ย่อค่าล่าสุดให้เหลือแถวเดียว บัตรแต้มจะได้เห็นครบ */
+    mid=top?'<div class="card '+(k||'plain')+' donerow"><div class="value">'+x.best+'</div><div><b>'+(k?ZN[k]:'บันทึกแล้ว')+'</b><br>'+ok+'</div></div><p class="center small">'+nextText()+'</p>'
+      :'<div class="ring" style="color:var(--'+(k||'accent')+')"><div class="value">'+x.best+'</div><span>'+(k?ZN[k]:'บันทึกแล้ว')+'</span></div><p class="center"><b>'+ok+'</b><br>'+nextText()+'</p>';
+    foot=btn(waiting?'towait':'seeresult',waiting?'กลับไปจับเวลาเป่าซ้ำ':'ดูสิ่งที่ต้องทำ');
+  }
+  var card=stampCard(Math.floor((P.day-1)/7));P.just=null;
+  return page('<h3>วันที่ '+P.day+' จาก '+o.days+'</h3>'+(top?'<div class="msgs">'+top+'</div>':''),mid+card+medsStrip(),foot+btn('measure','มีอาการ หรือหอบ','danger',false,'extra')).replace('<div class="foot">','<div class="foot stick">');
+},
+danger:function(){
+  return page('<h2 class="title">ก่อนเป่า มีอาการเหล่านี้ไหม</h2>','<div class="card r" style="font-size:22px"><ul class="steps"><li>หอบหนัก</li><li>พูดไม่เป็นประโยค</li><li>พ่นยาแล้วไม่ดีขึ้น</li></ul></div>',
+    btn('severe','มี','red big')+btn('toblow','ไม่มี','big')+lk('today','ยกเลิก'));
+},
+emergency:function(){
+  return page('','<div class="card r center"><h2 class="title">ไม่ต้องเป่า<br>ขอความช่วยเหลือเดี๋ยวนี้</h2><span>โทร</span><div class="value">1669</div><span>หรือไปโรงพยาบาลที่ใกล้ที่สุด</span></div><p>พ่นยาบรรเทาอาการ: '+esc(plan().reliever||'ตามที่แพทย์สั่ง')+'</p>'+sentLine(),
+    btn('going','แสดงข้อมูลให้เจ้าหน้าที่','red')+btn('today','กลับหน้าวันนี้','ghost'));
+},
+going:function(){
+  var p=me(),o=plan(),list=dayRecs(P.day),ref=refVal();
+  return page('<h2>แสดงหน้านี้ให้เจ้าหน้าที่</h2>','<div class="card plain">'+(pt()?'<b>'+esc(pt().name)+'</b> · รหัส '+esc(P.linked)+'<br>':'')+(p.sex?'เพศ'+sexName(p.sex)+' · '+bodyText(p)+'<br>':'')+'โรคประจำตัว: '+esc(condText(p))+'<br>'+(ref?refName().replace('ของคุณ','')+' '+ref+' L/min':'ไม่มีค่าอ้างอิง')+'<br>ยาบรรเทา: '+esc(o.reliever||'ไม่ได้ระบุ')+'<br>ยาควบคุม: '+esc(o.controller||'ไม่ได้ระบุ')+'</div><h3>ค่าของวันนี้</h3>'+recList(list.slice().reverse())+
+    (list.length?'<p class="small">'+list.map(function(x){return esc(noteOf(x));}).join(' / ')+'</p>':'')+'<div class="card r">อย่าขับรถไปเอง ถ้าแย่ลงโทร 1669</div>',btn('today','กลับหน้าวันนี้','ghost'));
+},
+connect:function(){
+  return page('<h2 class="title">ต่อเครื่องวัดไม่ได้</h2>','<ol class="steps" style="font-size:20px"><li>เปิดเครื่องวัด</li><li>เปิด Bluetooth ในโทรศัพท์</li><li>วางเครื่องใกล้โทรศัพท์</li><li>ชาร์จแบตเตอรี่</li></ol>',btn('retry','ลองใหม่','big')+btn('manual','กรอกค่าจากจอเครื่อง','ghost')+lk('today','ยกเลิก'));
+},
+blow:function(){
+  var o=plan(),b=used(P.draft.blows),n=b.length,min=o.blows,far=n>=min&&gapOf(b)>GAP,done=n>=min&&(!far||n>=min+2),k,g='<div class="blows">';
+  for(k=0;k<Math.max(min,n);k++)g+='<div class="blow'+(k<n?' has':'')+'"><span class="small">ครั้ง '+(k+1)+'</span><b>'+(k<n?b[k]:'–')+'</b></div>';
+  g+='</div>';
+  return page('<h2 class="title">'+(done?'ครบแล้ว':'เป่าครั้งที่ '+(n+1))+'</h2><p class="small">PRAAN เชื่อมต่อแล้ว (จำลอง) · หายใจเข้าเต็มที่ แล้วเป่าแรงและเร็วที่สุด</p>',
+    g+(far?'<div class="card y">'+(done?'ค่ายังห่างกัน แอปจะติดป้ายว่ารอบนี้ค่าไม่นิ่ง':'สองค่าที่ดีที่สุดยังห่างกัน ลองเป่าอีกครั้ง')+'</div>':'')+'<details><summary>ดูวิธีเป่า</summary>'+howto()+'</details>',
+    (done?btn('toask','ต่อไป','big'):btn('blow','เป่า (จำลอง)','big'))+(n===0?lk('manual','กรอกค่าจากจอเครื่องแทน'):'')+lk('today','ยกเลิก'));
+},
+manual:function(){
+  return page('<h2 class="title">กรอกค่าจากจอเครื่อง</h2>','<label class="field" for="m-val">ค่าสูงสุดที่เป่าได้ (L/min)<input id="m-val" inputmode="numeric" placeholder="60–1000" style="font-size:34px;text-align:center"></label>'+errBox(P.err),btn('manualok','ต่อไป','big')+lk('today','ยกเลิก'));
+},
+ask:function(){
+  var d=P.draft;
+  return page('<h2 class="title">อีกนิดเดียว</h2>','<div><b>ก่อนเป่ารอบนี้ พ่นยาบรรเทาอาการไหม</b><div class="chips">'+chip('med','yes','พ่น',d.med==='yes')+chip('med','no','ไม่ได้พ่น',d.med==='no')+'</div></div><div><b>ตอนนี้มีอาการอะไร</b><div class="chips">'+SYM.map(function(s){return chip('sym',s,s,d.sym.indexOf(s)>=0);}).join('')+'</div><p class="small">ไม่มีอาการไม่ต้องเลือก</p></div>',
+    btn('save','ดูผล','big',d.med===null));
+},
+result:function(){
+  var x=P.last,z=zr(x),a=advice(x),o=plan(),foot='',asked=DB.alerts.some(function(q){return q.code===P.linked&&q.type==='callback'&&q.status!=='done';});
+  if(a.c==='r')foot=btn('going','ฉันกำลังไปโรงพยาบาล','red');
+  else{
+    if(z==='y')foot+=btn('startwait','พ่นยาแล้ว จับเวลา '+o.wait+' นาที');
+    if(a.esc&&canSend())foot+=btn('callback',asked?'ส่งคำขอแล้ว':'ขอให้คลินิกติดต่อกลับ',z==='y'?'ghost':'',asked);
+  }
+  foot+=btn('today','กลับหน้าวันนี้',foot?'ghost':'big');
+  return page('<div class="card '+(z||'plain')+' center"><b>'+(z?ZN[z]:'บันทึกแล้ว')+'</b><div class="value">'+x.best+'</div><span>L/min'+(x.ref?' · '+Math.floor(x.best*100/x.ref)+'% ของ'+refName():'')+'</span></div>',
+    '<div><h2'+(a.c==='r'?' style="color:var(--r)"':'')+'>'+a.t+'</h2>'+lines(a.s,o,true)+((a.esc||a.c==='r')&&o.phone?'<p><b>ติดต่อ: '+esc(o.phone)+'</b></p>':'')+'</div>'+
+    (x.stamp&&a.c!=='r'&&!a.esc?'<div class="got"><img src="img/stamp.png" alt=""><div><b>ได้ 1 แต้ม!</b><br>สะสมแล้ว '+stampTotal()+' แต้ม</div></div>':'')+
+    (x.sym.indexOf('หายใจลำบาก')>=0&&a.c!=='r'?'<div class="card r">ถ้าหายใจลำบากมากขึ้น ไปโรงพยาบาลทันที หรือโทร 1669</div>':'')+(a.c==='r'||a.esc?sentLine():'<p class="small">'+nextText()+'</p>'),foot);
+},
+wait:function(){
+  var left=Math.max(0,Math.ceil((P.waitEnd-Date.now())/1000)),done=left===0;
+  return page('<h2 class="title center">'+(done?'ครบเวลาแล้ว':'พัก แล้วเป่าซ้ำ')+'</h2>','<div class="timer center" id="timer">'+mmss(left)+'</div><p class="center">นั่งพัก สังเกตอาการ</p>',
+    btn('measure','เป่าซ้ำ','big',!done,'recheck')+btn('severe','หอบมากขึ้น','red')+(done?'':lk('skipwait','ข้ามเวลารอ (สำหรับทดสอบ)'))+lk('today','กลับหน้าวันนี้'));
+},
+results:function(){
+  if(P.linked)sentOf(P.linked).forEach(function(x){x.fresh=false;});
+  var o=plan(),h=P.linked?sentOf(P.linked).filter(function(x){return x.src==='h';}):[];
+  return '<h2>ผลของฉัน</h2>'+nowCard()+'<h3>ที่บ้าน</h3>'+chart(cur(),refVal(),o.g,o.r)+recList(mine().slice().reverse())+(P.linked?'<h3>ที่โรงพยาบาล</h3>'+recList(h.slice().reverse()):'');
+},
+plan:function(){
+  var o=plan(),ref=refVal();P.newPlan=false;
+  var g=ref&&cut(ref,o.g),r=ref&&cut(ref,o.r);
+  return '<h2>แผนของฉัน</h2>'+planSource()+nowCard()+medsCard()+(ref?'<div class="card plain"><b>'+refName()+' '+ref+' L/min</b><div class="chips" style="margin-top:6px"><span class="tag g">เขียว '+g+' ขึ้นไป</span><span class="tag y">เหลือง '+r+' ถึง '+(g-1)+'</span><span class="tag r">แดง ต่ำกว่า '+r+'</span></div><details style="margin-top:6px"'+(latest()?'':' open')+'><summary>ดูสิ่งที่ต้องทำของทุกโซน</summary><div class="stack" style="gap:10px;margin-top:8px">'+zoneBlocks(ref)+'</div></details></div>':'<div class="card y">'+normalOf(me()).why+'</div>')+
+  '<div class="card plain"><b>เวลาเตือน</b>'+timeInputs()+'<label class="check" for="p-remind"><input type="checkbox" id="p-remind" data-chk="remind"'+(P.remind?' checked':'')+'><span>เตือนฉันตามเวลานี้</span></label></div>'+
+  (o.note||o.phone?'<div class="card plain">'+(o.note?'<b>แพทย์ฝากไว้</b><p>'+esc(o.note)+'</p>':'')+(o.phone?'<p>ติดต่อ: '+esc(o.phone)+'</p>':'')+'</div>':'')+
+  '<div class="foot">'+btn('tohow','วิธีเป่า','ghost')+btn('go:account','บัญชีและข้อมูลของฉัน','ghost')+btn('athosp','ฉันอยู่ที่โรงพยาบาล','ghost')+'</div>';
+},
+account:function(){
+  var p=pt();
+  return '<h2>บัญชีและข้อมูลของฉัน</h2>'+
+  '<div class="card plain"><b>การเชื่อมกับโรงพยาบาล</b><p>'+(p?'เชื่อมกับรหัส '+esc(P.linked):'ยังไม่ได้เชื่อม')+'</p>'+(p?btn('unlink','ยกเลิกการเชื่อม','ghost'):btn('golink','เชื่อมด้วยรหัส','ghost'))+'</div>'+
+  '<div class="card plain"><label class="check" for="a-consent"><input type="checkbox" id="a-consent" data-chk="consent"'+(P.profile.consent?' checked':'')+'><span>ยินยอมให้ส่งข้อมูลให้ทีมรักษา</span></label><p class="small">ถ้าเอาออก ผลต่อจากนี้จะอยู่ในมือถือเท่านั้น ผลที่ส่งไปแล้วโรงพยาบาลยังมีอยู่</p></div>'+
+  btn('editme','ข้อมูลของฉันและค่าปกติ','ghost')+
+  (P.confirmDel?'<div class="card r"><b>ลบข้อมูลที่บ้านและบัญชีนี้ใช่ไหม</b><p class="small">ในต้นแบบจะลบทันที แอปจริงอาจต้องเก็บบางส่วนตามกฎของโรงพยาบาล</p>'+btn('dodelete','ลบเลย','red')+lk('canceldel','ไม่ลบ')+'</div>':btn('askdelete','ลบบัญชีและข้อมูล','danger'))+
+  '<div class="foot">'+btn('go:plan','กลับ','ghost')+'</div>';
+},
+hosp:function(){
+  sentOf(P.linked).forEach(function(x){x.fresh=false;});
+  var h=sentOf(P.linked).filter(function(x){return x.src==='h';});
+  return page('<h2 class="title">ผลจากโรงพยาบาล</h2>',recList(h.slice().reverse())+'<p class="small">แพทย์เป็นผู้แปลผล</p>',btn('hospback','กลับ','ghost'));
+},
+finish:function(){
+  var c={g:0,y:0,r:0},o=plan(),cards='',k;cur().forEach(function(x){var z=zr(x);if(z)c[z]++;});
+  for(k=0;k<Math.ceil(o.days/7);k++)cards+=stampCard(k);
+  return page(banners(),mascot('happy','sm')+'<h2 class="title">ครบ '+o.days+' วันแล้ว</h2><p>สะสมได้ '+stampTotal()+' จาก '+o.days*o.rounds.length+' แต้ม<br>นำเครื่องวัดไปพบแพทย์ตามนัด</p><div class="chips" style="justify-content:center"><span class="tag g">เขียว '+c.g+' ครั้ง</span><span class="tag y">เหลือง '+c.y+' ครั้ง</span><span class="tag r">แดง '+c.r+' ครั้ง</span></div>'+cards,btn('go:results','ดูผลของฉัน')+btn('measure','มีอาการ หรือหอบ','danger',false,'extra'),'center');
+}
+};
+function mmss(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+
+/* Action Plan 3 สี : เลือกอาการ แล้วดูสิ่งที่ต้องทำ */
+V.ap=function(){
+  return '<div class="tri"><div class="trihead"><b>Action Plan</b><span>ตอนนี้มีอาการหอบหรือไม่ ?</span></div>'+triCards('data-a="apick"',refVal(),plan())+'</div>';
+};
+function apPage(z){
+  var o=plan(),T={g:['ไม่หอบ','สบายดี หายใจสะดวก ไม่แน่นหน้าอกหรือไอ',o.tg],y:['หอบ','มีอาการกำเริบ ควบคุมได้บ้าง',o.ty],r:['หอบมาก','อาการรุนแรง ต้องรีบขอความช่วยเหลือ',o.tr]}[z];
+  var centre=z==='g'?btn('measure','เป่า Peak Flow ตอนนี้','ghost',false,'round'):
+    (z==='y'?'<button type="button" class="apcircle y" data-a="'+(P.waitEnd>0?'towait':'startwait')+'"><b>กด</b><span>เมื่อเริ่มพ่นยา · จับเวลา '+o.wait+' นาที</span></button>':
+    '<button type="button" class="apcircle r" data-a="going"><b>ไป รพ.</b><span>กดเมื่อกำลังไปโรงพยาบาล</span></button>');
+  return '<div class="aphead '+z+'"><button type="button" class="apx" data-a="go:ap" aria-label="ปิด">×</button><div class="aptitle">'+T[0]+'</div><div>'+T[1]+'</div></div>'+
+    '<div><p class="small">ปฏิบัติดังนี้</p>'+lines(T[2],o,true)+((z!=='g'&&o.phone)?'<p><b>ติดต่อ: '+esc(o.phone)+'</b></p>':'')+(z==='r'?sentLine():'')+'</div>'+
+    '<div class="apfoot"><button type="button" class="apside" data-a="call"><i class="'+z+'">☎</i>โทรฉุกเฉิน</button>'+(z==='g'?'<span></span>':centre)+'<button type="button" class="apside" data-a="inh"><i class="'+z+'">?</i>วิธีพ่นยา</button></div>'+(z==='g'?'<div class="foot">'+centre+'</div>':'');
+}
+V.apg=function(){return apPage('g');};V.apy=function(){return apPage('y');};V.apr=function(){return apPage('r');};
+/* วิธีพ่นยา : ขั้นตอนทั่วไป ต้องให้แพทย์หรือเภสัชกรตรวจ */
+V.inh=function(){
+  function card(k,t,steps){return '<div class="inhcard"><div class="mt '+k+'">'+ICON[k==='o'?'o':'c']+'</div><div><b>'+t+'</b><ol class="steps">'+steps.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol></div></div>';}
+  return '<h2>วิธีพ่นยา</h2>'+
+    card('c','ยาพ่น (pMDI)',['เขย่ากระบอกยา ถอดฝาครอบ','หายใจออกให้สุด อมปากให้สนิท','กดยาพร้อมหายใจเข้าช้าๆ ลึกๆ','กลั้นหายใจสักครู่ แล้วหายใจออกช้าๆ'])+
+    card('r','ยาพ่นร่วมกับกระบอกกักยา (spacer)',['ต่อกระบอกยาเข้ากับกระบอกกักยา','อมปากให้สนิท กดยา 1 ครั้ง','หายใจเข้า-ออกช้าๆ จนยาหมดจากกระบอก'])+
+    card('o','ยาผงสูด (เช่น Turbuhaler)',['ตั้งอุปกรณ์ตามที่เภสัชกรสอน','หายใจออกให้สุด (ไม่เป่าใส่อุปกรณ์)','อมปากให้สนิท สูดเข้าแรงและลึก','กลั้นหายใจสักครู่ แล้วหายใจออกช้าๆ'])+
+    '<div class="card y">ขั้นตอนทั่วไปสำหรับตัวอย่าง ให้แพทย์หรือเภสัชกรตรวจและสอนก่อนใช้จริง</div>'+
+    '<div class="foot">'+btn('inhback','ปิด','ghost')+'</div>';
+};
+V.meds=function(){
+  var o=plan(),m=medSorted(),G=[['c','ยาควบคุม ใช้ประจำ'],['r','ยาบรรเทา ใช้เมื่อมีอาการ'],['o','ยาอื่น']];
+  return '<h2>ยาที่กำลังใช้งาน</h2>'+(m.length?G.map(function(g){var l=m.filter(function(x){return x.k===g[0];});
+    return l.length?'<h3 style="margin-top:4px">'+g[1]+'</h3>'+l.map(function(x){return '<div class="mbig"><div class="mt '+x.k+'">'+ICON[x.k]+'</div><div><span class="k">'+KIND[x.k]+'</span><br><b>'+medName(x.n)+'</b>'+(x.u?'<br>'+esc(x.u):'')+(x.q?'<br><span class="small">จำนวน '+esc(x.q)+'</span>':'')+'</div></div>';}).join(''):'';}).join('')+
+    (o.ver?'<p class="small">สั่งโดย '+esc(o.by)+' · '+esc(o.at)+'</p>':'')+'<div class="card">ถ้ามีคำถามเรื่องยา ถามแพทย์หรือเภสัชกรก่อนหยุดหรือเปลี่ยนยา</div>'
+    :'<div class="card plain">'+(o.ver?'แพทย์ยังไม่ได้ระบุยาในแผนนี้':'ยังไม่มีรายการยาจากแพทย์ ใช้ยาตามที่แพทย์สั่งจริง')+'</div>')+
+    '<div class="foot">'+btn('today','กลับหน้าวันนี้','ghost')+'</div>';
+};
+var TABS=[['today','วันนี้'],['ap','Action Plan'],['results','ผลของฉัน'],['plan','แผนของฉัน']];
+var lastScreen='';
+function renderPhone(){
+  sync();
+  var s=$('screen'),keep=s.scrollTop,name=P.screen;
+  if(name==='today'&&P.day>plan().days)name='finish';
+  s.classList.toggle('cream',name==='ap');s.innerHTML=V[name]();
+  s.scrollTop=name===lastScreen?keep:0;lastScreen=name;
+  var tb=$('tabbar'),on=(name==='finish'||name==='meds')?'today':(name==='account'?'plan':(['apg','apy','apr','inh'].indexOf(name)>=0?'ap':name));
+  tb.hidden=!(P.onboard&&['today','ap','results','plan','account','finish','meds'].indexOf(name)>=0);
+  tb.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';
+  tb.innerHTML=TABS.map(function(t){return '<button type="button" data-a="go:'+t[0]+'"'+(on===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>';}).join('');
+}
+setInterval(function(){
+  if(P.screen!=='wait'||!$('timer'))return;
+  var left=Math.max(0,Math.ceil((P.waitEnd-Date.now())/1000));
+  if(left===0&&$('timer').textContent!=='0:00')renderPhone();else $('timer').textContent=mmss(left);
+},1000);
+
+var greetTimer=null;
+function closeGreet(){clearTimeout(greetTimer);var e=$('splash');e.hidden=true;e.innerHTML='';}
+function showGreet(){
+  closeGreet();
+  var t=timeOf(Math.min(P.ri,plan().rounds.length-1)),eve=Number(String(t).split(':')[0])>=15,e=$('splash'),done=inRound(P.day,P.ri).length;
+  if(done&&eve&&P.ri===plan().rounds.length-1){e.className='splash sleep';e.textContent=t;e.setAttribute('aria-label','โหมดนอน แตะเพื่อเข้าแอป');e.hidden=false;return;}
+  if(done||P.day>plan().days)return;
+  e.className='splash '+(eve?'evening':'morning');
+  e.innerHTML='<img src="g/greet-'+(eve?'evening':'morning')+'.jpg" alt="'+(eve?'สวัสดียามเย็น':'สวัสดีตอนเช้า')+' ได้เวลาเป่าแล้ว (ภาพตัวอย่าง)">';
+  e.hidden=false;greetTimer=setTimeout(closeGreet,2200);
+}
+
+/* บันทึกผลที่บ้าน และแจ้งเตือนไปฝั่งโรงพยาบาล */
+function savePhone(){
+  var d=P.draft,o=plan(),vals=used(d.blows);
+  var x={id:DB.seq++,dev:true,code:P.linked||'',src:'p',sent:canSend(),sig:P.sig,t:new Date(),day:P.day,ri:P.ri,label:d.kind==='extra'?'ตอนมีอาการ':roundName(P.ri),best:Math.max.apply(null,vals),blows:d.blows.slice(),sym:d.sym.slice(),med:d.med,manual:d.manual,low:!d.manual&&gapOf(vals)>GAP,extra:d.kind==='extra',recheck:d.kind==='recheck',ref:refVal(),g:o.g,r:o.r};
+  DB.records.push(x);if(!x.extra&&inRound(x.day,x.ri).length===1){x.stamp=true;P.just=x.day+'-'+x.ri;}
+  P.last=x;P.draft=null;P.waitEnd=0;P.missed=false;P.screen='result';
+  if(x.sent){
+    if(zr(x)==='r')addAlert(x.code,'red','เป่าได้ '+x.best+' L/min ('+Math.floor(x.best*100/x.ref)+'% ของค่าอ้างอิง)');
+    else if(worst(dayRecs(P.day))==='y'&&lowDays()>=o.yd)addAlert(x.code,'streak','ต่ำกว่าเขียว '+lowDays()+' วัน ค่าล่าสุด '+x.best);
+  }
+}
+function goHome(){P.screen='today';P.draft=null;}
+function phone(a,v){
+  var d=P.draft,o=plan();
+  if(a==='greetclose'){closeGreet();return;}
+  if(a!=='med'&&a!=='sym'&&a!=='sex'&&a!=='cond')P.err='';
+  if(a!=='askdelete')P.confirmDel=false;
+  if(a.indexOf('go:')===0)P.screen=a.slice(3);
+  else if(a==='athome'){P.place='home';P.ret='';if(P.onboard){goHome();renderAll();showGreet();return;}P.screen=P.linked?'profile':'link';}
+  else if(a==='athosp'){P.place='hospital';P.screen='atHospital';}
+  else if(a==='seehosp'){P.ret='hosp';P.screen=P.linked?'hosp':'link';}
+  else if(a==='hospback'){P.ret='';P.screen='atHospital';}
+  else if(a==='golink'){P.ret='';P.screen='link';}
+  else if(a==='dolink'){
+    var num=$('l-code').value.replace(/\D/g,''),q=DB.patients.filter(function(y){return y.code===num;})[0];
+    if(!q)P.err='ไม่พบรหัสนี้ ตรวจตัวเลขอีกครั้ง หรือถามพยาบาล';
+    else{P.linked=q.code;P.screen=P.ret==='hosp'?'hosp':(P.onboard?'account':'profile');
+      if(P.onboard){if(P.profile.consent)mine().forEach(function(y){if(!y.code){y.code=q.code;y.sent=true;}});resume();}}
+  }
+  else if(a==='skiplink'){if(P.ret==='hosp'){P.ret='';P.screen='atHospital';}else P.screen=P.onboard?'account':'profile';}
+  else if(a==='unlink'){P.linked=null;var m=P.profile;if(!m.sex){P.screen='profile';P.onboard=false;P.err='ยกเลิกการเชื่อมแล้ว ใส่ข้อมูลของคุณเพื่อคำนวณค่าปกติ';}}
+  else if(a==='sex')P.profile.sex=v;
+  else if(a==='cond')toggleCond(P.profile.cond,v);
+  else if(a==='editme')P.screen='profile';
+  else if(a==='calc'){
+    var p=P.profile,by=Number(p.birth),ht=Number(p.height);
+    if(!P.linked&&!p.sex)P.err='เลือกเพศ';
+    else if(!P.linked&&!(by>=thisYear()-120&&by<=thisYear()))P.err='ใส่ปีเกิดเป็น พ.ศ. เช่น 2535';
+    else if(!P.linked&&!(ht>=100&&ht<=220))P.err='ส่วนสูงต้องอยู่ระหว่าง 100 ถึง 220 ซม.';
+    else if(!P.linked&&!blank(p.weight)&&!(Number(p.weight)>=2&&Number(p.weight)<=300))P.err='น้ำหนักต้องอยู่ระหว่าง 2 ถึง 300 กก. หรือเว้นว่างไว้';
+    else if(!P.linked&&!finalConds(p))P.err='เลือกโรคประจำตัว หรือกด "ไม่มีโรคประจำตัว"';
+    else if(!p.consent&&!P.onboard)P.err='กดยินยอมก่อนเริ่มใช้งาน';
+    else{P.screen='normal';if(canSend())mine().forEach(function(y){if(!y.code){y.code=P.linked;y.sent=true;}});}
+  }
+  else if(a==='tohow')P.screen='how';
+  else if(a==='toorder')P.screen='order';
+  else if(a==='toplan')P.screen='plan';
+  else if(a==='start'){
+    if(plan().rounds.some(function(r,i){return !timeOf(i);}))P.err='ใส่เวลาให้ครบทุกรอบ';
+    else{resume();P.onboard=true;if(pt())pt().app=true;goHome();}
+  }
+  else if(a==='today')goHome();
+  else if(a==='meds')P.screen='meds';
+  else if(a==='apick'){P.screen={g:'apg',y:'apy',r:'apr'}[v];if(v==='r'&&canSend())addAlert(P.linked,'symptom','ผู้ป่วยเลือก "หอบมาก" ในหน้า Action Plan');}
+  else if(a==='call')P.screen='emergency';
+  else if(a==='inh'){P.apFrom=P.screen;P.screen='inh';}
+  else if(a==='inhback')P.screen=P.apFrom||'ap';
+  else if(a==='measure'){P.draft={kind:v,blows:[],med:null,sym:[],manual:false};P.screen='danger';}
+  else if(a==='severe'){P.waitEnd=0;P.draft=null;P.screen='emergency';if(canSend())addAlert(P.linked,'symptom','ผู้ป่วยกดว่ามีอาการรุนแรง');}
+  else if(a==='going'){P.screen='going';DB.alerts.forEach(function(y){if(y.code===P.linked&&y.status!=='done'&&(y.type==='red'||y.type==='symptom'))y.going=true;});}
+  else if(a==='toblow')P.screen=SIM.nolink?'connect':'blow';
+  else if(a==='retry'){SIM.nolink=false;P.screen='blow';}
+  else if(a==='blow'){d.blows.push({v:simBlow(simTarget(refVal(),o.g,o.r),d.blows.length)});}
+  else if(a==='manual')P.screen='manual';
+  else if(a==='manualok'){var n=Math.round(Number($('m-val').value));if(!(n>=60&&n<=1000))P.err='ใส่ตัวเลขระหว่าง 60 ถึง 1000';else{d.blows=[{v:n}];d.manual=true;P.screen='ask';}}
+  else if(a==='toask')P.screen='ask';
+  else if(a==='med')d.med=v;
+  else if(a==='sym'){var j=d.sym.indexOf(v);if(j>=0)d.sym.splice(j,1);else d.sym.push(v);}
+  else if(a==='save'&&d)savePhone();
+  else if(a==='seeresult'){var rs=inRound(P.day,P.ri);P.last=rs[rs.length-1];P.screen='result';}
+  else if(a==='startwait'){P.waitEnd=Date.now()+o.wait*60000;P.screen='wait';}
+  else if(a==='towait')P.screen='wait';
+  else if(a==='skipwait')P.waitEnd=Date.now();
+  else if(a==='callback'){addAlert(P.linked,'callback','ผู้ป่วยขอให้คลินิกติดต่อกลับ ค่าล่าสุด '+(latest()||P.last).best);}
+  else if(a==='seenmsg'){if(pt()&&pt().msg)pt().msg.seen=true;}
+  else if(a==='seenalert'){var al=openAlert();if(al)al.seen=true;}
+  else if(a==='askdelete')P.confirmDel=true;
+  else if(a==='dodelete'){var gone=mine();DB.records=DB.records.filter(function(y){return gone.indexOf(y)<0;});if(pt()){pt().app=false;pt().pos=null;}P=freshP();}
+  renderAll();
+}
+
+/* ===== Staff apps : Nurse + Doctor (English UI, one codebase, two roles) ===== */
+var ZSE={g:'Green',y:'Yellow',r:'Red'};
+var ZNE={g:'Green zone',y:'Yellow zone',r:'Red zone'};
+var ANE={red:'Red-zone reading',streak:'Sustained readings below green',symptom:'Severe symptoms',callback:'Call-back request'};
+var ASE={new:'New',ack:'Acknowledged',done:'Contacted'};
+var SYMEN={'กระสับกระส่าย':'Restlessness','ตื่นกลางคืน':'Nocturnal waking','หายใจลำบาก':'Dyspnoea','ไอ':'Cough','แน่นหน้าอก':'Chest tightness','หายใจมีเสียงหวีด':'Wheeze'};
+var CONDS_EN=['No known chronic conditions','Asthma','Allergic rhinitis','COPD','Hypertension','Diabetes mellitus','Heart disease','Reflux (GERD)'];
+var CONDEN={};CONDS.forEach(function(c,i){CONDEN[c]=CONDS_EN[i];});CONDEN['ภูมิแพ้ผิวหนัง']='Atopic dermatitis';
+var KINDE={c:'Controller',r:'Reliever',o:'Other'};
+var HOWTO_EN=['Stand or sit upright','Inhale to full lung capacity','Seal the lips around the mouthpiece; keep the tongue clear of the opening','Exhale as hard and as fast as possible in one blast'];
+function ztagE(z){return z?'<span class="tag '+z+'">'+ZSE[z]+'</span>':'';}
+function sexE(x){return x==='M'?'Male':'Female';}
+function fmtE(d){return d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+function dateE(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function nameE(n){return {'เช้า':'Morning','เที่ยง':'Noon','เย็น':'Evening'}[n]||n;}
+function nameT(n){var k=String(n).trim();return {morning:'เช้า',noon:'เที่ยง',evening:'เย็น'}[k.toLowerCase()]||k;}
+function roundE(label){if(label==='ตอนมีอาการ')return 'Symptomatic';return nameE(String(label).replace(/^รอบ/,''));}
+function condE(p){var l=finalConds(p);return l?l.map(function(c){return CONDEN[c]||c;}).join(', '):'Not recorded';}
+function bodyE(p){var a=ageOf(p);return 'Age '+(a===null?'–':a+' y (b. '+p.birth+' BE)')+' · Height '+(p.height?p.height+' cm':'–')+' · Weight '+(p.weight?p.weight+' kg':'–');}
+function missingE(p){var m=[];if(!p.birth)m.push('age');if(!p.height)m.push('height');if(!p.weight)m.push('weight');return m;}
+function noteE(x){
+  var cutN=(x.blows||[]).filter(function(b){return b.x;}).length;
+  return [x.post?'Post-bronchodilator':'',x.recheck?'Repeat':'',x.extra?'Symptomatic':'',(x.sym||[]).map(function(q){return SYMEN[q]||q;}).join(', '),x.med==='yes'?'Reliever taken before test':'',x.manual?'Manual entry':'',x.low?'Poor reproducibility':'',cutN?cutN+' attempt'+(cutN>1?'s':'')+' excluded':'',x.memo?'RN: '+x.memo:''].filter(Boolean).join(' · ')||'–';
+}
+function alertTextE(a){
+  var t=a.text,m;
+  if((m=t.match(/(\d+) L\/min \((\d+)% ของค่าอ้างอิง\)/)))return 'PEF '+m[1]+' L/min ('+m[2]+'% of reference)';
+  if((m=t.match(/ต่ำกว่าเขียว (\d+) วัน ค่าล่าสุด (\d+)/)))return 'Below green for '+m[1]+' days; latest PEF '+m[2]+' L/min';
+  if((m=t.match(/ขอให้คลินิกติดต่อกลับ ค่าล่าสุด (\d+)/)))return 'Patient requests a call-back; latest PEF '+m[1]+' L/min';
+  if(t==='ผู้ป่วยกดว่ามีอาการรุนแรง')return 'Patient self-reported severe symptoms';
+  if(t==='พบที่สถานีวัด')return 'Reported at the measurement station';
+  if(t.indexOf('หอบมาก')>=0&&t.indexOf('สถานี')>=0)return 'Very breathless on the Action Plan screen at the station';
+  if(t.indexOf('หอบมาก')>=0)return 'Patient selected "very breathless" on the Action Plan';
+  return t;
+}
+function nurseActionE(z){return z==='g'?'Proceed to the physician queue as usual':z==='y'?'Notify the physician before consultation; further assessment may be needed':z==='r'?'Notify the physician immediately':'Physician to interpret';}
+
+function freshH(user){return {user:user,screen:user==='doctor'?'dhome':'station',code:'',f:{},err:'',draft:null,last:null,pre:null,pf:null,msg:'',qf:'all',pfil:'all',gen:false};}
+var STATE={nurse:freshH('nurse'),doctor:freshH('doctor')};
+var HS=STATE.nurse,ACTIVE='nurse';
+function hbtn(a,l,c,dis,v){return '<button type="button" class="btn '+(c||'')+'" data-h="'+a+'"'+(v!==undefined?' data-v="'+esc(v)+'"':'')+(dis?' disabled':'')+'>'+l+'</button>';}
+function hmini(a,l,v,dis){return '<button type="button" class="mini" data-h="'+a+'"'+(v!==undefined?' data-v="'+esc(v)+'"':'')+(dis?' disabled':'')+'>'+l+'</button>';}
+function hchip(a,v,l,on){return '<button type="button" class="chip" data-h="'+a+'" data-v="'+esc(v)+'" aria-pressed="'+(!!on)+'">'+l+'</button>';}
+function hp(){return patient(HS.code);}
+function hplan(p){return p.plan||SELF;}
+function href(p){return normalOf(p).v||Number(hplan(p).refSet)||null;}
+function who(){
+  var p=hp(),n=normalOf(p),ref=href(p),m=missingE(p);
+  return '<div class="card soft"><b>'+esc(p.name)+'</b> '+lcode(p)+'<br><span class="small">'+sexE(p.sex)+' · '+bodyE(p)+' · '+(ref?(n.v?'Predicted PEF ':'Clinician-set reference ')+ref+' L/min':'No reference value')+(n.out?' (height outside reference table)':'')+'</span><br><span class="small">Chronic conditions: '+esc(condE(p))+'</span>'+(m.length?'<br><span class="tag y">Not in record: '+m.join(', ')+'</span>':'')+(finalConds(p)?'':' <span class="tag y">Chronic conditions not recorded</span>')+'</div>';
+}
+function hfield(k,label,ph,num){return '<label class="field" for="h-'+k+'">'+label+'<input id="h-'+k+'" data-f="'+k+'" autocomplete="off" placeholder="'+ph+'" value="'+esc(HS.f[k])+'"'+(num?' inputmode="numeric"':'')+'></label>';}
+function todayStation(){var d=new Date().toDateString();return DB.records.filter(function(x){return x.src==='h'&&x.t.toDateString()===d;}).sort(function(a,b){return b.t-a.t||b.id-a.id;});}
+function isWaiting(p){return p.appt&&!todayStation().some(function(x){return x.code===p.code;});}
+function filters(a,cur,list){return '<div class="chips">'+list.map(function(f){return hchip(a,f[0],f[1]+' '+f[2],cur===f[0]);}).join('')+'</div>';}
+function lcode(p){return '<span class="lc">ID <b>'+p.code+'</b></span>';}
+function patRow(p,info,label,act,hot){return '<div class="alert'+(hot?' new':'')+'"><div><b>'+esc(p.name)+'</b> '+lcode(p)+'<br>'+info+'</div>'+hmini(act,label,p.code)+'</div>';}
+/* order: new first, then urgency, then latest */
+function openAlerts(){var u={red:0,symptom:1,callback:2,streak:3};return DB.alerts.filter(function(a){return a.status!=='done';}).sort(function(a,b){return (a.status!=='new')-(b.status!=='new')||u[a.type]-u[b.type]||b.t-a.t||b.id-a.id;});}
+function dbTableE(list){
+  if(!list.length)return '<p class="small">No measurements yet.</p>';
+  return '<div class="tbl"><table><tr><th>When</th><th>Source</th><th>PEF (L/min)</th><th>% predicted</th><th>Notes</th></tr>'+list.map(function(x){return '<tr><td>'+esc(x.src==='h'?fmtE(x.t):'Day '+x.day+' · '+roundE(x.label))+'</td><td><span class="tag '+x.src+'">'+(x.src==='h'?'Hospital':'Home')+'</span></td><td class="'+(zr(x)||'')+'">'+x.best+'</td><td>'+(x.ref?Math.floor(x.best*100/x.ref)+'%':'–')+'</td><td>'+esc(noteE(x))+'</td></tr>';}).join('')+'</table></div>';
+}
+function dbTable(list){
+  if(!list.length)return '<p class="small">ยังไม่มีผลการวัด</p>';
+  return '<div class="tbl"><table><tr><th>รหัส</th><th>เมื่อ</th><th>วัดจาก</th><th>ค่า</th><th>% อ้างอิง</th><th>หมายเหตุ</th></tr>'+list.map(function(x){return '<tr><td>'+esc(x.code)+'</td><td>'+esc(x.src==='h'?fmt(x.t):'วันที่ '+x.day+' · '+x.label)+'</td><td><span class="tag '+x.src+'">'+(x.src==='h'?'โรงพยาบาล':'บ้าน')+'</span></td><td class="'+(zr(x)||'')+'">'+x.best+'</td><td>'+(x.ref?Math.floor(x.best*100/x.ref)+'%':'–')+'</td><td>'+esc(noteOf(x))+'</td></tr>';}).join('')+'</table></div>';
+}
+function planSummary(p){
+  var o=p.plan;if(o&&o.atD&&!(o.atD instanceof Date))o.atD=new Date(o.atD);
+  if(!o)return '<div class="card plain">No home monitoring plan yet. The patient sees the app default plan.</div>';
+  var m=o.meds||[];
+  return '<div class="card plain"><b>Home Monitoring Plan</b> <span class="small">sent '+esc(fmtE(o.atD||new Date()))+' by '+esc(o.by)+'</span><br>'+o.days+' days · '+o.rounds.map(function(r){return esc(nameE(r.n))+' '+esc(r.t);}).join(', ')+' · '+o.blows+' blows per session<br>Green ≥'+o.g+'% · Red <'+o.r+'% · alert after '+o.yd+' days below green · repeat after '+o.wait+' min<br><b>Medicines</b>: '+(m.length?m.map(function(x){return esc(KINDE[x.k])+' '+esc(medLine(x));}).join(' ; '):'none listed')+'</div>';
+}
+/* Thai-language symptom triage shown to the patient at the station (user request) */
+/* ตัวการ์ตูนวาดเองแทนตัวต้นฉบับ (ยังไม่มีไฟล์ภาพต้นฉบับ) */
+var TRICHAR={
+g:'<svg viewBox="0 0 90 100" aria-hidden="true"><g stroke="#2B2B2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 96c0-13 6-24 23-24s23 11 23 24" fill="#8FD3A0"/><circle cx="45" cy="40" r="28" fill="#8FD3A0"/><circle cx="33" cy="36" r="2.4" fill="#2B2B2B" stroke="none"/><circle cx="57" cy="36" r="2.4" fill="#2B2B2B" stroke="none"/><path d="M29 46c2 14 30 14 32 0z" fill="#fff"/></g><circle cx="25" cy="47" r="4.5" fill="#E58C7E"/><circle cx="65" cy="47" r="4.5" fill="#E58C7E"/><g fill="#FFD84D" stroke="#2B2B2B" stroke-width="1.8" stroke-linejoin="round"><path d="M80 6l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M7 56l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>',
+y:'<svg viewBox="0 0 90 100" aria-hidden="true"><g stroke="#2B2B2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 98c0-14 6-25 23-25s23 11 23 25" fill="#F6DFA0"/><circle cx="45" cy="40" r="28" fill="#FBE8B0"/><path d="M32 34q4 3 8 0M52 34q4 3 8 0" fill="none"/><ellipse cx="49" cy="50" rx="4" ry="5.5" fill="#fff"/></g><path d="M74 20q4 6 0 10q-4-4 0-10z" fill="#9FD3F0" stroke="#2B2B2B" stroke-width="1.6"/><path d="M45 92L34 84C30 79 36 73 45 79C54 73 60 79 56 84z" fill="#E5534B" stroke="#2B2B2B" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+r:'<svg viewBox="0 0 90 100" aria-hidden="true"><g stroke="#2B2B2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 98c0-14 6-24 24-24s24 10 24 24" fill="#F2A59C"/><circle cx="46" cy="40" r="28" fill="#F4B3AB"/><circle cx="35" cy="36" r="4.8" fill="#fff"/><circle cx="57" cy="36" r="4.8" fill="#fff"/><circle cx="35" cy="36" r="1.6" fill="#2B2B2B" stroke="none"/><circle cx="57" cy="36" r="1.6" fill="#2B2B2B" stroke="none"/><path d="M37 50q9-6 18 0q-1 9-9 9q-8 0-9-9z" fill="#fff"/><path d="M26 68q-7-6-3-15M66 68q7-6 3-15" fill="none"/></g></svg>'};
+function triCards(attr,ref,o){
+  var g=ref&&cut(ref,o.g),r=ref&&cut(ref,o.r);
+  function c(z,t,l1,l2,cap){return '<button type="button" class="tricard '+z+'" '+attr+' data-v="'+z+'">'+TRICHAR[z]+'<b>'+t+'</b>'+(l1?'<span>'+l1+'</span>':'')+(l2?'<span>'+l2+'</span>':'')+'</button>'+(cap?'<div class="tricap">'+cap+'</div>':'');}
+  return c('g','ไม่หอบ','','',ref?'ค่าเป่า '+g+' ขึ้นไป':'')+c('y','หอบ','ตื่นมาไอตอนกลางคืน','แน่นหน้าอก หายใจหวีด',ref?'ค่าเป่า '+r+' ถึง '+(g-1):'')+c('r','หอบมาก','พูดไม่เป็นประโยค','หมดแรงหายใจ',ref?'ค่าเป่าต่ำกว่า '+r:'');
+}
+function triPage(z){
+  var p=hp(),o=hplan(p),T={y:['หอบ','มีอาการกำเริบ ควบคุมได้บ้าง',o.ty],r:['หอบมาก','อาการรุนแรง ต้องรีบขอความช่วยเหลือ',o.tr]}[z];
+  return '<div class="aphead '+z+'" style="margin:-22px -24px 0;padding:30px 24px 18px"><div class="aptitle">'+T[0]+'</div><div>'+T[1]+'</div></div>'+
+    '<div><p class="small">ปฏิบัติดังนี้</p>'+lines(T[2],o,true)+'</div>'+
+    (z==='r'?'<div class="card r">ระบบแจ้งแพทย์แล้ว (จำลอง) กรุณาแจ้งแพทย์ด้วยตัวเองทันที และพาคนไข้เข้าจุดฉุกเฉินตามขั้นตอนของโรงพยาบาล</div>':'')+
+    '<p class="small">ข้อความในหน้านี้เป็นข้อความชั่วคราวจากแผนเริ่มต้นของแอป รอทีมส่งข้อความจริง</p>'+
+    '<div class="actions"><button type="button" class="btn ghost" data-h="home">กลับหน้าเริ่ม</button></div>';
+}
+var HV={
+station:function(){
+  var al=openAlerts().length,w=DB.patients.filter(isWaiting);
+  return '<div class="mid">'+mascot('smile','sm')+'<h2 class="title center">Start Assessment</h2>'+
+  '<form data-form="search"><label class="field" for="h-code">Patient ID<input id="h-code" data-f="code" autocomplete="off" inputmode="numeric" maxlength="6" placeholder="e.g. 482913" value="'+esc(HS.f.code)+'" style="font-size:30px;text-align:center"></label><button type="submit" class="btn big">Search</button></form>'+hbtn('newpatient','Register new patient (ID issued by the system)','ghost')+errBox(HS.err)+
+  '<p class="small center">'+(w.length?w.length+' patient'+(w.length>1?'s':'')+' awaiting PEF testing today · tap Select':'No patients awaiting testing')+' · enter an unused 6-digit ID, e.g. 111222, to try registration</p></div>'+w.map(function(p){return patRow(p,'','Select','pick');}).join('')+(al?'<div class="card r center">'+al+' open alert'+(al>1?'s':'')+' awaiting physician review</div>':'');
+},
+queue:function(){
+  var got={},done=todayStation().filter(function(x){if(got[x.code])return false;got[x.code]=true;return true;}),wait=DB.patients.filter(isWaiting),c={g:0,y:0,r:0,n:0},f=HS.qf;
+  done.forEach(function(x){c[zr(x)||'n']++;});
+  var wl=(f==='all'||f==='wait')?wait:[],dl=f==='all'?done:done.filter(function(x){return (zr(x)||'n')===f;});
+  var h='<h2 class="title">Worklist for Today</h2>'+filters('qf',f,[['all','All',wait.length+done.length],['wait','Awaiting test',wait.length],['g','Green',c.g],['y','Yellow',c.y],['r','Red',c.r],['n','No reference',c.n]]);
+  if(wl.length)h+='<h3>Not yet tested ('+wl.length+')</h3>'+wl.map(function(p){var l=lastRec(p.code),sev=openAlerts().some(function(a){return a.code===p.code&&a.type==='symptom';});
+    return patRow(p,'<span class="tag p">Awaiting test</span> '+(sev?'<span class="tag r">Severe symptoms reported · physician notified</span> ':'')+'<span class="small">'+(l?'Previous PEF '+l.best+' L/min':'First measurement')+'</span>','Select','pick',sev);}).join('');
+  if(dl.length)h+='<h3>Tested ('+dl.length+')</h3>'+dl.map(function(x){return patRow(patient(x.code),'<span class="small">'+esc(fmtE(x.t))+' · PEF '+x.best+' L/min'+(x.post?' · post-bronchodilator':'')+' · '+(x.seen?'Reviewed by physician':'Awaiting physician')+'</span> '+ztagE(zr(x)),'Open chart','open');}).join('');
+  if(!wl.length&&!dl.length)h+='<div class="mid center">'+mascot('smile','sm')+'<p>No patients in this group.</p></div>';
+  return h;
+},
+register:function(){
+  var edit=HS.screen==='edit';
+  return '<h2 class="title">'+(edit?'Edit Name, Sex & Conditions':'Register New Patient')+'</h2>'+(edit?'':(HS.gen?'<div class="card">New patient ID <span class="lc"><b>'+esc(HS.f.code)+'</b></span><br>Give this ID to the patient; it also signs them in to the mobile app.</div>':'<div class="card y">No patient found with ID '+esc(HS.f.code)+'. Check the number before registering.</div>'))+'<div class="fields">'+hfield('name','Full name','e.g. Daniel K.')+(edit?'':hfield('birth','Birth year (BE), if known','e.g. 2535',true)+hfield('height','Height (cm), if known','e.g. 165',true)+hfield('weight','Weight (kg), if known','e.g. 60',true))+'</div><div><b>Sex</b><div class="chips">'+hchip('sex','F','Female',HS.f.sex==='F')+hchip('sex','M','Male',HS.f.sex==='M')+'</div></div>'+
+  '<div><b>Chronic conditions</b>'+(edit?'':' <span class="small">(not yet asked? leave blank)</span>')+'<div class="chips">'+CONDS.map(function(c){return hchip('cond',c,CONDEN[c],(HS.f.cond||[]).indexOf(c)>=0);}).join('')+'</div></div><div class="fields wide">'+hfield('condOther','Other conditions (free text)','e.g. food allergy')+'</div>'+
+  (edit?'<p class="small">Height, weight and age are edited on "Record Weight, Height & Age" so that a history is kept.</p>':'<p class="small">A patient may be registered without height, weight or age; record them later.</p><label class="check" for="h-consent"><input type="checkbox" id="h-consent" data-f="consent"'+(HS.f.consent?' checked':'')+'><span>The patient or guardian consents to data recording</span></label>')+errBox(HS.err)+
+  '<div class="actions">'+(edit?hbtn('saveedit','Save')+hbtn('go:record','Cancel','ghost'):hbtn('register','Register')+hbtn('home','Cancel','ghost'))+'</div>';
+},
+edit:function(){return HV.register();},
+confirm:function(){
+  var h=sentOf(HS.code).slice(-4).reverse();
+  return '<h2 class="title">Confirm Patient Identity</h2><div class="mid"><p>Ask the patient to state their name and year of birth, then compare with the screen.</p>'+who()+'<h3>Latest results</h3>'+dbTableE(h)+'</div><div class="actions">'+hbtn('go:triage','Identity confirmed · continue')+(missingE(hp()).length?hbtn('go:body','Record weight, height & age','ghost'):'')+hbtn('go:record','View chart','ghost')+hbtn('home','Not this patient · back','ghost')+'</div>';
+},
+triage:function(){
+  var p=hp();
+  return '<div class="center"><b>'+esc(p.name)+'</b> '+lcode(p)+'</div><div class="tri"><div class="trihead"><b>ประเมินก่อนเริ่มเป่า</b><span>ตอนนี้มีอาการหอบหรือไม่ ?</span></div>'+triCards('data-h="tri"',href(p),hplan(p))+'</div><div class="actions"><button type="button" class="btn ghost" data-h="home">ยกเลิก</button></div>';
+},
+triy:function(){return triPage('y');},
+trir:function(){return triPage('r');},
+teach:function(){
+  return '<h2 class="title">Pre-Test Preparation'+(HS.pre?' (post-bronchodilator)':'')+'</h2><div class="mid">'+mascot('smile','sm')+who()+'<div class="card" style="font-size:19px"><ol class="steps">'+HOWTO_EN.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ol></div><label class="check" for="h-mouth"><input type="checkbox" id="h-mouth" data-f="mouth"'+(HS.f.mouth?' checked':'')+'><span>New single-patient mouthpiece fitted</span></label><label class="check" for="h-taught"><input type="checkbox" id="h-taught" data-f="taught"'+(HS.f.taught?' checked':'')+'><span>Technique explained and demonstrated</span></label>'+errBox(HS.err)+'</div><div class="actions">'+hbtn('startblow','Start measurement','big')+hbtn('home','Cancel','ghost big')+'</div>';
+},
+body:function(){
+  var p=hp(),f=HS.f,hist=p.body.slice().sort(function(a,b){return b.t-a.t||b.id-a.id;});
+  function num(k){return k===null?'–':k;}
+  return '<h2 class="title">Record Weight, Height & Age</h2>'+who()+
+  '<p class="small">Use when these were measured but are not yet in the hospital record. Height, age and sex give the predicted PEF; weight is kept in the record only. Enter only what was measured; blank fields keep their current value.</p>'+
+  '<div class="fields">'+hfield('bw','Weight (kg)',p.weight?'currently '+p.weight:'e.g. 60',true)+hfield('bh','Height (cm)',p.height?'currently '+p.height:'e.g. 165',true)+hfield('ba','Age (years)',ageOf(p)!==null?'currently '+ageOf(p):'e.g. 35',true)+'<label class="field" for="h-bd">Date measured<input id="h-bd" type="date" data-f="bd" max="'+isoToday()+'" value="'+esc(f.bd)+'"></label></div>'+
+  (HS.msg?'<div class="card g">'+HS.msg+'</div>':'')+errBox(HS.err)+
+  '<div class="actions">'+hbtn('savebody','Save to record')+hbtn('go:record','Back to patient chart','ghost')+'</div>'+
+  '<h3>Recorded body measurements</h3>'+(hist.length?'<div class="tbl"><table><tr><th>Date measured</th><th>Weight (kg)</th><th>Height (cm)</th><th>Age (y)</th><th>Recorded by</th></tr>'+hist.map(function(e){return '<tr><td>'+esc(dateE(e.t))+'</td><td>'+num(e.weight)+'</td><td>'+num(e.height)+'</td><td>'+num(e.age)+'</td><td>'+esc(e.by)+'</td></tr>';}).join('')+'</table></div>':'<p class="small">Nothing recorded yet.</p>');
+},
+nolink:function(){return '<h2 class="title">iPad Cannot Reach the Meter</h2><div class="mid"><ol class="steps" style="font-size:21px"><li>Switch on the PRAAN meter</li><li>Enable Bluetooth on the iPad</li><li>Place the meter close to the iPad</li><li>Charge the meter battery</li></ol></div><div class="actions">'+hbtn('retry','Retry connection')+hbtn('go:manual','Enter value from meter display','ghost')+'</div>';},
+blow:function(){
+  var b=HS.draft.blows,u=used(b),n=u.length,far=n>=3&&gapOf(u)>GAP,done=(n>=3&&(!far||n>=5))||(b.length>=8&&n>=1),stuck=b.length>=8&&!n,k,g='<div class="blows">';
+  for(k=0;k<Math.max(3,b.length+(done?0:1));k++){var q=b[k];g+=q?'<div class="blow '+(q.x?'cut':'has')+'"><span class="small">Blow '+(k+1)+'</span><b>'+q.v+'</b>'+hmini('cut',q.x?'Reinstate':'Exclude',k)+'</div>':'<div class="blow"><span class="small">Blow '+(k+1)+'</span><b>–</b></div>';}
+  g+='</div>';
+  return '<h2 class="title">'+(done?'Manoeuvres complete':n+' acceptable manoeuvre'+(n===1?'':'s'))+(HS.pre?' (post-bronchodilator)':'')+'</h2><div class="mid">'+who()+'<p class="small">Tap Exclude when a manoeuvre is technically unacceptable (cough, air leak, tongue obstruction).</p>'+g+
+  (far?'<div class="card y">'+(done?'The readings remain divergent; the session will be flagged as poor reproducibility.':'The best two readings differ by more than '+GAP+' L/min. Coach the technique and repeat.')+'</div>':'')+(stuck?'<div class="card r">8 attempts without an acceptable manoeuvre. Pause and notify the physician.</div>':'')+
+  '</div><div class="actions">'+(done?hbtn('go:ask','Continue'):hbtn('blow','Capture reading from meter (simulated blow)','',b.length>=8))+hbtn('home','Cancel','ghost')+'</div>';
+},
+manual:function(){return '<h2 class="title">Enter Peak Flow from Meter Display</h2><div class="mid">'+who()+'<div class="fields">'+hfield('val','PEF (L/min)','60–1000',true)+'</div>'+errBox(HS.err)+'</div><div class="actions">'+hbtn('manualok','Continue')+hbtn('home','Cancel','ghost')+'</div>';},
+ask:function(){
+  var d=HS.draft;
+  return '<h2 class="title">Clinical Details</h2><div class="mid">'+who()+(HS.pre?'':'<div><b>Reliever (SABA) taken before the visit?</b><div class="chips">'+hchip('med','yes','Yes',d.med==='yes')+hchip('med','no','No',d.med==='no')+'</div></div>')+
+  '<div><b>Current symptoms (select all that apply)</b><div class="chips">'+SYM.map(function(s){return hchip('sym',s,SYMEN[s],d.sym.indexOf(s)>=0);}).join('')+'</div></div><div class="fields wide">'+hfield('memo','Nurse note (optional)','e.g. good effort')+'</div></div><div class="actions">'+hbtn('save','Save to patient record','',d.med===null)+hbtn('home','Cancel','ghost')+'</div>';
+},
+saved:function(){
+  var x=HS.last,p=hp(),z=zr(x),h='<div class="card '+(z||'plain')+' center"><b>'+(z?ZNE[z]:'Reading recorded')+'</b><div class="value">'+x.best+'</div><span>L/min'+(x.ref?' · '+Math.floor(x.best*100/x.ref)+'% of reference':'')+'</span></div>';
+  h+='<div class="mid"><div class="center"><h2>'+nurseActionE(z)+'</h2><p class="small">Saved and queued for physician review</p></div>'+who();
+  if(x.post){var ch=(x.best-x.pre)/x.pre*100;h+='<div class="card plain">Pre-bronchodilator '+x.pre+' → post-bronchodilator '+x.best+' · change <b>'+(ch>0?'+':'')+ch.toFixed(1)+'%</b><br><span class="small">Adults: an increase of 20% or more supports bronchodilator reversibility (GINA 2026, when spirometry is unavailable). Interpretation rests with the physician.</span></div>';}
+  h+=(x.ref?'':'<div class="card y">No zone assigned because there is no predicted PEF. Record height and age and the zone will be assigned to today\'s result.</div>')+'<div class="card center"><span class="small">Patient ID · also the mobile-app sign-in code; share only with the data owner</span><div class="linkcode">'+p.code+'</div></div></div>';
+  return h+'<div class="actions">'+hbtn('home','Next patient')+(x.ref?'':hbtn('go:body','Record weight, height & age'))+(x.post?'':hbtn('post','Repeat after bronchodilator (on physician order)','ghost'))+hbtn('go:record','View chart','ghost')+'</div>';
+},
+record:function(){
+  var p=hp(),all=sentOf(HS.code),o=hplan(p),doc=HS.user==='doctor',hos=all.filter(function(x){return x.src==='h';}),home=all.filter(function(x){return x.src==='p';}),al=openAlerts().filter(function(a){return a.code===HS.code;});
+  var h='<h2 class="title">Patient Chart</h2>'+who()+al.map(alertRow).join('')+'<h3>Home monitoring</h3>'+chart(home,href(p),o.g,o.r,1)+'<h3>Hospital measurements</h3>'+chart(hos,href(p),o.g,o.r,1)+'<h3>All results</h3>'+dbTableE(all.slice().reverse())+planSummary(p);
+  if(doc){
+    h+='<div class="fields wide"><label class="field" for="h-msg">Message to patient (appears in the mobile app)<textarea id="h-msg" data-f="msg" rows="2" placeholder="e.g. follow-up visit in two weeks">'+esc(HS.f.msg)+'</textarea></label></div>'+(HS.msg?'<div class="card g">'+HS.msg+'</div>':'')+errBox(HS.err)+
+    '<div class="actions">'+hbtn('editplan',p.plan?'Edit home monitoring plan':'Set up home monitoring plan')+hbtn('sendmsg','Send message','ghost')+hbtn('review','Mark as reviewed','ghost',!hos.some(function(x){return !x.seen;}))+hbtn('go:body','Record weight, height & age','ghost')+hbtn('home','Back','ghost')+'</div>';
+  }else h+='<div class="actions">'+hbtn('go:triage','Measure now')+hbtn('go:body','Record weight, height & age','ghost')+hbtn('toedit','Edit name, sex & conditions','ghost')+hbtn('home','Back','ghost')+'</div>';
+  return h;
+},
+dhome:function(){
+  var al=openAlerts(),wait=DB.records.filter(function(x){return x.src==='h'&&!x.seen;}),rank={r:0,y:1,g:2};
+  wait.sort(function(a,b){var x=rank[zr(a)],y=rank[zr(b)];return (x===undefined?3:x)-(y===undefined?3:y)||b.t-a.t;});
+  if(!al.length&&!wait.length)return '<div class="mid center">'+mascot('happy')+'<h2 class="title">All caught up</h2><p>No open home-monitoring alerts and no results awaiting review.</p></div>';
+  return '<h2 class="title">Home-Monitoring Alerts ('+al.length+')</h2>'+(al.length?al.map(alertRow).join(''):'<p class="small">No alerts.</p>')+
+  '<h3>Station Results Awaiting Review ('+wait.length+')</h3>'+(wait.length?wait.map(function(x){return patRow(patient(x.code),'<span class="small">· '+esc(fmtE(x.t))+' · PEF '+x.best+' L/min</span> '+ztagE(zr(x)),'Open chart','open');}).join(''):'<p class="small">All reviewed.</p>');
+},
+plist:function(){
+  var f=HS.pfil,rank={r:0,y:1,g:2};
+  var rows=DB.patients.map(function(p){var l=lastRec(p.code);return {p:p,l:l,z:l?zr(l):null,n:openAlerts().filter(function(a){return a.code===p.code;}).length,u:DB.records.some(function(x){return x.code===p.code&&x.src==='h'&&!x.seen;})};});
+  var test={all:function(){return true;},al:function(q){return q.n>0;},un:function(q){return q.u;},r:function(q){return q.z==='r';},y:function(q){return q.z==='y';},g:function(q){return q.z==='g';},none:function(q){return !q.l;}};
+  var list=rows.filter(test[f]).sort(function(a,b){var x=rank[a.z],y=rank[b.z];return (b.n>0)-(a.n>0)||(x===undefined?3:x)-(y===undefined?3:y)||(a.p.code<b.p.code?-1:1);});
+  return '<h2 class="title">Patients</h2>'+filters('pfil',f,[['all','All'],['al','With alerts'],['un','Awaiting review'],['r','Red'],['y','Yellow'],['g','Green'],['none','No result']].map(function(k){return [k[0],k[1],rows.filter(test[k[0]]).length];}))+
+  (list.length?list.map(function(q){return patRow(q.p,(q.l?ztagE(q.z)+' <span class="small">Latest PEF '+q.l.best+' ('+(q.l.src==='h'?'hospital':'home')+')</span>':'<span class="tag p">No result</span>')+'<br><span class="small">'+(q.p.plan?'Home plan set':'No home plan')+(q.n?' · '+q.n+' alert'+(q.n>1?'s':''):'')+(q.u?' · awaiting review':'')+'</span>','Open chart','open',q.n>0);}).join(''):'<p class="small">No patients in this group.</p>');
+},
+planedit:function(){
+  var p=hp(),f=HS.pf,n=normalOf(p);
+  function inp(k,label,num,ph){return '<label class="field" for="pf-'+k+'">'+label+'<input id="pf-'+k+'" data-pf="'+k+'" value="'+esc(f[k])+'"'+(num?' inputmode="numeric"':'')+' placeholder="'+(ph||'')+'"></label>';}
+  function area(k,label){return '<label class="field" for="pf-'+k+'">'+label+'<textarea id="pf-'+k+'" data-pf="'+k+'" rows="3">'+esc(f[k])+'</textarea></label>';}
+  return '<h2 class="title">Home Monitoring Plan</h2>'+who()+
+  (n.v?'<div class="card plain">Reference: <b>predicted normal '+n.v+' L/min</b>, calculated from sex, age and height.</div>':'<div class="card y">'+whyE(p)+'</div><div class="fields wide">'+inp('refSet','Clinician-set reference (L/min)',true,'60–1000')+'</div>')+
+  '<div class="fields">'+inp('days','Duration (days)',true)+inp('blows','Blows per session',true)+'</div><h3>Monitoring sessions</h3>'+
+  f.rounds.map(function(r,i){return '<div class="rline"><input id="pr-n'+i+'" data-pr="'+i+'" data-k="n" aria-label="Session '+(i+1)+' name" value="'+esc(nameE(r.n))+'"><input type="time" id="pr-t'+i+'" data-pr="'+i+'" data-k="t" aria-label="Session '+(i+1)+' time" value="'+esc(r.t)+'">'+hmini('delround','Remove',i,f.rounds.length<2)+'</div>';}).join('')+'<div>'+hmini('addround','Add session',undefined,f.rounds.length>=6)+'</div>'+
+  '<h3>Zone thresholds</h3><div class="fields">'+inp('g','Green from (% of reference)',true)+inp('r','Red below (%)',true)+inp('yd','Alert after N days below green',true)+inp('wait','Wait before repeat blow (min)',true)+'</div>'+
+  '<h3>Prescribed medicines <span class="small">(shown in the patient app and used in action-plan text)</span></h3>'+
+  (f.meds||[]).map(function(m,i){return '<div class="mline"><select id="pm-k'+i+'" data-med="'+i+'" data-k="k" aria-label="Medicine '+(i+1)+' type">'+['c','r','o'].map(function(k){return '<option value="'+k+'"'+(m.k===k?' selected':'')+'>'+KINDE[k]+'</option>';}).join('')+'</select><input id="pm-n'+i+'" data-med="'+i+'" data-k="n" aria-label="Medicine '+(i+1)+' name" placeholder="Drug name" value="'+esc(m.n)+'"><div class="ur"><input id="pm-u'+i+'" data-med="'+i+'" data-k="u" aria-label="Medicine '+(i+1)+' directions" placeholder="Directions (patient-facing, Thai)" value="'+esc(m.u)+'"><input id="pm-q'+i+'" data-med="'+i+'" data-k="q" aria-label="Medicine '+(i+1)+' quantity" placeholder="Qty" value="'+esc(m.q)+'">'+hmini('delmed','Remove',i)+'</div></div>';}).join('')+
+  '<div>'+hmini('addmed','Add medicine',undefined,(f.meds||[]).length>=8)+'</div>'+
+  '<h3>Clinic contact</h3><div class="fields wide">'+inp('phone','Clinic phone number',false,'enter number')+inp('note','Additional patient instructions (optional)',false,'optional')+'</div>'+
+  '<details><summary>Zone action text, patient-facing in Thai (one step per line; {C} controller, {R} reliever, {W} wait minutes)</summary><div class="fields wide">'+area('tg','Green')+area('ty','Yellow')+area('te','Sustained below green')+area('tr','Red')+'</div></details>'+errBox(HS.err)+
+  '<div class="actions">'+hbtn('sendplan','Send plan to patient')+hbtn('go:record','Cancel','ghost')+'</div>';
+}
+};
+function alertRow(a){var p=patient(a.code),doc=HS.user==='doctor';
+  return '<div class="alert'+(a.status==='new'?' new':'')+'"><div><b>'+esc(p.name)+'</b> '+lcode(p)+'<br><b>'+ANE[a.type]+'</b><br><span class="small">'+esc(fmtE(a.t))+' · '+esc(alertTextE(a))+(a.going?' · Patient reports travelling to hospital':'')+' · '+ASE[a.status]+(a.by?' by '+esc(a.by):'')+'</span></div><div class="row">'+(HS.screen==='record'?'':hmini('open','Open chart',a.code))+(doc?hmini('ack','Acknowledge',a.id,a.status!=='new')+hmini('done','Mark contacted',a.id):'')+'</div></div>';
+}
+var hLast={nurse:'',doctor:''};
+var HTABS={nurse:[['home','station','Assess'],['go:queue','queue','Worklist']],doctor:[['home','dhome','Alerts'],['go:plist','plist','Patients']]};
+var PRE={nurse:'n',doctor:'d'};
+function renderHosp(){
+  ['nurse','doctor'].forEach(function(key){
+    var pre=PRE[key],bar=$(pre+'bar'),m=$(pre+'main'),tb=$(pre+'tabs');
+    if(ACTIVE!==key){bar.innerHTML='';m.innerHTML='';tb.innerHTML='';tb.hidden=true;return;}
+    HS=STATE[key];var u=HS.user;
+    bar.innerHTML='<div class="brand"><img src="img/smile.png" alt=""><div><b>PAOO</b> <span>'+(u==='nurse'?'Nurse Station':'Physician')+' · '+STAFF[u]+'</span></div></div><div class="row">'+(u==='nurse'?'<span class="dev'+(SIM.nolink?' off':'')+'">'+(SIM.nolink?'PRAAN · not connected':'PRAAN · connected (simulated)')+'</span>':'')+'</div>';
+    var keep=m.scrollTop;m.classList.toggle('cream',HS.screen==='triage');m.innerHTML=HV[HS.screen]();m.scrollTop=HS.screen===hLast[key]?keep:0;hLast[key]=HS.screen;
+    var on=HS.screen==='saved'?'station':(HS.screen==='record'?(u==='doctor'?'plist':'queue'):HS.screen);
+    var tabs=HTABS[u],show=tabs.some(function(t){return t[1]===on;});
+    tb.hidden=!show;tb.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+    tb.innerHTML=tabs.map(function(t){var n=t[1]==='dhome'?openAlerts().length:0;return '<button type="button" data-h="'+t[0]+'"'+(t[1]===on?' aria-current="page"':'')+'>'+t[2]+(n?' ('+n+')':'')+'</button>';}).join('');
+  });
+}
+function keepFilters(){var n=freshH(HS.user);n.qf=HS.qf;n.pfil=HS.pfil;return n;}
+function hreset(){HS=keepFilters();}
+function openPatient(code){HS=keepFilters();HS.code=code;HS.screen='record';}
+function hsearch(code){
+  code=String(code||'').trim();HS.err='';HS.gen=false;
+  if(!/^\d{6}$/.test(code)){HS.err='The patient ID is a 6-digit number.';return;}
+  if(patient(code)){HS.code=code;HS.f={};HS.screen='confirm';}else{HS.f={code:code};HS.screen='register';}
+}
+function formErr(f,edit){
+  if(!String(f.name||'').trim())return 'Enter the patient name.';
+  if(!f.sex)return 'Select the patient sex.';
+  if(edit)return '';
+  if(!blank(f.birth)&&!(Number(f.birth)>=thisYear()-120&&Number(f.birth)<=thisYear()))return 'Enter the birth year in Buddhist Era, or leave it blank.';
+  if(!blank(f.height)&&!(Number(f.height)>=50&&Number(f.height)<=220))return 'Height must be between 50 and 220 cm.';
+  if(!blank(f.weight)&&!(Number(f.weight)>=2&&Number(f.weight)<=300))return 'Weight must be between 2 and 300 kg.';
+  return '';
+}
+function bodyErr(f){
+  var w=blank(f.bw)?null:Number(f.bw),h=blank(f.bh)?null:Number(f.bh),a=blank(f.ba)?null:Number(f.ba);
+  if(w===null&&h===null&&a===null)return 'Enter at least one value.';
+  if(w!==null&&!(w>=2&&w<=300))return 'Weight must be between 2 and 300 kg.';
+  if(h!==null&&!(h>=50&&h<=220))return 'Height must be between 50 and 220 cm.';
+  if(a!==null&&!(a>=0&&a<=120&&a%1===0))return 'Age must be a whole number from 0 to 120 years.';
+  if(!f.bd||f.bd>isoToday())return 'The date measured cannot be in the future.';
+  return '';
+}
+function newCode(){var l;do{l=String(Math.floor(100000+Math.random()*900000));}while(patient(l));return l;}
+function planErr(f,p){
+  if((f.meds||[]).some(function(m){return !m.n;}))return 'Enter a drug name for every medicine row, or remove the row.';
+  if(!isInt(f.days,1,180))return 'Duration must be 1 to 180 days.';
+  if(!isInt(f.blows,1,5))return 'Blows per session must be 1 to 5.';
+  if(f.rounds.some(function(r){return !String(r.n).trim()||!r.t;}))return 'Give every session a name and a time.';
+  if(!(Number(f.r)>0&&Number(f.g)<=100&&Number(f.r)<Number(f.g)))return 'The red threshold must be above 0 and below the green threshold, which is at most 100.';
+  if(!isInt(f.yd,1,14))return 'Days below green must be 1 to 14.';
+  if(!isInt(f.wait,1,120))return 'The wait must be 1 to 120 minutes.';
+  if(!normalOf(p).v&&!(Number(f.refSet)>=60&&Number(f.refSet)<=1000))return 'Enter a reference value from 60 to 1000.';
+  return '';
+}
+function hosp(a,v){
+  var d=HS.draft,p=HS.code?hp():null;
+  if(a!=='sym'&&a!=='med'&&a!=='sex'&&a!=='cond'){HS.err='';HS.msg='';}
+  if(a.indexOf('go:')===0){HS.screen=a.slice(3);if(a==='go:triage'){HS.pre=null;HS.f={};}if(a==='go:body')HS.f={bd:isoToday()};}
+  else if(a==='newpatient'){HS.f={code:newCode()};HS.gen=true;HS.screen='register';}
+  else if(a==='home')hreset();
+  else if(a==='pick')hsearch(v);
+  else if(a==='qf')HS.qf=v;
+  else if(a==='pfil')HS.pfil=v;
+  else if(a==='open')openPatient(v);
+  else if(a==='sex')HS.f.sex=v;
+  else if(a==='cond'){if(!HS.f.cond)HS.f.cond=[];toggleCond(HS.f.cond,v);}
+  else if(a==='tri'){
+    if(v==='g'){HS.pre=null;HS.f={};HS.screen='teach';}
+    else if(v==='y')HS.screen='triy';
+    else{HS.screen='trir';addAlert(HS.code,'symptom','พบอาการหอบมากที่สถานี (หน้า Action Plan)');}
+  }
+  else if(a==='register'){
+    var f=HS.f,e=formErr(f)||(f.consent?'':'Consent is required before saving.');
+    if(e)HS.err=e;else{
+      var np={code:f.code,name:String(f.name).trim(),sex:f.sex,birth:blank(f.birth)?null:Number(f.birth),height:blank(f.height)?null:Number(f.height),weight:blank(f.weight)?null:Number(f.weight),cond:finalConds(f),body:[],plan:null,msg:null,appt:true,app:false,pos:null,grp:'wait',sc:'ลงทะเบียนใหม่ที่สถานี'};
+      if(np.birth||np.height||np.weight)np.body.push({id:DB.seq++,t:new Date(),weight:np.weight,height:np.height,age:np.birth?thisYear()-np.birth:null,by:STAFF[HS.user]});
+      DB.patients.push(np);HS.code=f.code;HS.f={};HS.gen=false;HS.screen=(np.birth&&np.height)?'triage':'confirm';}
+  }
+  else if(a==='toedit'){var sc=splitConds(p.cond);HS.f={name:p.name,sex:p.sex,cond:sc.cond,condOther:sc.other};HS.screen='edit';}
+  else if(a==='saveedit'){var e2=formErr(HS.f,true);if(e2)HS.err=e2;else{p.name=String(HS.f.name).trim();p.sex=HS.f.sex;p.cond=finalConds(HS.f);HS.f={};HS.screen='record';}}
+  else if(a==='savebody'){
+    var e4=bodyErr(HS.f);
+    if(e4)HS.err=e4;
+    else{
+      var bf=HS.f;p.body.push({id:DB.seq++,t:bf.bd===isoToday()?new Date():new Date(bf.bd+'T12:00:00'),weight:blank(bf.bw)?null:Number(bf.bw),height:blank(bf.bh)?null:Number(bf.bh),age:blank(bf.ba)?null:Number(bf.ba),by:STAFF[HS.user]});
+      applyBody(p);
+      /* a result measured today without a reference (data were missing) gets the reference and zone now */
+      var fixed=0,nv=normalOf(p).v,td=new Date().toDateString();
+      if(nv)DB.records.forEach(function(x){if(x.code===p.code&&x.src==='h'&&!x.ref&&x.t.toDateString()===td){x.ref=nv;fixed++;}});
+      HS.f={bd:isoToday()};HS.msg='Saved'+(fixed?' and the zone was recalculated for '+fixed+' of today\'s result'+(fixed>1?'s':''):'');}
+  }
+  else if(a==='startblow'){
+    if(!HS.f.mouth||!HS.f.taught)HS.err='Tick both items before starting the test.';
+    else{HS.draft={blows:[],med:HS.pre?'yes':null,sym:[],manual:false};HS.screen=SIM.nolink?'nolink':'blow';}
+  }
+  else if(a==='retry'){SIM.nolink=false;HS.screen='blow';}
+  else if(a==='blow'){if(d.blows.length<8){var o=hplan(p),t=simTarget(href(p),o.g,o.r);if(HS.pre)t=Math.round(HS.pre*1.23);d.blows.push({v:simBlow(t,d.blows.length)});}}
+  else if(a==='cut'){var b=d.blows[Number(v)];b.x=!b.x;}
+  else if(a==='manualok'){var m=Math.round(Number(HS.f.val));if(!(m>=60&&m<=1000))HS.err='Enter a number between 60 and 1000.';else{d.blows=[{v:m}];d.manual=true;HS.screen='ask';}}
+  else if(a==='med')d.med=v;
+  else if(a==='sym'){var j=d.sym.indexOf(v);if(j>=0)d.sym.splice(j,1);else d.sym.push(v);}
+  else if(a==='save'&&d){
+    var o2=hplan(p),vals=used(d.blows);
+    HS.last={id:DB.seq++,code:HS.code,src:'h',sent:true,t:new Date(),best:Math.max.apply(null,vals),blows:d.blows.slice(),sym:d.sym.slice(),med:HS.pre?undefined:d.med,manual:d.manual,low:!d.manual&&gapOf(vals)>GAP,post:!!HS.pre,pre:HS.pre,ref:href(p),g:o2.g,r:o2.r,fresh:true,seen:false,staff:STAFF.nurse,memo:String(HS.f.memo||'').trim()};
+    DB.records.push(HS.last);HS.draft=null;HS.pre=null;HS.f={};HS.screen='saved';
+  }
+  else if(a==='post'){HS.pre=HS.last.best;HS.f={mouth:true,taught:true};HS.screen='teach';}
+  else if(a==='editplan'){HS.pf=copy(p.plan||SELF);HS.screen='planedit';}
+  else if(a==='addmed'){if(!HS.pf.meds)HS.pf.meds=[];HS.pf.meds.push({k:HS.pf.meds.some(function(m){return m.k==='c';})?'r':'c',n:'',u:'',q:''});}
+  else if(a==='delmed')HS.pf.meds.splice(Number(v),1);
+  else if(a==='addround')HS.pf.rounds.push({n:'Noon',t:'12:00'});
+  else if(a==='delround')HS.pf.rounds.splice(Number(v),1);
+  else if(a==='sendplan'){
+    var pf=HS.pf;pf.meds=(pf.meds||[]).map(function(m){return {k:m.k,n:String(m.n||'').trim(),u:String(m.u||'').trim(),q:String(m.q||'').trim()};}).filter(function(m){return m.n||m.u||m.q;});
+    var e3=planErr(pf,p);
+    if(e3)HS.err=e3;else{
+      medsToText(pf);
+      ['days','blows','g','r','yd','wait'].forEach(function(k){pf[k]=Number(pf[k]);});
+      pf.rounds=pf.rounds.map(function(r){return {n:nameT(r.n),t:r.t};}).sort(function(x,y){return x.t<y.t?-1:1;});
+      ['tg','ty','te','tr'].forEach(function(k){if(!String(pf[k]).trim())pf[k]=SELF[k];});
+      pf.ver=DB.seq++;pf.by=STAFF.doctor;pf.atD=new Date();pf.at=fmt(pf.atD);p.plan=pf;HS.pf=null;HS.screen='record';HS.msg='Plan sent to the patient';}
+  }
+  else if(a==='sendmsg'){var txt=String(HS.f.msg||'').trim();if(!txt)HS.err='Type a message before sending.';else{p.msg={text:txt,seen:false};HS.f.msg='';HS.msg='Message sent (simulated)';}}
+  else if(a==='review'){sentOf(HS.code).forEach(function(x){if(x.src==='h')x.seen=true;});HS.msg='Marked as reviewed';}
+  else if(a==='ack'||a==='done'){DB.alerts.forEach(function(y){if(y.id===Number(v)){y.status=a==='ack'?'ack':'done';y.by=STAFF.doctor;y.seen=false;}});}
+  STATE[HS.user]=HS;
+  renderAll();
+}
+
+/* ===== รวม ===== */
+function zoneButtons(){return ['g','y','r'].map(function(z){return '<button type="button" class="mini" data-t="zone" data-v="'+z+'" aria-pressed="'+(SIM.zone===z)+'">'+ZN[z].replace('โซน','')+'</button>';}).join('');}
+function renderDB(){
+  var list=DB.records.filter(function(x){return x.sent;}).sort(function(a,b){return b.t-a.t||b.id-a.id;}),al=DB.alerts.slice().sort(function(a,b){return b.t-a.t||b.id-a.id;});
+  $('dbnote').textContent=(P.linked?'มือถือเชื่อมกับรหัส '+P.linked+(canSend()?' ผลที่บ้านเข้าฐานนี้':' แต่ยังไม่ยินยอมส่งข้อมูล'):'มือถือยังไม่ได้เชื่อมรหัส ผลที่บ้านยังไม่เข้าฐานนี้')+' · แผนที่บ้าน '+DB.patients.filter(function(p){return p.plan;}).length+' รายการ';
+  $('db').innerHTML=dbTable(list)+(al.length?'<h3 style="margin:12px 0 8px">แจ้งเตือน</h3><div class="tbl"><table><tr><th>รหัส</th><th>เมื่อ</th><th>เรื่อง</th><th>สถานะ</th></tr>'+al.map(function(a){return '<tr><td>'+esc(a.code)+'</td><td>'+esc(fmt(a.t))+'</td><td>'+AN[a.type]+' · '+esc(a.text)+'</td><td>'+AS[a.status]+'</td></tr>';}).join('')+'</table></div>':'');
+}
+var RF='all';
+function rosterMatch(p,f){
+  if(f==='all')return true;
+  if(f==='wait')return isWaiting(p);
+  if(f==='done')return todayStation().some(function(x){return x.code===p.code;});
+  if(f==='home')return sentOf(p.code).some(function(x){return x.src==='p';});
+  if(f==='special')return p.grp==='special';
+  var l=lastRec(p.code);return !!l&&zr(l)===f;
+}
+function renderRoster(){
+  var fs=[['all','ทั้งหมด'],['wait','ยังไม่ได้ตรวจวันนี้'],['done','ตรวจที่สถานีวันนี้แล้ว'],['home','มีผลจากบ้าน'],['g','ล่าสุดเขียว'],['y','ล่าสุดเหลือง'],['r','ล่าสุดแดง'],['special','กรณีพิเศษ']];
+  $('rfil').innerHTML=fs.map(function(f){return '<button type="button" class="mini" data-t="rf" data-v="'+f[0]+'" aria-pressed="'+(RF===f[0])+'">'+f[1]+' '+DB.patients.filter(function(p){return rosterMatch(p,f[0]);}).length+'</button>';}).join('');
+  var list=DB.patients.filter(function(p){return rosterMatch(p,RF);});
+  $('rtable').innerHTML=list.length?'<div class="tbl roster"><table><tr><th>คนไข้และรหัส</th><th>สถานการณ์ตั้งต้น</th><th>ผลล่าสุดตอนนี้</th><th>เข้าดูในแอป</th></tr>'+list.map(function(p){var l=lastRec(p.code),z=l&&zr(l);
+    return '<tr><td><b>'+esc(p.name)+'</b><br><span class="rc">'+esc(p.code)+'</span></td><td>'+esc(p.sc)+'</td><td>'+(isWaiting(p)?'<span class="tag p">รอวัด</span><br>':'')+(l?l.best+' '+(z?ztag(z):'<span class="tag p">ไม่มีค่าอ้างอิง</span>'):'ยังไม่มีผล')+'</td><td><div class="row"><button type="button" class="mini" data-t="asN" data-v="'+esc(p.code)+'">Nurse</button><button type="button" class="mini" data-t="asD" data-v="'+esc(p.code)+'">Doctor</button><button type="button" class="mini" data-t="asP" data-v="'+esc(p.code)+'">Personal</button></div></td></tr>';}).join('')+'</table></div>':'<p class="small">ไม่มีคนไข้ในกลุ่มนี้</p>';
+}
+function toApp(){document.querySelector('.apptabs').scrollIntoView({block:'start'});}
+function renderAll(){
+  renderPhone();renderHosp();renderRoster();renderDB();
+  $('pzones').innerHTML=zoneButtons();$('nzones').innerHTML=zoneButtons();
+  [].forEach.call(document.querySelectorAll('[data-t="shaky"]'),function(b){b.setAttribute('aria-pressed',String(SIM.shaky));});
+  [].forEach.call(document.querySelectorAll('[data-t="nolink"]'),function(b){b.setAttribute('aria-pressed',String(SIM.nolink));});
+}
+/* ตัวช่วยทดสอบ */
+function ready(){
+  P.place='home';
+  if(!P.linked){var p=P.profile;if(!p.sex||!p.birth||!p.height){p.sex='F';p.birth='2540';p.height='160';p.weight='58';p.cond=['โรคหืด'];}p.consent=true;}
+  P.onboard=true;sync();
+}
+function advanceRound(){var o=plan();if(P.day>o.days)return;P.missed=!inRound(P.day,P.ri).length;if(P.ri<o.rounds.length-1)P.ri++;else{P.ri=0;P.day++;}P.waitEnd=0;}
+function tester(a,v){
+  closeGreet();
+  if(a==='zone')SIM.zone=v;
+  else if(a==='shaky')SIM.shaky=!SIM.shaky;
+  else if(a==='nolink')SIM.nolink=!SIM.nolink;
+  else if(a==='next'){ready();advanceRound();goHome();}
+  else if(a==='streak'){
+    ready();var o=plan(),need=Math.min(Math.max(1,o.yd-1),o.days-1),ref=refVal()||400,k,i;
+    var old=cur();DB.records=DB.records.filter(function(x){return old.indexOf(x)<0;});
+    for(k=1;k<=need;k++)for(i=0;i<o.rounds.length;i++){var val=Math.round(ref*(o.g+o.r)/200)+((k+i)%3)*3-3;DB.records.push({id:DB.seq++,dev:true,code:P.linked||'',src:'p',sent:canSend(),sig:P.sig,t:new Date(),day:k,ri:i,label:roundName(i),best:val,blows:[{v:val}],sym:[],med:'no',ref:ref,g:o.g,r:o.r});}
+    P.day=need+1;P.ri=0;P.missed=false;goHome();SIM.zone='y';
+  }
+  else if(a==='greet'){ready();goHome();renderAll();showGreet();return;}
+  else if(a==='restart'){DB.records=DB.records.filter(function(x){return !x.dev;});P=freshP();}
+  else if(a==='rf')RF=v;
+  else if(a==='roster'){$('roster').scrollIntoView({block:'start'});return;}
+  else if(a==='asP'){loginAs(v);showTab('personal');toApp('personal');return;}
+  else if(a==='asN'||a==='asD'){var kk=a==='asN'?'nurse':'doctor';HS=STATE[kk];openPatient(v);STATE[kk]=HS;showTab(kk);toApp(kk);return;}
+  renderAll();
+}
+function showTab(n){
+  ACTIVE=n;
+  if(n!=='personal')closeGreet();
+  $('tab-nurse').hidden=n!=='nurse';$('tab-doctor').hidden=n!=='doctor';$('tab-personal').hidden=n!=='personal';
+  [].forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===n));});
+  renderAll();
+}
+function appOf(el){var a=el&&el.closest?el.closest('[data-app]'):null;return a?a.getAttribute('data-app'):null;}
+function tabFromHash(){var h=location.hash.slice(1);return ['nurse','doctor','personal'].indexOf(h)>=0?h:'nurse';}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-a],[data-h],[data-t],[data-tab]');
+  if(!t||t.disabled)return;
+  var v=t.hasAttribute('data-v')?t.getAttribute('data-v'):undefined;
+  if(t.hasAttribute('data-tab')){var n=t.getAttribute('data-tab');showTab(n);try{history.replaceState(null,'','#'+n);}catch(x){}}
+  else if(t.hasAttribute('data-a'))phone(t.getAttribute('data-a'),v);
+  else if(t.hasAttribute('data-h')){var kk=appOf(t)||(ACTIVE==='doctor'?'doctor':'nurse');HS=STATE[kk];hosp(t.getAttribute('data-h'),v);}
+  else tester(t.getAttribute('data-t'),v);
+});
+function onInput(e){
+  var el=e.target,d=el.dataset||{},val=el.type==='checkbox'?el.checked:el.value,kk=appOf(el);
+  if(kk)HS=STATE[kk];
+  if(d.p)P.profile[d.p]=val;
+  if(d.f)HS.f[d.f]=val;
+  if(d.pf&&HS.pf)HS.pf[d.pf]=val;
+  if(d.pr!==undefined&&HS.pf)HS.pf.rounds[Number(d.pr)][d.k]=val;
+  if(d.med!==undefined&&HS.pf)HS.pf.meds[Number(d.med)][d.k]=val;
+  if(d.time!==undefined&&val)P.times[Number(d.time)]=val;
+}
+document.addEventListener('input',onInput);
+document.addEventListener('change',function(e){
+  onInput(e);
+  var k=e.target.dataset&&e.target.dataset.chk;
+  if(k==='remind')P.remind=e.target.checked;
+  if(k==='consent'){P.profile.consent=e.target.checked;renderAll();}
+});
+document.addEventListener('submit',function(e){e.preventDefault();if(e.target.getAttribute('data-form')==='search'){var kk=appOf(e.target)||'nurse';HS=STATE[kk];hsearch(HS.f.code);renderAll();}});
+window.addEventListener('hashchange',function(){showTab(tabFromHash());});
+
+seedAll();
+showTab(tabFromHash());
+})();
+</script>
